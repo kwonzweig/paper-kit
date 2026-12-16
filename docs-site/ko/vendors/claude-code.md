@@ -1,7 +1,9 @@
 ---
 title: Claude Code
 ---
-# Claude Code {#claude-code}
+<a name="claude-code"></a>
+
+# Claude Code
 
 Claude Code 계정을 쓰는 회사를 위한 페이지입니다. 설치 agent가 Claude Code CLI를 설치하고 adapter,
 model, 권한 설정을 정하는 방법을 적었습니다. 이것은 모든 Claude Code 계정이 함께 씁니다. 한 계정에만 필요한 것은
@@ -11,7 +13,9 @@ model, 권한 설정을 정하는 방법을 적었습니다. 이것은 모든 Cl
 여기의 모든 명령은 설치를 소유한 OS 사용자로 실행합니다. `<root>`는 instance directory이고,
 `<root>/home`은 service가 agent에게 `HOME`으로 주는 instance home입니다.
 
-## CLI 설치 {#install}
+<a name="install"></a>
+
+## CLI 설치
 
 Service는 host config의 `nodePath`가 있는 directory, 그다음 `/usr/local/bin`, `/usr/bin`, `/bin`
 (macOS에서는 `/opt/homebrew/bin`도) 순서의 `PATH`로 agent를 실행합니다. 그 `PATH`가 찾는 곳에 CLI를
@@ -27,12 +31,16 @@ Node의 prefix로 갑니다. `nodePath`의 `node`는 설치를 소유한 OS 사�
 ([INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#1-open-the-local-setup-form)
 1단계). 다른 사용자가 소유한 Node의 prefix에는 npm이 설치하지 못합니다.
 
-## 로그인 {#sign-in}
+<a name="sign-in"></a>
+
+## 로그인
 
 - **Claude Code subscription**: instance home 안에서 로그인하는 방법은 [그 페이지](./claude-code-subscription.md)에 있습니다.
 - **Claude Code API**: key를 설정하는 방법은 [그 페이지](./claude-code-api.md)에 있습니다.
 
-## Adapter와 model {#models}
+<a name="models"></a>
+
+## Adapter와 model
 
 각 agent의 adapter type은 `claude_local`이고, model은 `adapterConfig.model`에 두며 그 옆에
 `"engine": "cli"`를 두어 agent가 위에서 설치한 `claude`를 실행하게 합니다.
@@ -58,7 +66,9 @@ Agent를 설정한 뒤 Paperclip의 environment test(agent의 Harness / Runtime 
 [Claude Code subscription](./claude-code-subscription.md#sign-in)에 적힌 대로 `HOME=<root>/home`과
 `claude auth login`으로 로그인합니다.
 
-## 권한 {#permissions}
+<a name="permissions"></a>
+
+## 권한
 
 같은 `adapterConfig`에 `"dangerouslySkipPermissions": true`를 합칩니다. 그러면 Paperclip이 `claude`를
 `--dangerously-skip-permissions`로 시작합니다. 모든 agent가 갖는
@@ -66,7 +76,9 @@ Agent를 설정한 뒤 Paperclip의 environment test(agent의 Harness / Runtime 
 `true`로 봅니다. 그래도 값을 적어 둡니다. 설정이 agent에 보이고, 그 기본값이 바뀌어도 영향을 받지
 않습니다. `--permission-mode` 같은 권한 argument와 `--add-dir`는 `extraArgs`에 넣지 않습니다.
 
-## 작업 folder 위의 지침 파일 {#instruction-files}
+<a name="instruction-files"></a>
+
+## 작업 folder 위의 지침 파일
 
 Claude Code는 작업 folder와 그 위의 모든 folder에서 `CLAUDE.md`와 `CLAUDE.local.md`를 불러옵니다
 ([How CLAUDE.md files load](https://code.claude.com/docs/en/memory#how-claude-md-files-load)). 그

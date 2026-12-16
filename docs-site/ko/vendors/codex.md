@@ -1,7 +1,9 @@
 ---
 title: Codex
 ---
-# Codex {#codex}
+<a name="codex"></a>
+
+# Codex
 
 Codex 계정을 쓰는 회사를 위한 페이지입니다. 설치 agent가 Codex CLI를 설치하고 adapter, model, 권한 설정을
 정하는 방법을 적었습니다. 이것은 모든 Codex 계정이 함께 씁니다. 한 계정에만 필요한 것은 그 계정의
@@ -11,7 +13,9 @@ Codex 계정을 쓰는 회사를 위한 페이지입니다. 설치 agent가 Code
 여기의 모든 명령은 설치를 소유한 OS 사용자로 실행합니다. `<root>`는 instance directory이고,
 `<root>/home`은 service가 agent에게 `HOME`으로 주는 instance home입니다.
 
-## CLI 설치 {#install}
+<a name="install"></a>
+
+## CLI 설치
 
 Service는 host config의 `nodePath`가 있는 directory, 그다음 `/usr/local/bin`, `/usr/bin`, `/bin`
 (macOS에서는 `/opt/homebrew/bin`도) 순서의 `PATH`로 agent를 실행합니다. 그 `PATH`가 찾는 곳에 CLI를
@@ -29,12 +33,16 @@ Node의 prefix로 갑니다. `nodePath`의 `node`는 설치를 소유한 OS 사�
 
 Paperclip은 agent를 test할 때 CLI 버전이 선택한 model을 쓸 만큼 새로운지 확인합니다.
 
-## 로그인 {#sign-in}
+<a name="sign-in"></a>
+
+## 로그인
 
 - **Codex subscription**: instance home 안에서 로그인하는 방법은 [그 페이지](./codex-subscription.md)에 있습니다.
 - **Codex API**: key를 설정하는 방법은 [그 페이지](./codex-api.md)에 있습니다.
 
-## Adapter와 model {#models}
+<a name="models"></a>
+
+## Adapter와 model
 
 각 agent의 adapter type은 `codex_local`이고, model은 `adapterConfig.model`에 두며 그 옆에
 `"engine": "cli"`를 두어 agent가 위에서 설치한 `codex`를 실행하게 합니다.
@@ -56,7 +64,9 @@ test(agent의 Harness / Runtime page의 **Run test**)를 실행합니다.
 Codex는 시작한 뒤 계정 plugin을 불러올 수 있으므로, Codex agent가 쓸 수 있는 skill이 Paperclip이
 assign한 것만은 아닙니다.
 
-## 권한 {#permissions}
+<a name="permissions"></a>
+
+## 권한
 
 같은 `adapterConfig`에 `"dangerouslyBypassApprovalsAndSandbox": true`를 합칩니다. 그러면 Paperclip이
 `codex`를 `--dangerously-bypass-approvals-and-sandbox`로 시작합니다. 모든 agent가 갖는
@@ -75,7 +85,9 @@ Connectors 호출이 거부됩니다(Paperclip 2026.1117.0에서 관찰).
 않습니다. Paperclip이 import한 agent에 붙이는 `--skip-git-repo-check`는 그대로 두어도 됩니다. Bypass만으로
 CLI가 Git repository가 아닌 folder에서 실행됩니다(Codex CLI 0.172.0에서 관찰).
 
-## 작업 folder 위의 지침 파일 {#instruction-files}
+<a name="instruction-files"></a>
+
+## 작업 folder 위의 지침 파일
 
 작업 folder가 Git repository 안이면 Codex는 그 repository의 `AGENTS.md`를 불러오고, repository 위의
 folder에서는 아무것도 불러오지 않습니다. Git repository 밖이면 작업 folder와 그 위의 folder들에서
@@ -85,7 +97,9 @@ folder에서는 아무것도 불러오지 않습니다. Git repository 밖이면
 그래서 workspace와 instance directory를 어디에 두는지는
 [Workspace를 두는 곳](../agents-on-the-host.md#workspaces)에 있습니다.
 
-## Run마다 생기는 home {#run-homes}
+<a name="run-homes"></a>
+
+## Run마다 생기는 home
 
 AI connection을 쓰는 agent의 경우 Paperclip은 Codex run마다
 `<root>/data/instances/<id>/companies/<company-id>/codex-home/skill-runtimes/<agent-id>/` 아래에,

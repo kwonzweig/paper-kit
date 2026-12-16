@@ -1,7 +1,9 @@
 ---
 title: Codex subscription
 ---
-# Codex subscription {#codex-subscription}
+<a name="codex-subscription"></a>
+
+# Codex subscription
 
 Codex subscription을 쓰는 회사를 위한 페이지입니다. 설치 agent가 instance 안에서 로그인하는 방법을
 적었습니다. CLI 설치, adapter, model은 [Codex](./codex.md) 페이지에 있습니다.
@@ -9,7 +11,9 @@ Codex subscription을 쓰는 회사를 위한 페이지입니다. 설치 agent�
 여기의 모든 명령은 설치를 소유한 OS 사용자로 실행합니다. `<root>`는 instance directory이고,
 `<root>/home`은 service가 agent에게 `HOME`으로 주는 instance home입니다.
 
-## Instance home 안에서 로그인 {#sign-in}
+<a name="sign-in"></a>
+
+## Instance home 안에서 로그인
 
 Codex는 로그인을 `CODEX_HOME`에 두며 기본값은 `~/.codex`입니다. `HOME`이 instance home이면
 `<root>/home/.codex`, 즉 instance 안입니다. 이 설정에서 Paperclip의 Codex adapter는 해당 로그인을 사용해 직원별 Codex home을 준비합니다.

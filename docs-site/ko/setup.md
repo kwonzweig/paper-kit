@@ -1,7 +1,9 @@
 ---
 title: 설치
 ---
-# 설치 {#setup}
+<a name="setup"></a>
+
+# 설치
 
 내 컴퓨터의 agent에게 한 줄을 보냅니다.
 
@@ -10,7 +12,9 @@ title: 설치
 Agent는 repository의 README를 읽고
 [INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md)를 단계별로 따릅니다.
 
-## 필요한 것 {#accounts}
+<a name="accounts"></a>
+
+## 필요한 것
 
 | 필요한 것 | 쓰이는 곳 |
 | --- | --- |
@@ -22,7 +26,9 @@ Agent는 repository의 README를 읽고
 Paperclip 자체에는 계정도 구독도 필요하지 않습니다. GitHub는 GitHub에서 만든 token으로, 또는 Paperclip
 Cloud에서 한 번 승인해서 연결합니다.
 
-## 로컬 설치 폼 {#questions}
+<a name="questions"></a>
+
+## 로컬 설치 폼
 
 Agent가 준 `paper-kit-setup.html` 파일을 더블클릭합니다. 항목을 입력하고 **설치**를 누르면 설치
 agent가 실행됩니다. 파일은 agent가 내 컴퓨터에 준비한 설치 서비스에 연결됩니다. 다시 로그인한 뒤에도
@@ -38,7 +44,9 @@ agent가 실행됩니다. 파일은 agent가 내 컴퓨터에 준비한 설치 �
 Agent는 고른 계정 중에서 CAO에 현재 flagship model을 가장 높은 reasoning effort로,
 나머지 role에 그다음 등급의 model을 배정합니다.
 
-## 단계 {#steps}
+<a name="steps"></a>
+
+## 단계
 
 서로 다른 제공자의 agent들이 같은 workspace에서 일할 수 있도록, 공용 서비스는
 [Paperclip Connectors](https://docs.paperclip.ing/connectors/)에서 설정하고 이 연결을 기본으로 사용합니다.
@@ -56,7 +64,9 @@ Agent는 고른 계정 중에서 CAO에 현재 flagship model을 가장 높은 r
 | Agent 계정 로그인 | Agent는 각 로그인 페이지를 Connectors 페이지와 같은 메시지로 주므로, 둘을 한 번에 끝냅니다. 각 페이지를 열고 클릭해 진행합니다. Provider가 대신 code를 보여 주면 그 code를 agent에게 읽어 줍니다. |
 | Google Drive 로그인 | Google의 [Personal mode](https://console.cloud.google.com/auth/overview/personal) 페이지에서 **Desktop app**을 골라 계속한 뒤 JSON 파일을 내려받습니다. 그다음 agent가 주는 링크를 열어 접근을 허용합니다. 회사는 자기가 Drive에 올린 파일만 볼 수 있습니다. |
 
-## 미리 정의된 팀 추가 {#paths}
+<a name="paths"></a>
+
+## 미리 정의된 팀 추가
 
 CAO가 회사를 이끌고 AR은 CAO에게 보고합니다. 미리 정의된 팀을 가져오려면 **추가 요청**에 공개
 GitHub 폴더 URL을 적습니다. [paperclipai/companies](https://github.com/paperclipai/companies)의
@@ -66,7 +76,9 @@ CAO가 resume할 수 있습니다.
 Skill이 commit을 고정하지 않은 외부 source를 가리키는 package는 Paperclip이 거부합니다. Agent는
 package를 고치지 않고 이를 보고합니다.
 
-## 이미 있는 회사 들여오기 {#existing}
+<a name="existing"></a>
+
+## 이미 있는 회사 들여오기
 
 다른 Paperclip에서 이미 운영 중인 회사를 Paper Kit 아래로 옮기려면 **추가 요청**에 그 회사를
 적습니다. Agent는 빈 회사를 만드는 대신 Paperclip의
@@ -81,7 +93,9 @@ role은 원래 manager를 유지합니다. 함께 온 role과 routine은 paused 
 이곳에서 실행되면 다시 켭니다.
 빠진 것이 없다고 확인할 때까지 이전 Paperclip은 멈춘 채 남겨 둡니다.
 
-## 설치 후 갖게 되는 것 {#result}
+<a name="result"></a>
+
+## 설치 후 갖게 되는 것
 
 - 이 회사 전용의 격리된 Paperclip instance 하나. 자체 home, temp directory, database, loopback port가 있고, service는
   Paper Kit의 launcher로 시작합니다. Windows에서는 logon task가 WSL을 계속 실행합니다.

@@ -1,7 +1,9 @@
 ---
 title: Daily upkeep
 ---
-# Daily upkeep {#daily-upkeep}
+<a name="daily-upkeep"></a>
+
+# Daily upkeep
 
 매일 script가 회사의 끝난 run이 이 컴퓨터에 남긴 것을 지우고, 회사를 내 Google Drive에 복사합니다. AI를
 쓰지 않습니다. Paperclip이 **Upkeep** 직원과 **Daily upkeep**
@@ -11,7 +13,9 @@ Task에 결과를 적습니다.
 문제가 생기면 그 Task가 나에게 오고 무엇이 문제인지 적혀 있습니다. 나머지 일은 그대로 끝내며, 다음 run이
 성공하면 그 Task를 닫습니다.
 
-## 지우는 것, 복사하는 것, 남기는 것 {#rules}
+<a name="rules"></a>
+
+## 지우는 것, 복사하는 것, 남기는 것
 
 | 대상 | 규칙 |
 | --- | --- |
@@ -26,7 +30,9 @@ Task에 결과를 적습니다.
 복사하지 않는 것: agent의 로그인, 회사의 [secret](https://docs.paperclip.ing/reference/api/secrets/)을 여는
 key, project folder. Code는 자기 Git repository에 둡니다.
 
-## 사본의 위치 {#drive}
+<a name="drive"></a>
+
+## 사본의 위치
 
 로그인한 Google Drive의 `Paperclip/<company name>/`에 있습니다.
 
@@ -46,7 +52,9 @@ rclone --config "<root>/home/.config/rclone/rclone.conf" copy \
   "<root>/data/instances/<id>/data/storage/<company id>/issues/<Task id>"
 ```
 
-## PostgreSQL client 설치 {#psql}
+<a name="psql"></a>
+
+## PostgreSQL client 설치
 
 백업을 확인하거나 복구할 때 `psql`로 database 사본을 읽습니다. macOS에서는 `brew install libpq`로
 [Homebrew의 libpq](https://formulae.brew.sh/formula/libpq)를 설치합니다. Debian이나 Ubuntu에서는 WSL도
@@ -54,7 +62,9 @@ rclone --config "<root>/home/.config/rclone/rclone.conf" copy \
 `psql`을 찾습니다. 다른 위치에 설치했다면 `scripts/restore.mjs`를 실행할 때 `PAPERCLIP_PSQL_PATH`에
 `psql`의 절대 경로를 지정합니다.
 
-## 설정 {#setup}
+<a name="setup"></a>
+
+## 설정
 
 새 회사는 설치가 모두 해 줍니다. Daily upkeep이 없는 회사라면 Paper Kit checkout에서 다음을 실행합니다.
 Paperclip이 그 checkout에서 script를 실행하므로 checkout은 그 자리에 계속 둡니다.
@@ -102,7 +112,9 @@ Paperclip이 그 checkout에서 script를 실행하므로 checkout은 그 자리
 비밀번호를 바꾼 경우처럼 Google이 로그인을 끝냈다면 Task가 알려 줍니다. `--client` 없이 3번을 다시
 실행합니다.
 
-## 회사 되살리기 {#restore}
+<a name="restore"></a>
+
+## 회사 되살리기
 
 백업을 복구하기 전에 [PostgreSQL client](#psql)를 설치합니다.
 

@@ -9,7 +9,9 @@ Installing the CLI, the adapter and the models are on the [Codex](./codex.md) pa
 Run every command here as the OS user that owns the installation. `<root>` is the instance
 directory; `<root>/home` is the instance home, which the service gives the agents as `HOME`.
 
-## Sign in inside the instance home {#sign-in}
+<a name="sign-in"></a>
+
+## Sign in inside the instance home
 
 Codex keeps its login under `CODEX_HOME`, which defaults to `~/.codex`. With `HOME` set to the
 instance home that is `<root>/home/.codex`, inside the instance. The Codex adapter uses that login to prepare each agent’s managed Codex home.

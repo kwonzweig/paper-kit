@@ -12,7 +12,9 @@ reference for the adapter itself.
 Run every command here as the OS user that owns the installation. `<root>` is the instance
 directory; `<root>/home` is the instance home, which the service gives the agents as `HOME`.
 
-## Install the CLI {#install}
+<a name="install"></a>
+
+## Install the CLI
 
 The service runs agents with a `PATH` of the directory of the host config's `nodePath`, then
 `/usr/local/bin`, `/usr/bin` and `/bin` (on macOS also `/opt/homebrew/bin`). Install the CLI where
@@ -29,12 +31,16 @@ the installation, as step 1 of
 [INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#1-open-the-local-setup-form)
 says: npm cannot install into the prefix of a Node that another user owns.
 
-## Sign in {#sign-in}
+<a name="sign-in"></a>
+
+## Sign in
 
 - **Claude Code subscription**: [its page](./claude-code-subscription.md) says how to sign in inside the instance home.
 - **Claude Code API**: [its page](./claude-code-api.md) says how its key is set.
 
-## Adapter and models {#models}
+<a name="models"></a>
+
+## Adapter and models
 
 Each agent's adapter type is `claude_local`, with the model in `adapterConfig.model` and
 `"engine": "cli"` beside it, so that the agent runs the `claude` installed above. Read the agent
@@ -58,7 +64,9 @@ Runtime page, or `POST /api/companies/<company-id>/adapters/claude_local/test-en
 hint says to run `claude login`; sign in as [Claude Code subscription](./claude-code-subscription.md#sign-in)
 says instead, with `claude auth login` and `HOME=<root>/home`.
 
-## Permissions {#permissions}
+<a name="permissions"></a>
+
+## Permissions
 
 Merge `"dangerouslySkipPermissions": true` into the same `adapterConfig`. Paperclip then starts
 `claude` with `--dangerously-skip-permissions`, which is the
@@ -67,7 +75,9 @@ assumes `true` when the key is missing; write it out, so that the setting shows 
 does not depend on that default. Keep permission arguments such as `--permission-mode`, and
 `--add-dir`, out of `extraArgs`.
 
-## Instruction files above the working folder {#instruction-files}
+<a name="instruction-files"></a>
+
+## Instruction files above the working folder
 
 Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from its working folder and from every folder
 above it ([How CLAUDE.md files load](https://code.claude.com/docs/en/memory#how-claude-md-files-load)).

@@ -1,7 +1,9 @@
 ---
 title: Agent가 host를 쓰는 방식
 ---
-# Agent가 host를 쓰는 방식 {#how-agents-use-the-host}
+<a name="how-agents-use-the-host"></a>
+
+# Agent가 host를 쓰는 방식
 
 회사의 각 agent는 설치를 소유한 OS 사용자로 host에서 자기 vendor의 CLI를 실행합니다. Service는 agent에게
 instance home을 `HOME`으로 줍니다. AI connection(Paperclip에 저장한 계정)으로 실행되는 run에서는
@@ -9,7 +11,9 @@ Paperclip이 그 `HOME`을 instance의 temp directory에 그 run용으로 만든
 2026.1117.0에서 관찰). 이 페이지는 agent가 host에서 무엇을 할 수 있는지 적었습니다. 어느 adapter든
 같습니다.
 
-## 권한 기본값은 하나 {#permissions}
+<a name="permissions"></a>
+
+## 권한 기본값은 하나
 
 Agent의 CLI는 자체 sandbox와 승인 요청 없이 실행하고, extra argument에는 sandbox, 승인 방식, 추가
 folder를 지정하는 것을 넣지 않습니다.
@@ -27,7 +31,9 @@ folder를 지정하는 것을 넣지 않습니다.
   되고 다른 adapter에서는 실패할 수 있습니다.
 - Run 중에는 승인 요청에 답할 사람이 없습니다.
 
-## Agent가 닿을 수 있는 곳 {#reach}
+<a name="reach"></a>
+
+## Agent가 닿을 수 있는 곳
 
 Agent는 설치를 소유한 OS 사용자가 읽고, 바꾸고, 실행할 수 있는 것을 똑같이 할 수 있습니다.
 
@@ -37,7 +43,9 @@ Agent는 설치를 소유한 OS 사용자가 읽고, 바꾸고, 실행할 수 �
 | Windows | WSL distribution 안에서는 Linux와 같고, 여기에 Windows가 더해집니다. `/mnt/<drive>` 아래에 mount된 Windows drive와, WSL이 Linux에서 실행해 주는 Windows 프로그램입니다. Agent가 어느 Linux 사용자로 실행되든, 둘 다 distribution을 실행한 Windows 사용자의 권한으로 동작합니다. 그래서 agent는 Windows에 설치된 프로그램으로 일할 수 있고, 그 Windows 사용자의 파일을 읽고 바꿀 수도 있습니다. Paper Kit은 둘 다 켜 둡니다. Distribution에서 끄려면 WSL의 [interop](https://learn.microsoft.com/windows/wsl/wsl-config#interop-settings) 설정과 [automount](https://learn.microsoft.com/windows/wsl/wsl-config#automount-settings) 설정을 씁니다. |
 | macOS | 로그인해서 service를 실행하는 사용자의 파일과 프로그램. Instance directory는 그 사용자의 home 아래에 있습니다([macOS](./manage-existing-company.md#macos)). |
 
-## Workspace를 두는 곳 {#workspaces}
+<a name="workspaces"></a>
+
+## Workspace를 두는 곳
 
 CLI는 `HOME`이 무엇이든 작업 folder 위에 있는 folder들에서 agent 파일을 불러올 수 있습니다
 ([Codex](./vendors/codex.md#instruction-files),

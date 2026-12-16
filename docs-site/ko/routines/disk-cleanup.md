@@ -1,7 +1,9 @@
 ---
 title: Disk cleanup
 ---
-# Disk cleanup {#disk-cleanup}
+<a name="disk-cleanup"></a>
+
+# Disk cleanup
 
 CAO가 일주일에 한 번, 회사의 작업이 Paperclip 자체 folder 밖에 남긴 것을 지웁니다. 닫힌 Task의 clone과 작업
 folder, test stack의 container·volume·image, 임시 파일입니다. Paperclip folder 안은
@@ -20,7 +22,9 @@ CAO는 회사의 cleanup folder만 보고, 다음은 남깁니다.
 
 Run마다 지운 것, Board가 정하도록 남긴 것, 전후의 남은 디스크 공간을 자기 Task에 적습니다.
 
-## 설정 {#setup}
+<a name="setup"></a>
+
+## 설정
 
 설치할 때 일요일 10:00에 실행하도록 켭니다. Routine 설명 끝의 이 줄이 cleanup folder를 정합니다.
 

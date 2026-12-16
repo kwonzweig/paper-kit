@@ -1,7 +1,9 @@
 ---
 title: 기존 회사 관리
 ---
-# 기존 회사 관리 {#manage-an-existing-company}
+<a name="manage-an-existing-company"></a>
+
+# 기존 회사 관리
 
 이 페이지는 사용자 앱에서 Paper Kit으로 만든 Paperclip 회사를 돌보는 agent를 위한 것입니다. 회사의
 agent는 Paperclip 안에서 실행되며 이 페이지의 명령을 실행하지 않습니다.
@@ -9,7 +11,9 @@ agent는 Paperclip 안에서 실행되며 이 페이지의 명령을 실행하�
 Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 없고, 이 페이지는 아직 그
 회사에 적용되지 않습니다. 먼저 [이미 있는 회사 들여오기](./setup.md#existing)대로 들여옵니다.
 
-## 명령을 실행하기 전에 {#before-a-command}
+<a name="before-a-command"></a>
+
+## 명령을 실행하기 전에
 
 설치를 소유한 OS 사용자로 작업합니다. Windows에서는 WSL 안의 Linux 사용자입니다.
 [On Windows](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#on-windows)를 참고하세요.
@@ -37,7 +41,9 @@ Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 �
 `host-prepare`가 `<root>/paperclip`을 만듭니다. 이때 `host-prepare`가 service를 멈추라고 하면
 `<root>/paperclip service stop --instance <id>`를 실행하고 `host-prepare`를 다시 실행합니다. 그러면 service가 시작됩니다.
 
-## Host 확인과 복구 {#host}
+<a name="host"></a>
+
+## Host 확인과 복구
 
 | 작업 | 명령 |
 | --- | --- |
@@ -47,7 +53,9 @@ Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 �
 | 다른 Paperclip CLI 명령 실행 | `<root>/paperclip <command>`. |
 | Paperclip update | 사용자가 요청할 때만 합니다. 먼저 Daily upkeep에서 **Run**을 눌러 오늘의 사본을 Google Drive에 둡니다. WSL 안이라면 계속하기 전에 [Board 로그인](#wsl-sign-in)을 봅니다. 그다음 Paperclip 문서의 [Update Paperclip to the latest version](https://docs.paperclip.ing/how-to/update-paperclip/)을 따릅니다. 이 host에서 `paperclipai`는 `<root>/paperclip`입니다. |
 
-## Service 시작, 중지, 재시작 {#service}
+<a name="service"></a>
+
+## Service 시작, 중지, 재시작
 
 반드시 `<root>/paperclip`으로 합니다.
 
@@ -71,7 +79,9 @@ service를 launcher에 붙여 두고, `host-status`가 이를 알립니다. Fore
 `systemctl --user disable paperclipai-<id>.service`도 실행하고, Windows에서는 logon task
 `PaperKit-<id>-WSL`을 비활성화합니다. 재개할 때 둘 다 다시 켭니다.
 
-## WSL 안의 Board 로그인 {#wsl-sign-in}
+<a name="wsl-sign-in"></a>
+
+## WSL 안의 Board 로그인
 
 2026.1202.0부터 로그인이 없는 Paperclip은 같은 컴퓨터의 program에만 답하고, Windows의 browser를 다른
 컴퓨터로 봅니다. 그래서 Windows에서 Board를 열면 "Board access required"가 보입니다. 로그인이 있는
@@ -88,7 +98,9 @@ update하기 전에 로그인을 만듭니다. 그 뒤로는 key 없이 이 회�
 4. [Daily upkeep](./routines/daily-upkeep.md#setup)의 `install` 명령을 다시 실행해, 그 Task가 새 로그인으로
    가게 합니다.
 
-## 디스크가 찼을 때 {#disk}
+<a name="disk"></a>
+
+## 디스크가 찼을 때
 
 가장 최근의 Daily upkeep Task를 먼저 읽습니다. Database, 백업, 첨부파일, run log의 크기와 남은 공간이 적혀
 있습니다. 오늘이나 어제의 Task가 없다면 이유를 찾습니다. 회사나 routine이 paused이거나 service가 실행되지
@@ -106,7 +118,9 @@ update하기 전에 로그인을 만듭니다. 그 뒤로는 key 없이 이 회�
   파일에 다시 씁니다. Windows에 돌려주려면 모든 distribution을 멈춰야 하므로 먼저 사용자에게 묻습니다
   ([WSL disk space](https://learn.microsoft.com/windows/wsl/disk-space)).
 
-## Plugin update {#update-the-plugin}
+<a name="update-the-plugin"></a>
+
+## Plugin update
 
 사용자가 요청할 때만 합니다. Plugin 페이지의 footer가 이 사본의 설치 방식을 알려 줍니다.
 
@@ -129,13 +143,17 @@ update하기 전에 로그인을 만듭니다. 그 뒤로는 key 없이 이 회�
 
 CAO나 AR preset이 바뀌어도 plugin을 update할 필요는 없습니다. 다음 확인 때 바뀐 preset을 읽습니다.
 
-## Plugin의 update Task {#plugin-tasks}
+<a name="plugin-tasks"></a>
+
+## Plugin의 update Task
 
 CAO나 AR에 기록된 preset revision이 ASM export와 다르면 plugin이 AR에게 Task를 엽니다. AR이 paused인 동안
 Paperclip은 그 Task를 blocked로 표시하고 Board에게 결정을 요청합니다. AR을 resume한 뒤에는 Board가
 Task를 다시 todo로 돌립니다. **Up to date** 상태에서 update Task가 열려 있으면 직원의 실제 지침과 배정된 skill을 preset과 대조한 뒤 취소 여부를 판단합니다.
 
-## 일이 멈췄을 때 {#when-work-stops}
+<a name="when-work-stops"></a>
+
+## 일이 멈췄을 때
 
 CAO는 실행될 때마다 멈춘 일을 먼저 찾지만, Paperclip이 Board에게 맡기는 단계가 있습니다. Inbox의
 **Blocked** 탭에서 각 Task가 무엇을 기다리는지 볼 수 있고, 종류별로 할 일은 Paperclip의
@@ -153,7 +171,9 @@ Task에서 뺍니다.
 [ASM에 issue를 엽니다](https://github.com/kwonzweig/agent-stack-manager/issues/new/choose). 거기서 고치면
 모든 회사에 반영됩니다.
 
-## Paper Kit update {#update-paper-kit}
+<a name="update-paper-kit"></a>
+
+## Paper Kit update
 
 사용자가 요청할 때만 합니다. Skill이나 CAO·AR preset이 바뀐 것은 update하지 않아도 회사에 반영됩니다
 ([Skill](#skills), [plugin의 update Task](#plugin-tasks)).
@@ -200,7 +220,9 @@ Task에서 뺍니다.
    checkout을 만들었으면 그것도 적습니다. 그다음 이번 update가 무엇을 바꿨는지 적은 comment를 그 Task에
    남깁니다.
 
-### 설치 폼 다시 만들기 {#refresh-setup-form}
+<a name="refresh-setup-form"></a>
+
+### 설치 폼 다시 만들기
 
 Update로 설치 페이지가 바뀌면 설치 서비스가 시작할 때 `Choose an unused HTML path` 오류를
 낼 수 있습니다. 설치가 완료된 뒤 서비스를 중지하고, 기존 HTML의 이름을 바꿔 비공개 설치
@@ -212,7 +234,9 @@ macOS에서 HTML이 바탕 화면, 문서, 다운로드 또는 iCloud Drive에 �
 `--html` 경로를 비공개 설치 폴더 안으로 바꿉니다. LaunchAgent를 다시 로드한 뒤 새 HTML을 열어
 기존 설치 결과가 표시되는지 확인합니다.
 
-## 회사의 ASM checkout {#asm}
+<a name="asm"></a>
+
+## 회사의 ASM checkout
 
 AR은 회사의 preset을 회사 전용
 [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) checkout에서 만듭니다. 이 checkout은
@@ -232,7 +256,9 @@ AR은 회사의 preset을 회사 전용
 원본의 새 내용을 받으려면 AR에게 작업을 commit하고 그곳에서 `git pull origin main`을 실행한 뒤, 바뀐 preset을
 export하고 검토하게 합니다.
 
-## Skill {#skills}
+<a name="skills"></a>
+
+## Skill
 
 Skill은 [Source](https://docs.paperclip.ing/guides/org/skills/#sync-skills-from-a-github-repository)를
 따릅니다. 각 Source는 Paperclip의
@@ -251,14 +277,18 @@ GitHub를 익명으로 읽습니다. 이를 보려면 [설치 4단계](https://g
 `http://127.0.0.1:<port>/<issue prefix>/apps`에서 GitHub 연결의 **Reconnect**를 누르고 다시
 확인합니다. 같은 계정으로 여러 회사를 연결했다면 다시 연결한 뒤 각 회사의 Source에서 repository를 읽을 수 있는지 확인합니다.
 
-## Backup과 restore {#backup}
+<a name="backup"></a>
+
+## Backup과 restore
 
 [Daily upkeep](./routines/daily-upkeep.md)이 매일 회사를 사용자의 Google Drive에 복사합니다.
 [무엇을 복사하는지](./routines/daily-upkeep.md#rules),
 [사본을 쓸 수 있는지 확인하는 방법](./routines/daily-upkeep.md#setup),
 [회사를 되살리는 방법](./routines/daily-upkeep.md#restore)이 그 페이지에 있습니다.
 
-## Routine update {#routines}
+<a name="routines"></a>
+
+## Routine update
 
 Paper Kit repository에서 routine의 `TASK.md`가 바뀌었다면 clone을 update하고 다음을 실행합니다.
 
@@ -270,7 +300,9 @@ node scripts/import.mjs routines --replace <slug> --root <root> --company <compa
 **Company-specific setup** 아래의 내용은 유지합니다. `--replace` 없이
 `node scripts/import.mjs routines`를 실행하면 회사에 아직 없는 routine만 추가합니다.
 
-## 다시 로그인 {#sign-in}
+<a name="sign-in"></a>
+
+## 다시 로그인
 
 계정이 로그아웃되어 agent의 실행이 실패하면, 그 계정 페이지의 로그인을 `HOME=<root>/home`으로
 설치 7단계대로 시작합니다([Codex subscription](./vendors/codex-subscription.md#sign-in),
@@ -278,7 +310,9 @@ node scripts/import.mjs routines --replace <slug> --root <root> --company <compa
 로그인을 background에서 계속 실행하고, 사용자에게는 열 페이지만 주며 무엇에 로그인하는지 말합니다.
 실행할 명령이나 terminal에 입력할 code는 주지 않습니다. 다른 home의 로그인을 복사하지 않습니다.
 
-## Agent의 adapter 바꾸기 {#change-adapter}
+<a name="change-adapter"></a>
+
+## Agent의 adapter 바꾸기
 
 사용자가 요청할 때만 합니다. Agent의 role, 지침, skill, 권한은 그대로입니다.
 [권한 기본값](./agents-on-the-host.md#permissions)은 어느 adapter에서나 같습니다.
@@ -305,7 +339,9 @@ node scripts/import.mjs routines --replace <slug> --root <root> --company <compa
    둡니다(Paperclip 2026.1117.0에서 관찰).
 4. Agent가 다시 실행되기 전에 설치 8단계처럼 새 adapter의 environment test를 실행합니다.
 
-## 다른 host로 옮기기 {#move}
+<a name="move"></a>
+
+## 다른 host로 옮기기
 
 회사는 Google Drive의 사본으로 통째로 옮깁니다. 기록, skill, Source, routine, plugin이 함께 갑니다.
 
@@ -318,7 +354,9 @@ node scripts/import.mjs routines --replace <slug> --root <root> --company <compa
    절대 경로로 준 agent의 `cwd`나 command, 이전 host의 folder로만 된 project workspace입니다. 그 파일은
    [Workspace를 두는 곳](./agents-on-the-host.md#workspaces)대로 직접 옮깁니다.
 
-## Instance의 파일 위치 {#files}
+<a name="files"></a>
+
+## Instance의 파일 위치
 
 | 경로 | 내용 |
 | --- | --- |
@@ -332,7 +370,9 @@ node scripts/import.mjs routines --replace <slug> --root <root> --company <compa
 | `~/.config/systemd/user/paperclipai-<id>.service` | Linux의 service unit. Paper Kit의 drop-in은 그 옆 `paperclipai-<id>.service.d/`에, enable link는 `default.target.wants/`에 있습니다. |
 | `~/Library/LaunchAgents/ing.paperclip.paperclipai.<id>.plist` | macOS의 service. |
 
-## macOS {#macos}
+<a name="macos"></a>
+
+## macOS
 
 Host config에서 `runtimeDir`를 빼고 `<root>`는 사용자의 home 아래에 둡니다. Service는
 사용자가 desktop에 로그인해 있는 동안에만 실행됩니다.
@@ -345,7 +385,9 @@ macOS에서는 vendor의 CLI가 로그인을 `HOME` 밖에 둘 수 있어서 한
 있습니다. 알려진 경우는 그 계정의 페이지에 있습니다
 ([Claude Code subscription](./vendors/claude-code-subscription.md#macos)).
 
-## 하지 말 것 {#do-not}
+<a name="do-not"></a>
+
+## 하지 말 것
 
 - Instance home, 그 `.config`, 그 안의 로그인을 다른 home으로 link하지 않습니다. Host 명령이 그런
   host를 거부합니다.

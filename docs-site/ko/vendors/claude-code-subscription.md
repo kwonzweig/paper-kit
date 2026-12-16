@@ -1,7 +1,9 @@
 ---
 title: Claude Code subscription
 ---
-# Claude Code subscription {#claude-code-subscription}
+<a name="claude-code-subscription"></a>
+
+# Claude Code subscription
 
 Claude Code subscription을 쓰는 회사를 위한 페이지입니다. 설치 agent가 instance 안에서 로그인하는
 방법과 이 계정에 필요한 설정을 적었습니다. CLI 설치, adapter, model은
@@ -10,7 +12,9 @@ Claude Code subscription을 쓰는 회사를 위한 페이지입니다. 설치 a
 여기의 모든 명령은 설치를 소유한 OS 사용자로 실행합니다. `<root>`는 instance directory이고,
 `<root>/home`은 service가 agent에게 `HOME`으로 주는 instance home입니다.
 
-## Instance home 안에서 로그인 {#sign-in}
+<a name="sign-in"></a>
+
+## Instance home 안에서 로그인
 
 Linux에서 Claude Code는 로그인을 `~/.claude`와 `~/.claude.json`에 둡니다. `HOME`이 instance home이면
 두 파일을 해당 instance에서 관리합니다. 설치 시 사용자가 선택한 계정의 skill·plugin 동기화 설정을 유지합니다.
@@ -76,7 +80,9 @@ link된 로그인을 거부하고, 복사하면 그 계정을 다른 home과 공
 **Authorize**를 누르자 로그인이 끝났습니다("Login successful.").
 **아직 검증하지 않은 것:** `<folder>/input`으로 입력하는 code.
 
-## macOS {#macos}
+<a name="macos"></a>
+
+## macOS
 
 Claude Code는 로그인을 `HOME` 밖인 사용자의 Keychain에 둡니다. 그러면 한 Mac의 두 회사가
 Claude Code 로그인 하나를 공유할 수 있습니다. 이 내용은 Mac에서 검증하지 않았습니다.
