@@ -200,6 +200,18 @@ Task에서 뺍니다.
    checkout을 만들었으면 그것도 적습니다. 그다음 이번 update가 무엇을 바꿨는지 적은 comment를 그 Task에
    남깁니다.
 
+### 설치 폼 다시 만들기 {#refresh-setup-form}
+
+Update로 설치 페이지가 바뀌면 설치 서비스가 시작할 때 `Choose an unused HTML path` 오류를
+낼 수 있습니다. 설치가 완료된 뒤 서비스를 중지하고, 기존 HTML의 이름을 바꿔 비공개 설치
+폴더로 옮긴 다음, 업데이트한 checkout에서 서비스를 시작합니다. Config, runner, result 경로와
+port 및 언어 옵션은 그대로 씁니다. 설치 서비스가 기존 연결 정보를 쓰고 설치가 시작된 적이
+있음을 확인할 수 있도록 config 옆의 `.pair`와 `.launch` 파일을 보관합니다.
+
+macOS에서 HTML이 바탕 화면, 문서, 다운로드 또는 iCloud Drive에 있었다면 LaunchAgent의
+`--html` 경로를 비공개 설치 폴더 안으로 바꿉니다. LaunchAgent를 다시 로드한 뒤 새 HTML을 열어
+기존 설치 결과가 표시되는지 확인합니다.
+
 ## 회사의 ASM checkout {#asm}
 
 AR은 회사의 preset을 회사 전용

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { setTimeout } from 'node:timers/promises'
-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
@@ -108,8 +108,9 @@ test('a paired desktop form authorizes one runner invocation and reconnects afte
   for (let i = 0; i < 100 && (await state()).result?.status !== 'needs-attention'; i++) await setTimeout(25)
   assert.deepEqual((await state()).result, { status: 'needs-attention', message: 'runner-no-result' })
   const prompt = await readFile(promptFile, 'utf8')
-  assert.ok(prompt.includes(JSON.stringify(configFile)))
-  assert.ok(prompt.includes(JSON.stringify(resultFile)))
+  // On macOS the temporary directory is reached through /var -> /private/var.
+  assert.ok(prompt.includes(JSON.stringify(await realpath(configFile))))
+  assert.ok(prompt.includes(JSON.stringify(await realpath(resultFile))))
   assert.ok(!prompt.includes(choices.purpose))
   assert.equal(prompt.split('\nEND\n').length, 2)
   await writeFile(resultFile, JSON.stringify({ status: 'needs-attention', message: 'Open the test sign-in page.' }))
