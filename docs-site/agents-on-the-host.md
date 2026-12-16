@@ -9,7 +9,9 @@ account saved in Paperclip), Paperclip replaces that with a folder it makes for 
 instance's temp directory (observed on Paperclip 2026.1117.0). This page says what an agent may do
 on the host. It is the same for every adapter.
 
-## One permission default {#permissions}
+<a name="permissions"></a>
+
+## One permission default
 
 An agent's CLI runs without a sandbox of its own and without approval prompts, and its extra
 arguments name no sandbox, approval mode or additional folder. Setup step 8 of
@@ -28,7 +30,9 @@ It is the default for these reasons:
   one adapter and fail on another.
 - No one answers an approval prompt during a run.
 
-## What an agent can reach {#reach}
+<a name="reach"></a>
+
+## What an agent can reach
 
 An agent can read, change and run what the installation's OS user can.
 
@@ -38,7 +42,9 @@ An agent can read, change and run what the installation's OS user can.
 | Windows | The same inside the WSL distribution, and Windows too: its drives, mounted under `/mnt/<drive>`, and its programs, which WSL starts from Linux. Both act as the Windows user who runs the distribution, whichever Linux user the agent is. So an agent can work with a program installed on Windows, and it can read and change that Windows user's files. Paper Kit leaves both on; WSL's [interop](https://learn.microsoft.com/windows/wsl/wsl-config#interop-settings) and [automount](https://learn.microsoft.com/windows/wsl/wsl-config#automount-settings) settings turn them off for a distribution. |
 | macOS | The files and programs of the user who is logged in and runs the service. The instance directory is under that user's home ([macOS](./manage-existing-company.md#macos)). |
 
-## Where a workspace goes {#workspaces}
+<a name="workspaces"></a>
+
+## Where a workspace goes
 
 A CLI can load agent files from the folders above its working folder, whatever `HOME` is
 ([Codex](./vendors/codex.md#instruction-files),

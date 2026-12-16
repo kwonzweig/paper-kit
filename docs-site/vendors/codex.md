@@ -12,7 +12,9 @@ the adapter itself.
 Run every command here as the OS user that owns the installation. `<root>` is the instance
 directory; `<root>/home` is the instance home, which the service gives the agents as `HOME`.
 
-## Install the CLI {#install}
+<a name="install"></a>
+
+## Install the CLI
 
 The service runs agents with a `PATH` of the directory of the host config's `nodePath`, then
 `/usr/local/bin`, `/usr/bin` and `/bin` (on macOS also `/opt/homebrew/bin`). Install the CLI where
@@ -31,12 +33,16 @@ says: npm cannot install into the prefix of a Node that another user owns.
 
 Paperclip checks that the CLI is new enough for the chosen model when it tests the agent.
 
-## Sign in {#sign-in}
+<a name="sign-in"></a>
+
+## Sign in
 
 - **Codex subscription**: [its page](./codex-subscription.md) says how it is signed in inside the instance home.
 - **Codex API**: [its page](./codex-api.md) says how its key is set.
 
-## Adapter and models {#models}
+<a name="models"></a>
+
+## Adapter and models
 
 Each agent's adapter type is `codex_local`, with the model in `adapterConfig.model` and
 `"engine": "cli"` beside it, so that the agent runs the `codex` installed above. Read the agent
@@ -57,7 +63,9 @@ environment test (**Run test** on the agent's Harness / Runtime page).
 Codex may load account plugins after it starts, so the skills a Codex agent can use are not only
 the ones Paperclip assigned to it.
 
-## Permissions {#permissions}
+<a name="permissions"></a>
+
+## Permissions
 
 Merge `"dangerouslyBypassApprovalsAndSandbox": true` into the same `adapterConfig`. Paperclip then
 starts `codex` with `--dangerously-bypass-approvals-and-sandbox`, which is the
@@ -77,7 +85,9 @@ comes with the bypass. `--skip-git-repo-check`, which Paperclip adds to an agent
 stay: the bypass already lets the CLI run in a folder that is not a Git repository (observed with
 Codex CLI 0.172.0).
 
-## Instruction files above the working folder {#instruction-files}
+<a name="instruction-files"></a>
+
+## Instruction files above the working folder
 
 Inside a Git repository, Codex loads `AGENTS.md` from that repository and nothing from the folders
 above it. Outside one, it loads `AGENTS.md` or `AGENTS.override.md` and `.agents/skills` from the
@@ -87,7 +97,9 @@ change this.
 [Where a workspace goes](../agents-on-the-host.md#workspaces) says what follows for a workspace
 and for the instance directory.
 
-## A home for each run {#run-homes}
+<a name="run-homes"></a>
+
+## A home for each run
 
 For an agent on an AI connection, Paperclip gives each Codex run its own `CODEX_HOME` in
 `<root>/data/instances/<id>/companies/<company-id>/codex-home/skill-runtimes/<agent-id>/`, or in

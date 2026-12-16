@@ -11,7 +11,9 @@ The agent reads the repository's README and then
 [INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md), which it follows
 step by step.
 
-## What you need {#accounts}
+<a name="accounts"></a>
+
+## What you need
 
 | You need | For |
 | --- | --- |
@@ -23,7 +25,9 @@ step by step.
 Paperclip itself needs no account and no subscription. GitHub is connected to it with a token that you
 make on GitHub, or with one approval through Paperclip Cloud.
 
-## Local setup form {#questions}
+<a name="questions"></a>
+
+## Local setup form
 
 Double-click the `paper-kit-setup.html` file the agent gives you. Fill in the fields and press
 **Install** to start the installation agent. The file connects to the receiver the agent sets
@@ -41,7 +45,9 @@ the private setup folder. For quick access, make a Finder alias to it.
 The agent selects a current flagship model at its highest reasoning effort for CAO and the next
 tier for other roles from the accounts you chose.
 
-## The steps {#steps}
+<a name="steps"></a>
+
+## The steps
 
 Set up [Paperclip Connectors](https://docs.paperclip.ing/connectors/) as the default way for agents
 from different providers to access shared services in the same workspace. Each agent can also use
@@ -59,7 +65,9 @@ skills, plugins, and tools available in its own runtime.
 | Sign in the agent accounts | The agent gives you each sign-in page in the same message as the Connectors page, so you do both in one sitting. Open each and click through it. If the provider shows a code instead, read it to the agent. |
 | Sign in to Google Drive | Open Google's [Personal mode](https://console.cloud.google.com/auth/overview/personal) page, choose **Desktop app**, continue and download the JSON file. Then open the link the agent gives you and allow the access. The company can then see only the files it puts on your Drive itself. |
 
-## Adding a predefined team {#paths}
+<a name="paths"></a>
+
+## Adding a predefined team
 
 CAO leads the company and AR reports to CAO. To import a predefined team, include the
 public GitHub folder URL in **Additional requests**, for example a package from
@@ -69,7 +77,9 @@ under CAO. You or CAO can resume them as needed.
 Paperclip refuses a package whose skills point to external sources without a pinned commit. The
 agent reports that instead of changing the package.
 
-## Bringing in an existing company {#existing}
+<a name="existing"></a>
+
+## Bringing in an existing company
 
 To put a company that already runs in another Paperclip under Paper Kit, name it in
 **Additional requests**. The agent then moves that company into the new instance with
@@ -85,7 +95,9 @@ or CAO resume the roles as needed. The agent writes down which routines were on 
 back on once its role runs here. Keep the old
 Paperclip stopped but in place until you are sure nothing is missing.
 
-## What you have afterwards {#result}
+<a name="result"></a>
+
+## What you have afterwards
 
 - One isolated Paperclip instance for this company, with its own home, temp directory, database and loopback port.
   Its service starts through Paper Kit's launcher. On Windows a logon task keeps WSL running.

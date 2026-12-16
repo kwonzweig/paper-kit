@@ -10,7 +10,9 @@ on the [Claude Code](./claude-code.md) page.
 Run every command here as the OS user that owns the installation. `<root>` is the instance
 directory; `<root>/home` is the instance home, which the service gives the agents as `HOME`.
 
-## Sign in inside the instance home {#sign-in}
+<a name="sign-in"></a>
+
+## Sign in inside the instance home
 
 On Linux, Claude Code keeps its login in `~/.claude` and `~/.claude.json`. With `HOME` set to the
 instance home, both files belong to this installation. Keep the user’s existing account skill and plugin sync preferences.
@@ -78,7 +80,9 @@ this way with the real CLI, its input from the pipe and its output to a file und
 `systemd-run --user`, and the user's click on **Authorize** ended it ("Login successful.").
 **Not yet verified:** the code typed through `<folder>/input`.
 
-## macOS {#macos}
+<a name="macos"></a>
+
+## macOS
 
 Claude Code keeps its login in the user's Keychain, outside `HOME`. Two companies on one
 Mac may then share one Claude Code login. This is not verified on a Mac.

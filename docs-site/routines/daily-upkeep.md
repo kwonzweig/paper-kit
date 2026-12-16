@@ -11,7 +11,9 @@ run reports on its own Task.
 When something goes wrong, that Task comes to you and says what. The other parts are done all the
 same, and the next run that goes through closes the Task.
 
-## What it removes, copies and keeps {#rules}
+<a name="rules"></a>
+
+## What it removes, copies and keeps
 
 | What | Rule |
 | --- | --- |
@@ -27,7 +29,9 @@ Not copied: the agents' sign-ins, the key that opens the company's
 [secrets](https://docs.paperclip.ing/reference/api/secrets/), and project folders. Code belongs in its
 Git repository.
 
-## Where the copies are {#drive}
+<a name="drive"></a>
+
+## Where the copies are
 
 In `Paperclip/<company name>/` on the Google Drive you signed in with.
 
@@ -47,7 +51,9 @@ rclone --config "<root>/home/.config/rclone/rclone.conf" copy \
   "<root>/data/instances/<id>/data/storage/<company id>/issues/<Task id>"
 ```
 
-## Install the PostgreSQL client {#psql}
+<a name="psql"></a>
+
+## Install the PostgreSQL client
 
 The backup check and restore use `psql` to load the database copy. On macOS, install
 [libpq with Homebrew](https://formulae.brew.sh/formula/libpq) using `brew install libpq`.
@@ -55,7 +61,9 @@ On Debian or Ubuntu, including under WSL, install `postgresql-client`. Paper Kit
 `PATH` and in Homebrew's usual libpq directories. For another location, set `PAPERCLIP_PSQL_PATH`
 to the absolute path of `psql` when running `scripts/restore.mjs`.
 
-## Set it up {#setup}
+<a name="setup"></a>
+
+## Set it up
 
 Setup does all of this for a new company. For a company without it, run these from the Paper Kit
 checkout, which has to stay where it is: Paperclip runs the script from there.
@@ -105,7 +113,9 @@ checkout, which has to stay where it is: Paperclip runs the script from there.
 When Google has ended the sign-in, for example after a changed password, the Task says so. Run step 3
 again without `--client`.
 
-## Bring the company back {#restore}
+<a name="restore"></a>
+
+## Bring the company back
 
 Install the [PostgreSQL client](#psql) before you restore a copy.
 

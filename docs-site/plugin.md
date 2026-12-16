@@ -12,7 +12,9 @@ repository.
 <!--@include: ./public/plugin-check.svg-->
 </div>
 
-## What it reads {#reads}
+<a name="reads"></a>
+
+## What it reads
 
 **Its config, one row per company.** Two settings, saved by setup:
 
@@ -35,7 +37,9 @@ the revision recorded on each.
 **When.** Once a day, through its daily job, for every company with a config row; and when someone
 presses **Check now** on the plugin's page, for that company.
 
-## What it writes {#writes}
+<a name="writes"></a>
+
+## What it writes
 
 - **Its own state:** the time and result of the last check, and the Task it opened for each preset
   revision.
@@ -58,7 +62,9 @@ agent's adapter, model, account, budget, heartbeat or pause state, any other age
 and opens no Task. The page shows the cause, such as a GitHub HTTP error, an invalid configuration,
 or a `.paperclip.yaml` file that could not be parsed.
 
-## Its page {#page}
+<a name="page"></a>
+
+## Its page
 
 <img src="/paper-kit-page.png" alt="The Paper Kit page of a company after Check now: the CAO and AI Resources rows, both Up to date, and the Paper Kit entry in the sidebar">
 
@@ -84,7 +90,9 @@ cancel that Task after confirming the agent has the intended instructions and sk
 The footer says how this copy is updated: installed from npm and updated through Paperclip's plugin
 update, or installed from a local build and updated by hand.
 
-## How it is updated {#update}
+<a name="update"></a>
+
+## How it is updated
 
 A preset change needs no plugin update: the next check reads it. The plugin itself is updated
 through Paperclip's own plugin path, by hand, when the user asks; Paperclip has no automatic plugin

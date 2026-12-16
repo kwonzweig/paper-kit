@@ -1,7 +1,9 @@
 ---
 title: Paper Kit plugin
 ---
-# Paper Kit plugin {#paper-kit-plugin}
+<a name="paper-kit-plugin"></a>
+
+# Paper Kit plugin
 
 Paper Kit plugin은 [Paperclip plugin](https://docs.paperclip.ing/administration/plugins/)입니다. CAO와 AI Resources(AR)에 기록된 preset revision을
 [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager)(ASM)의 export와 대조합니다. 다르면 AR에게 Task를 엽니다. npm package는
@@ -11,7 +13,9 @@ Paper Kit plugin은 [Paperclip plugin](https://docs.paperclip.ing/administration
 <!--@include: ../public/plugin-check.svg-->
 </div>
 
-## 읽는 것 {#reads}
+<a name="reads"></a>
+
+## 읽는 것
 
 **Config, 회사마다 한 행.** 설치할 때 저장하는 설정 두 개입니다.
 
@@ -33,7 +37,9 @@ preset의 package ID와 revision(preset 내용의 digest)이 들어 있습니다
 **시점.** 하루 한 번 daily job으로 config 행이 있는 모든 회사를, 그리고 plugin 페이지에서 누군가
 **Check now**를 누르면 그 회사를 확인합니다.
 
-## 쓰는 것 {#writes}
+<a name="writes"></a>
+
+## 쓰는 것
 
 - **자체 state:** 마지막 확인의 시각과 결과, 그리고 preset revision마다 연 Task.
 - **회사와 다른 preset revision마다 Task 하나.** AR에게 assign하고 todo로 엽니다. 제목은
@@ -55,7 +61,9 @@ Paperclip의 [자동 Source update](https://docs.paperclip.ing/guides/org/skills
 **설정이 잘못됐거나 export를 읽을 수 없으면** 확인 실패를 기록하고 Task를 열지 않습니다.
 페이지에는 설정 오류, GitHub의 HTTP 오류, `.paperclip.yaml` 형식 오류 등 실패한 원인이 표시됩니다.
 
-## Plugin 페이지 {#page}
+<a name="page"></a>
+
+## Plugin 페이지
 
 <img src="/paper-kit-page.png" alt="Check now를 누른 뒤의 회사 Paper Kit 페이지: CAO 행과 AI Resources 행이 모두 Up to date이고, sidebar에 Paper Kit 항목이 있습니다">
 
@@ -81,7 +89,9 @@ instruction과 skill이 의도한 상태인지 확인한 뒤 그 Task를 취소�
 Footer에는 이 사본을 어떻게 update하는지 나옵니다. npm으로 설치했다면 Paperclip의 plugin update로,
 local build로 설치했다면 직접 update합니다.
 
-## Update 방법 {#update}
+<a name="update"></a>
+
+## Update 방법
 
 Preset이 바뀌어도 plugin을 update할 필요는 없습니다. 다음 확인 때 바뀐 preset을 읽습니다. Plugin
 자체는 사용자가 요청할 때 Paperclip의 plugin 경로로 직접 update합니다. Paperclip에는 자동 plugin update가 없습니다. npm

@@ -39,7 +39,9 @@ If `<root>/paperclip` does not exist, run `host-prepare` from a current clone wi
 It writes the command. If it then asks for the service to be stopped, run
 `<root>/paperclip service stop --instance <id>` and run `host-prepare` again; it starts the service.
 
-## Check and repair the host {#host}
+<a name="host"></a>
+
+## Check and repair the host
 
 | Task | Command |
 | --- | --- |
@@ -49,7 +51,9 @@ It writes the command. If it then asks for the service to be stopped, run
 | Run any other Paperclip CLI command | `<root>/paperclip <command>`. |
 | Update Paperclip | Only when the user asks. Press **Run** on Daily upkeep first, so that today's copy is on Google Drive. Inside WSL, see [the Board's sign-in](#wsl-sign-in) before you go on. Then follow [Update Paperclip to the latest version](https://docs.paperclip.ing/how-to/update-paperclip/) in Paperclip's docs; on this host `paperclipai` is `<root>/paperclip`. |
 
-## Start, stop and restart the service {#service}
+<a name="service"></a>
+
+## Start, stop and restart the service
 
 Only through `<root>/paperclip`:
 
@@ -74,7 +78,9 @@ foreground, stop the service, check that `service status` shows it inactive, the
 `systemctl --user disable paperclipai-<id>.service` on Linux, and on Windows disable the logon task
 `PaperKit-<id>-WSL`. Turn both back on to resume.
 
-## The Board's sign-in inside WSL {#wsl-sign-in}
+<a name="wsl-sign-in"></a>
+
+## The Board's sign-in inside WSL
 
 From 2026.1202.0 on, a Paperclip without a sign-in answers only programs on its own computer, and it
 counts a browser on Windows as another one: the Board shows "Board access required" there. An instance
@@ -91,7 +97,9 @@ company's API without a key needs one afterwards. The company's agents have thei
 4. Run the `install` command of [Daily upkeep](./routines/daily-upkeep.md#setup) again, so that its
    Tasks go to the new login.
 
-## When the disk fills up {#disk}
+<a name="disk"></a>
+
+## When the disk fills up
 
 Read the newest Daily upkeep Task first. It lists the size of the database, its backups, the attachments and the run
 logs, and what is free. If there is no Task from today or yesterday, find out why: the company or the
@@ -109,7 +117,9 @@ routine is paused, or the service was not running.
   space again for new files. To give it back to Windows, every distribution has to be stopped, so ask
   the user first ([WSL disk space](https://learn.microsoft.com/windows/wsl/disk-space)).
 
-## Update the plugin {#update-the-plugin}
+<a name="update-the-plugin"></a>
+
+## Update the plugin
 
 Only when the user asks. The plugin's page footer says how this copy was installed.
 
@@ -135,13 +145,17 @@ page.
 
 A change to the CAO or AR preset needs no plugin update: the next check reads it.
 
-## The plugin's update Tasks {#plugin-tasks}
+<a name="plugin-tasks"></a>
+
+## The plugin's update Tasks
 
 The plugin opens a Task for AR when the recorded and exported preset revisions differ. While AR is paused,
 Paperclip marks that Task blocked and asks the Board to decide. After AR is resumed, the Board sets
 the Task back to todo. If an update Task is still open when the page shows **Up to date**, compare the agent’s actual instructions and assigned skills with its preset before cancelling the Task.
 
-## When work stops {#when-work-stops}
+<a name="when-work-stops"></a>
+
+## When work stops
 
 The CAO looks for stopped work at the start of each run, but Paperclip leaves some steps to the
 Board. The **Blocked** tab of the inbox says what each Task waits for, and Paperclip's
@@ -159,7 +173,9 @@ When work keeps stopping for the same reason, the cause is in the presets, in Pa
 setup. For the CAO or AR preset, [open an issue in ASM](https://github.com/kwonzweig/agent-stack-manager/issues/new/choose):
 a fix there reaches every company.
 
-## Update Paper Kit {#update-paper-kit}
+<a name="update-paper-kit"></a>
+
+## Update Paper Kit
 
 Only when the user asks. A change to a skill or to the CAO or AR preset needs no update: it reaches the
 company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)).
@@ -211,7 +227,9 @@ company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)
    ASM project and checkout if step 4 made them. Then add a comment on that Task that says what this
    update changed.
 
-### Refresh the setup form {#refresh-setup-form}
+<a name="refresh-setup-form"></a>
+
+### Refresh the setup form
 
 An update that changes the setup page can make the receiver report `Choose an unused HTML path`
 at startup. Once setup is complete, stop the receiver, move the old HTML into the private setup
@@ -223,7 +241,9 @@ If the receiver's HTML was on Desktop, Documents, Downloads or iCloud Drive on m
 `--html` in the LaunchAgent to put the regenerated file in the private setup directory.
 Reload the LaunchAgent and open the regenerated HTML to check that it shows the existing result.
 
-## The company's ASM checkout {#asm}
+<a name="asm"></a>
+
+## The company's ASM checkout
 
 AR builds the company's presets in its own checkout of
 [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager), the primary workspace of the
@@ -244,7 +264,9 @@ does.
 To take in what is new in the original, ask AR to commit its work and run `git pull origin main` there,
 then to export and review the presets that changed.
 
-## Skills {#skills}
+<a name="skills"></a>
+
+## Skills
 
 Skills follow their [Sources](https://docs.paperclip.ing/guides/org/skills/#sync-skills-from-a-github-repository).
 Each Source tracks a branch with Paperclip's
@@ -264,14 +286,18 @@ same repair. To repair it, press **Reconnect** on
 the GitHub connection on the company's Connectors page, `http://127.0.0.1:<port>/<issue prefix>/apps`,
 and check again. If other companies use the same GitHub account, verify that each can still read its Source repositories after reconnecting.
 
-## Back up and restore {#backup}
+<a name="backup"></a>
+
+## Back up and restore
 
 [Daily upkeep](./routines/daily-upkeep.md) copies the company to the user's Google Drive every day. Its
 page says [what is copied](./routines/daily-upkeep.md#rules), how to
 [prove a copy works](./routines/daily-upkeep.md#setup) and how to
 [bring the company back](./routines/daily-upkeep.md#restore).
 
-## Update a routine {#routines}
+<a name="routines"></a>
+
+## Update a routine
 
 When a routine's `TASK.md` in the Paper Kit repository changed, update the clone and run:
 
@@ -284,7 +310,9 @@ triggers as they are. It keeps everything under **Company-specific setup**.
 `node scripts/import.mjs routines` without `--replace` adds a routine the
 company does not have yet and leaves the others alone.
 
-## Sign in again {#sign-in}
+<a name="sign-in"></a>
+
+## Sign in again
 
 When an agent's run fails because its account is signed out, start the sign-in on that account's
 page with `HOME=<root>/home` ([Codex subscription](./vendors/codex-subscription.md#sign-in),
@@ -292,7 +320,9 @@ page with `HOME=<root>/home` ([Codex subscription](./vendors/codex-subscription.
 background, give the user only the page to open and say what it signs in to, never a command to
 run or a code to type into a terminal. Do not copy a login from another home.
 
-## Change an agent's adapter {#change-adapter}
+<a name="change-adapter"></a>
+
+## Change an agent's adapter
 
 Only when the user asks. The agent keeps its role, its instructions, its skills and its
 permissions: the [permission default](./agents-on-the-host.md#permissions) is the same on every
@@ -323,7 +353,9 @@ adapter.
 4. Run the environment test for the new adapter, as setup step 8 does, before the agent runs
    again.
 
-## Move to another host {#move}
+<a name="move"></a>
+
+## Move to another host
 
 The company moves through its copy on Google Drive, whole: its history, skills, Sources, routines and
 plugin come along.
@@ -339,7 +371,9 @@ plugin come along.
    a folder on the old host. Bring those files over yourself, to
    [where a workspace goes](./agents-on-the-host.md#workspaces).
 
-## Where the instance files are {#files}
+<a name="files"></a>
+
+## Where the instance files are
 
 | Path | Contents |
 | --- | --- |
@@ -353,7 +387,9 @@ plugin come along.
 | `~/.config/systemd/user/paperclipai-<id>.service` | The service unit on Linux, with Paper Kit's drop-in in `paperclipai-<id>.service.d/` beside it and its enable link in `default.target.wants/`. |
 | `~/Library/LaunchAgents/ing.paperclip.paperclipai.<id>.plist` | The service on macOS. |
 
-## macOS {#macos}
+<a name="macos"></a>
+
+## macOS
 
 Leave `runtimeDir` out of the host config and keep `<root>` under the user's home. The
 service runs only while its user is logged in to the desktop.

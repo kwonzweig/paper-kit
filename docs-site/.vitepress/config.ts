@@ -65,6 +65,21 @@ export default defineConfig({
   srcExclude: ['**/README.md'],
   base: process.env.DOCS_BASE || '/',
   cleanUrls: true,
+  markdown: {
+    config(md) {
+      // GitHub uses the named anchor. VitePress puts the same ID on the heading for its outline.
+      md.core.ruler.before('anchor', 'named_heading_anchor', ({ tokens }) => {
+        for (let index = 0; index < tokens.length - 3; index += 1) {
+          const [open, inline, close, heading] = tokens.slice(index, index + 4)
+          if (open.type !== 'paragraph_open' || inline.type !== 'inline' || close.type !== 'paragraph_close' || heading.type !== 'heading_open') continue
+          const name = inline.content.match(/^<a name="([a-z\d-]+)"><\/a>$/)?.[1]
+          if (!name) continue
+          heading.attrSet('id', name)
+          tokens.splice(index, 3)
+        }
+      })
+    }
+  },
   // VitePress 1.6.4's prefetch observer reads SVGAnchorElement.pathname, which is undefined.
   // The diagrams are inline SVGs whose boxes link to their repositories.
   router: { prefetchLinks: false },

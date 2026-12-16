@@ -21,7 +21,9 @@ CAO looks only in the company's cleanup folders and keeps:
 Each run lists on its Task what it removed, what it kept for the Board to decide, and the free disk
 space before and after.
 
-## Set it up {#setup}
+<a name="setup"></a>
+
+## Set it up
 
 Setup turns it on for Sundays at 10:00. This line at the end of the routine's description names the
 cleanup folders:

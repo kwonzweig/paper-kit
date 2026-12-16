@@ -1,7 +1,9 @@
 ---
 title: 소개
 ---
-# Paper Kit {#paper-kit}
+<a name="paper-kit"></a>
+
+# Paper Kit
 
 Paper Kit은 추천 agent 둘을 갖춘 나만의 로컬 Paperclip 회사를 설치합니다. 사용자가 지시하는 유일한
 agent인 CAO와, 회사에 필요한 role을 채용하고 그 skill을 관리하는 AI Resources(AR)입니다.
@@ -12,7 +14,9 @@ agent인 CAO와, 회사에 필요한 role을 채용하고 그 skill을 관리하
 <!--@include: ../public/structure.svg-->
 </div>
 
-## 설치하는 것 {#what-it-sets-up}
+<a name="what-it-sets-up"></a>
+
+## 설치하는 것
 
 - 자체 home, temp directory, database, loopback port를 가진 격리된 로컬 Paperclip instance와, Paper Kit의 launcher로
   시작하는 service.
@@ -33,7 +37,9 @@ Paper Kit은 skill도 agent도 담고 있지 않고, ASM의 어떤 것도 호출
 export한 뒤 그 export로 role을 채용하며, 외부 role도 그 package의 agent file에서 같은 방식으로
 채용합니다.
 
-## 누가 무엇을 소유하나 {#who-owns-what}
+<a name="who-owns-what"></a>
+
+## 누가 무엇을 소유하나
 
 | 소유자 | 소유하는 것 |
 | --- | --- |
@@ -42,7 +48,9 @@ export한 뒤 그 export로 role을 채용하며, 외부 role도 그 package의 
 | 원본 skill repository | 각 skill의 내용 |
 | [Paper Kit](https://github.com/kwonzweig/paper-kit) | Host와 import script, routine, plugin, 이 문서 |
 
-## 다음 {#next}
+<a name="next"></a>
+
+## 다음
 
 - 회사 설치: [설치](./setup.md).
 - Agent 계정 로그인: [Codex subscription](./vendors/codex-subscription.md), [Codex API](./vendors/codex-api.md),

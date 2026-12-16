@@ -144,6 +144,19 @@ for (const file of mdFiles) {
   const rel = path.relative(docsRoot, file).split(path.sep).join('/')
   const fromId = rel.replace(/\.md$/, '')
   const body = fs.readFileSync(file, 'utf8')
+  for (const [, name] of body.matchAll(/^#{1,6} .+ \{#([^}]+)\}[ \t]*$/gm)) {
+    errors.push(`GitHub anchor: ${rel} uses a heading ID suffix for #${name}; use a named anchor before the heading`)
+  }
+  if (builtHtml.has(fromId)) {
+    const rendered = documentBody(builtHtml.get(fromId))
+    const ids = [...rendered.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+    const headings = new Set([...rendered.matchAll(/<h[1-6]\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]))
+    for (const [, name] of body.matchAll(/^<a name="([a-z\d-]+)"><\/a>[ \t]*\r?\n(?:[ \t]*\r?\n)+#{1,6} /gm)) {
+      if (!headings.has(name) || ids.filter((id) => id === name).length !== 1) {
+        errors.push(`GitHub anchor: ${rel} must render #${name} as exactly one heading ID`)
+      }
+    }
+  }
   const sourceLinks = [
     ...[...body.matchAll(linkRe)].map((match) => ({ raw: match[1], switchLocale: false })),
     ...[...body.matchAll(/^\s*\[[^\]]+\]:\s*<?([^\s>]+)/gm)].map((match) => ({ raw: match[1], switchLocale: false })),

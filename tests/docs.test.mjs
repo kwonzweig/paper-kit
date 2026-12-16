@@ -105,6 +105,21 @@ test('Korean rendered fragments are checked against the actual built IDs', (t) =
   rejects(fixture(t, { body: { 'ko/index': '<a href="/ko/page#missing">Page</a>' } }), /rendered link: dead anchor/)
 })
 
+test('GitHub-facing headings reject VitePress-only ID suffixes', (t) => {
+  rejects(fixture(t, { markdown: { page: '# Title\n\n## Setup {#accounts}\n' } }), /GitHub anchor: page\.md.*#accounts/)
+})
+
+test('a named anchor renders as exactly one VitePress heading ID', async (t) => {
+  const markdown = { page: '# Title\n\n<a name="accounts"></a>\n\n## Setup\n' }
+  for (const [name, body] of [
+    ['missing', '<h2>Setup</h2>'],
+    ['duplicated', '<a id="accounts"></a><h2 id="accounts">Setup</h2>']
+  ]) await t.test(name, (t) => rejects(fixture(t, { markdown, body: { page: body } }), /GitHub anchor: page\.md.*#accounts/))
+  const body = { page: '<h2 id="accounts">Setup</h2>', 'ko/page': '<h2 id="accounts">설치</h2>' }
+  const result = fixture(t, { markdown, body }).run()
+  assert.equal(result.status, 0, result.output)
+})
+
 test('localized pages respect a deployment base', (t) => {
   const site = fixture(t, { base: '/review/', markdown: { 'ko/index': '[Page](/review/ko/page?view=all#heading)' } })
   const result = site.run()
