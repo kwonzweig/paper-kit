@@ -1,0 +1,15 @@
+{
+  "name": "paper-kit-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "scripts": {
+    "dev": "vitepress dev --host 127.0.0.1 --port 8766 --strictPort",
+    "build": "vitepress build"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

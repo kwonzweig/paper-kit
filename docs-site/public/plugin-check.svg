@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="616" viewBox="0 0 760 616" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" style="max-width:100%;height:auto" aria-labelledby="pk-plugin-check-title">
+<title id="pk-plugin-check-title">Paper Kit plugin check</title>
+<defs><marker id="pk-plugin-check-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#73726C" stroke-width="1.5"/></marker></defs>
+<rect width="760" height="616" fill="#FFFFFF"/>
+<rect x="40" y="20" width="320" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="200" y="39" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Daily check</text>
+<text x="200" y="58" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">cron 0 3 * * *, every configured company</text>
+<rect x="400" y="20" width="320" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="560" y="39" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Check now</text>
+<text x="560" y="58" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">button on the Paper Kit page, its company</text>
+<polyline points="200,74 200,96 380,96 380,114" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<polyline points="560,74 560,96 380,96" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<rect x="160" y="116" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="380" y="135" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Read the company's config row</text>
+<text x="380" y="154" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">defaults: kwonzweig/agent-stack-manager on main</text>
+<polyline points="380,170 380,192" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<rect x="160" y="194" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="380" y="213" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Read each preset's .paperclip.yaml</text>
+<text x="380" y="232" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">exports/paperclip/cao and ar, over public HTTPS</text>
+<rect x="620" y="194" width="130" height="70" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="685" y="213" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Read fails</text>
+<text x="685" y="232" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">no Task; the page</text>
+<text x="685" y="250" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">shows the cause</text>
+<polyline points="600,221 618,221" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<polyline points="380,248 380,270" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<rect x="160" y="272" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="380" y="291" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Compare with the company's CAO and AR</text>
+<text x="380" y="310" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">the revision recorded on each, against ASM's</text>
+<polyline points="380,326 380,348" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<rect x="24" y="350" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="92" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Up to date</text>
+<rect x="168" y="350" width="136" height="32" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="236" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Update available</text>
+<rect x="312" y="350" width="136" height="32" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="380" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Update Task open</text>
+<rect x="456" y="350" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="524" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Not in this company</text>
+<rect x="600" y="350" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="668" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Check failed</text>
+<text x="380" y="398" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">the status of each row on the page</text>
+<polyline points="380,410 380,432" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<text x="388" y="421" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">a revision differs and no Task is open</text>
+<rect x="160" y="434" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="380" y="453" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Opens one Task, assigned to AI Resources</text>
+<text x="380" y="472" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">&quot;Apply ASM preset update: CAO&quot; or AR, as todo</text>
+<polyline points="380,488 380,510" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
+<rect x="160" y="512" width="440" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="380" y="531" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">AI Resources applies it</text>
+<text x="380" y="550" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">instruction file, skill Sources, skills, revision</text>
+<rect x="20" y="589" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="40" y="596" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">Paper Kit plugin</text>
+<rect x="156" y="589" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="176" y="596" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">outside the plugin</text>
+</svg>

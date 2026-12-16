@@ -1,0 +1,44 @@
+{
+  "name": "@kwonzweig/paper-kit-plugin",
+  "version": "0.1.1",
+  "description": "Compares the recorded CAO and AI Resources preset revisions with the ASM exports and opens a Task for AI Resources when the revisions differ.",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/kwonzweig/paper-kit/blob/main/docs-site/plugin.md",
+  "bugs": "https://github.com/kwonzweig/paper-kit/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwonzweig/paper-kit.git",
+    "directory": "plugin"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "paperclipPlugin": {
+    "manifest": "dist/manifest.js",
+    "worker": "dist/worker.js",
+    "ui": "dist/ui"
+  },
+  "keywords": [
+    "paperclip",
+    "paperclip-plugin"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node build.mjs && node --test test/*.test.ts",
+    "prepack": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "devDependencies": {
+    "@paperclipai/plugin-sdk": "2026.1106.0",
+    "@paperclipai/shared": "2026.1106.0",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.18",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

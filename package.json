@@ -1,0 +1,20 @@
+{
+  "name": "paper-kit",
+  "private": true,
+  "description": "Sets up a local Paperclip company with a suggested CAO and AI Resources.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwonzweig/paper-kit.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "structure": "node scripts/render-structure.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

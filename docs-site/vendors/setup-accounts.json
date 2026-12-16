@@ -1,0 +1,22 @@
+[
+  {
+    "id": "codex-subscription",
+    "label": { "en": "Codex subscription", "ko": "Codex subscription" },
+    "description": { "en": "Sign in with a ChatGPT account that includes Codex.", "ko": "Codex를 이용할 수 있는 ChatGPT 계정으로 로그인합니다." }
+  },
+  {
+    "id": "claude-code-subscription",
+    "label": { "en": "Claude Code subscription", "ko": "Claude Code subscription" },
+    "description": { "en": "Sign in with a Claude account that includes Claude Code.", "ko": "Claude Code를 이용할 수 있는 Claude 계정으로 로그인합니다." }
+  },
+  {
+    "id": "codex-api",
+    "label": { "en": "Codex API", "ko": "Codex API" },
+    "description": { "en": "Use a separately billed OpenAI API key during installation.", "ko": "설치 단계에서 별도로 과금되는 OpenAI API 키를 사용합니다." }
+  },
+  {
+    "id": "claude-code-api",
+    "label": { "en": "Claude Code API", "ko": "Claude Code API" },
+    "description": { "en": "Use a separately billed Anthropic API key during installation.", "ko": "설치 단계에서 별도로 과금되는 Anthropic API 키를 사용합니다." }
+  }
+]

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="604" viewBox="0 0 960 604" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" style="max-width:100%;height:auto" aria-labelledby="pk-structure-title">
+<title id="pk-structure-title">Paper Kit structure</title>
+<defs><marker id="pk-structure-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#73726C" stroke-width="1.5"/></marker></defs>
+<rect width="960" height="604" fill="#FFFFFF"/>
+<rect x="60" y="24" width="204" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="162" y="43" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">User</text>
+<text x="162" y="62" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">only instructs the CAO</text>
+<rect x="280" y="24" width="204" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="382" y="43" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Your agent</text>
+<text x="382" y="62" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">any agent on the machine</text>
+<rect x="44" y="120" width="896" height="144" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<a href="https://github.com/kwonzweig/paper-kit"><text x="924" y="142" font-size="14" font-weight="600" fill="#085041" text-anchor="end" dominant-baseline="central">Paper Kit</text></a>
+<text x="924" y="162" font-size="12" fill="#0F6E56" text-anchor="end" dominant-baseline="central">kwonzweig/paper-kit</text>
+<rect x="60" y="176" width="204" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="162" y="195" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Manual</text>
+<text x="162" y="214" font-size="11" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">Manage an existing company</text>
+<text x="162" y="232" font-size="11" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">for agents that manage it</text>
+<rect x="280" y="176" width="204" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="382" y="195" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Setup</text>
+<text x="382" y="214" font-size="11" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">Local form and INSTALL.md</text>
+<rect x="500" y="176" width="204" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="602" y="195" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Paper Kit plugin</text>
+<text x="602" y="214" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">@kwonzweig/</text>
+<text x="602" y="232" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">paper-kit-plugin</text>
+<rect x="720" y="176" width="204" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="822" y="195" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Routines</text>
+<text x="822" y="214" font-size="11" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">Daily upkeep, a script</text>
+<text x="822" y="232" font-size="11" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">company/: Disk cleanup</text>
+<rect x="44" y="320" width="380" height="208" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<a href="https://github.com/paperclipai/paperclip"><text x="60" y="342" font-size="14" font-weight="600" fill="#3C3489" text-anchor="start" dominant-baseline="central">Your Paperclip company</text></a>
+<text x="60" y="362" font-size="12" fill="#534AB7" text-anchor="start" dominant-baseline="central">isolated instance, one company</text>
+<rect x="60" y="384" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="142" y="403" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">CAO</text>
+<text x="142" y="422" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">the user's contact</text>
+<rect x="244" y="384" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="326" y="403" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">AI Resources (AR)</text>
+<text x="326" y="422" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">hires roles</text>
+<rect x="244" y="456" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<a href="https://github.com/kwonzweig/agent-stack-manager"><text x="326" y="475" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Company's own ASM</text><text x="326" y="494" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">run by AR</text></a>
+<rect x="520" y="320" width="220" height="88" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<a href="https://github.com/kwonzweig/agent-stack-manager"><text x="630" y="339" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">ASM: CAO and AR presets</text><text x="630" y="358" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">kwonzweig/agent-stack-manager</text><text x="630" y="376" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">exports/paperclip/cao and ar</text><text x="630" y="394" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">on main</text></a>
+<rect x="760" y="320" width="180" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="850" y="339" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">User's Google Drive</text>
+<text x="850" y="358" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">the last 7 daily copies</text>
+<polyline points="60,52 24,52 24,412 58,412" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="16" y="230" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 16 230)">instructs</text>
+<polyline points="382,80 382,174" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="388" y="100" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">follows INSTALL.md</text>
+<polyline points="296,80 190,174" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="236" y="100" font-size="12" fill="#5F5E5A" text-anchor="end" dominant-baseline="central">manages with</text>
+<polyline points="382,248 382,318" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="376" y="290" font-size="12" fill="#5F5E5A" text-anchor="end" dominant-baseline="central">creates, imports</text>
+<polyline points="512,248 404,382" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="482" y="300" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">opens update Task</text>
+<polyline points="602,248 602,318" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="608" y="290" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">reads exports daily</text>
+<polyline points="840,248 840,318" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="846" y="290" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">copy daily</text>
+<polyline points="518,412 426,412" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="472" y="378" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">CAO and AR</text>
+<text x="472" y="392" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">imported</text>
+<polyline points="326,436 326,454" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
+<text x="334" y="445" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">hires through</text>
+<rect x="20" y="553" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="40" y="560" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">Paper Kit, this repo</text>
+<rect x="182" y="553" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="202" y="560" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">Paperclip</text>
+<rect x="274" y="553" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="294" y="560" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">outside Paper Kit</text>
+<text x="20" y="586" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">Paper Kit, Your Paperclip company and ASM link to their repositories.</text>
+</svg>

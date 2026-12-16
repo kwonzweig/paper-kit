@@ -1,0 +1,10 @@
+schemaVersion: 7
+agents:
+  cao:
+    role: general
+    runtime:
+      heartbeat:
+        enabled: false
+    metadata:
+      agentStackManagerPackageId: cao
+      agentStackManagerRevision: 1ee881d1379f7109cce10aff73d40c96e7891c3d51d3ba461c588e75a8a5cfbe

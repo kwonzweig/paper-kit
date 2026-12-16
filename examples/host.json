@@ -1,0 +1,10 @@
+{
+  "root": "<ABSOLUTE_NEW_INSTANCE_DIRECTORY>",
+  "instanceId": "<INSTANCE_ID>",
+  "port": 0,
+  "databasePort": 0,
+  "bootstrapCli": "<ABSOLUTE_BOOTSTRAP_DIRECTORY>/node_modules/paperclipai/dist/index.js",
+  "nodePath": "<ABSOLUTE_NODE_24_EXECUTABLE>",
+  "userHomeDir": "<ABSOLUTE_USER_HOME>",
+  "runtimeDir": "/run/user/<UID>"
+}

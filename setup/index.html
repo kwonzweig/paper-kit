@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Company setup | Paper Kit</title>
+  <link rel="stylesheet" href="./setup.css">
+  <script src="./setup.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <span class="brand">Paper Kit</span>
+      <div class="language" role="group" aria-label="Language">
+        <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-language="ko" lang="ko" aria-label="한국어">한국어</button>
+      </div>
+    </div>
+  </header>
+  <main class="layout" aria-labelledby="page-title">
+    <h1 id="page-title" data-text="pageTitle">Company setup</h1>
+    <nav class="progress" aria-label="Setup sections">
+      <ol id="steps"></ol>
+    </nav>
+    <div class="workspace">
+      <p id="load-message" role="status" class="feedback" data-text="loading">Loading setup…</p>
+      <button id="retry" class="secondary" type="button" data-text="retry" hidden>Try again</button>
+      <form id="setup-form" hidden>
+        <div id="stage"></div>
+        <p role="alert" class="feedback error" id="form-error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary" id="forward">Confirm settings</button>
+        </div>
+      </form>
+      <section class="result" id="result" hidden></section>
+      <noscript>This setup requires JavaScript. 설정을 진행하려면 JavaScript가 필요합니다.</noscript>
+    </div>
+  </main>
+</body>
+</html>

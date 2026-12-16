@@ -1,0 +1,10 @@
+schemaVersion: 7
+agents:
+  ar:
+    role: general
+    runtime:
+      heartbeat:
+        enabled: false
+    metadata:
+      agentStackManagerPackageId: ar
+      agentStackManagerRevision: 830be5dff56b56f0222ddd75e5955c1c4d26b351d02248b4fa6a40d6394515cb

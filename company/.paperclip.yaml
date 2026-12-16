@@ -1,0 +1,5 @@
+schemaVersion: 7
+routines:
+  disk-cleanup:
+    status: paused
+    triggers: []
