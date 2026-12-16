@@ -1,0 +1,72 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # The host tests run only on Linux with Node 24, because the host
+          # script requires 24.11 or newer. On any other Node they are skipped.
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      # The plugin has its own package; its tests build it first.
+      - name: Plugin tests
+        run: |
+          npm --prefix plugin ci
+          npm --prefix plugin test
+
+      # npm test never builds the docs, so this is what catches a broken
+      # @include or a missing page.
+      - name: Build docs
+        run: |
+          npm --prefix docs-site ci
+          npm --prefix docs-site run build
+
+      - name: Check docs on the built site
+        run: node scripts/check-docs.mjs docs-site
+
+      # The diagrams in docs-site/public/ are drawn from the files; this fails
+      # when one was not redrawn after a change. npm test runs it too.
+      - name: Check the diagrams are current
+        run: node scripts/render-structure.mjs --check
+
+  macos-host:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Exercise the paired setup form
+        run: |
+          npm ci --ignore-scripts
+          node --test tests/setup-form.test.mjs tests/setup-page.test.mjs
+
+      - name: Install Paperclip and exercise the user service
+        run: bash tests/macos-host.sh
