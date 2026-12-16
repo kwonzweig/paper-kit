@@ -104,8 +104,11 @@ Paper Kit does not run on Windows itself. Use WSL and do the whole setup inside 
 
 Open Terminal in the graphical session of the macOS user who will own the company. Run
 `launchctl print "gui/$(id -u)" >/dev/null` to check that this user's launchd domain exists.
-Keep the checkout, private setup directory and instance under this user's home. Use the chosen
-Node binary's physical path from
+Keep the checkout, private setup directory and instance under this user's home, outside
+Desktop, Documents, Downloads and iCloud Drive. These locations require the app running in the
+background to have its own access. [macOS file access](https://support.apple.com/guide/security/controlling-app-access-to-files-secddd1d86a6/web)
+
+Use the chosen Node binary's physical path from
 `node -p 'require("node:fs").realpathSync(process.execPath)'`.
 
 The setup receiver and Paperclip run as LaunchAgents. They start when this user signs in.
@@ -152,8 +155,8 @@ Have Git and Python 3.11 or newer available for Agent Stack Manager in step 3.
    ```
 
    Use absolute paths. Add `--lang ko` to open in Korean, or `--result <path>` for a custom
-   private result path. Give this paired HTML file only to the user on this machine. Put
-   it somewhere they can keep it, such as their desktop.
+   private result path. Give this paired HTML file only to the user on this machine. On macOS,
+   write it in the private setup directory. The user can make a Finder alias to it.
    On WSL, write the HTML on the Windows side and test it in the Windows browser. Keep the
    runner config, confirmed plan, pairing state and result under the Linux user's home.
    Register the command as a systemd user service on Linux or a launchd user agent on macOS.

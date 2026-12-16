@@ -211,6 +211,18 @@ company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)
    ASM project and checkout if step 4 made them. Then add a comment on that Task that says what this
    update changed.
 
+### Refresh the setup form {#refresh-setup-form}
+
+An update that changes the setup page can make the receiver report `Choose an unused HTML path`
+at startup. Once setup is complete, stop the receiver, move the old HTML into the private setup
+directory under a different name, and start the receiver from the updated checkout. Keep the
+original config, runner, result, port and language options. Keep the `.pair` and `.launch` files
+beside the config so the receiver reuses the pairing and knows setup has already started.
+
+If the receiver's HTML was on Desktop, Documents, Downloads or iCloud Drive on macOS, use
+`--html` in the LaunchAgent to put the regenerated file in the private setup directory.
+Reload the LaunchAgent and open the regenerated HTML to check that it shows the existing result.
+
 ## The company's ASM checkout {#asm}
 
 AR builds the company's presets in its own checkout of

@@ -27,8 +27,8 @@ make on GitHub, or with one approval through Paperclip Cloud.
 
 Double-click the `paper-kit-setup.html` file the agent gives you. Fill in the fields and press
 **Install** to start the installation agent. The file connects to the receiver the agent sets
-up on your machine. Keep it on your desktop to reopen it and check progress after signing
-back in.
+up on your machine. Reopen it after signing back in to check progress. On macOS, the file stays in
+the private setup folder. For quick access, make a Finder alias to it.
 
 1. **Company name and purpose.** The purpose becomes the company description and goes to CAO in
    its first Task.
