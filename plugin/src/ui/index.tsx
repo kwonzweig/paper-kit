@@ -1,5 +1,5 @@
 // The Paper Kit page in the company sidebar (docs-site/plugin.md, Its page): one Check now button,
-// the plugin version, and one row each for CAO and AI Resources. It renders
+// the plugin version, and one row per preset. It renders
 // what the worker's "status" data returns and shows no IDs.
 import { useState, type ComponentType } from 'react';
 import {

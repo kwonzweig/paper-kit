@@ -8,6 +8,7 @@ import { readConfig, type PaperKitConfig } from './config.ts';
 export const PRESETS = [
   { id: 'cao', label: 'CAO', title: 'CAO' },
   { id: 'ar', label: 'AI Resources', title: 'AR' },
+  { id: 'asa', label: 'AI Slop Auditor', title: 'ASA' },
 ] as const;
 
 export type PresetId = (typeof PRESETS)[number]['id'];

@@ -23,13 +23,17 @@ async function fixture(t) {
   const config = await write(path.join(h.base, 'setup.json'), JSON.stringify({ companyName: 'Moss: Games', purpose: 'Build games', accounts: [account.id] }))
   const state = {
     company: { id: COMPANY, name: 'Moss: Games', description: 'Build games', issuePrefix: 'MOS', status: 'active' },
-    cao: { id: 'chief', role: 'ceo', status: 'idle', name: 'CAO', urlKey: 'cao', metadata: { agentStackManagerPackageId: 'cao' } },
-    ar: { id: 'hr', reportsTo: 'chief', status: 'idle', name: 'AI Resources', metadata: { agentStackManagerPackageId: 'ar' }, adapterConfig: { cwd: asm } },
+    cao: { id: 'chief', role: 'ceo', status: 'idle', name: 'CAO', urlKey: 'cao', metadata: { agentStackManagerPackageId: 'cao' },
+      runtimeConfig: { heartbeat: { enabled: false } } },
+    ar: { id: 'hr', reportsTo: 'chief', status: 'idle', name: 'AI Resources', metadata: { agentStackManagerPackageId: 'ar' }, adapterConfig: { cwd: asm },
+      runtimeConfig: { heartbeat: { enabled: true, intervalSec: 86400, skipTimerWhenNoActionableWork: false } } },
+    asa: { id: 'audit', reportsTo: 'chief', status: 'idle', name: 'AI Slop Auditor', metadata: { agentStackManagerPackageId: 'asa' },
+      runtimeConfig: { heartbeat: { enabled: true, intervalSec: 86400, skipTimerWhenNoActionableWork: false } } },
     project: { id: 'project', companyId: COMPANY }, workspace: { isPrimary: true, cwd: asm },
     cleanup: { id: 'cleanup', title: 'Disk cleanup', status: 'paused', description: 'Name `Cleanup folders:` below.\n\n## Company-specific setup', triggers: [] },
   }
   const steps = []
-  const answers = { [`/companies/${COMPANY}`]: () => state.company, [`/companies/${COMPANY}/agents`]: () => [state.cao, state.ar],
+  const answers = { [`/companies/${COMPANY}`]: () => state.company, [`/companies/${COMPANY}/agents`]: () => [state.cao, state.ar, state.asa],
     '/projects/project': () => state.project, '/projects/project/workspaces': () => [state.workspace],
     [`/companies/${COMPANY}/routines`]: () => [state.cleanup], '/routines/cleanup': () => state.cleanup }
   const dependencies = {
@@ -44,7 +48,7 @@ async function fixture(t) {
     installUpkeep: async ({ root, company, drive, asm: checkout }) => { steps.push(['install', root, company, drive, checkout]); return { nextRunAt: '2035-01-05T00:00:00.000Z' } },
     check: async ({ drive }) => { steps.push(['restore', drive]); return { day: '2035-01-04' } },
   }
-  const finish = () => finishSetup({ config, root: h.root, company: COMPANY, project: 'project', asm }, dependencies)
+  const finish = (heartbeat) => finishSetup({ config, root: h.root, company: COMPANY, project: 'project', asm, heartbeat }, dependencies)
   return { h, asm, git, state, steps, dependencies, finish, resultFile: path.join(h.base, 'setup-result.json') }
 }
 
@@ -54,6 +58,7 @@ test('installs the daily upkeep, restores its first backup and writes the result
   // Drive and the shell take the folder name as it is, so it carries no slash or colon.
   assert.deepEqual(f.steps, [['install', f.h.root, COMPANY, 'drive:Paperclip/Moss- Games', f.asm], ['restore', 'drive:Paperclip/Moss- Games']])
   const result = JSON.parse(await readFile(f.resultFile, 'utf8'))
+  assert.deepEqual(result.presets, ['CAO', 'AI Resources', 'AI Slop Auditor'])
   assert.deepEqual([result.status, result.companyUrl, result.caoUrl], ['ready', 'http://127.0.0.1:3100/MOS', 'http://127.0.0.1:3100/MOS/agents/cao'])
   assert.deepEqual([result.backup.folder, result.backup.restoredDay, result.backup.nextRunAt], ['Paperclip/Moss- Games', '2035-01-04', '2035-01-05T00:00:00.000Z'])
 })
@@ -65,6 +70,13 @@ test('does nothing while the company differs from what was confirmed', async (t)
     [({ state }) => { state.project.companyId = 'another' }, /ASM project/],
     [({ state }) => { state.workspace.isPrimary = false }, /primary workspace/],
     [({ state }) => { state.ar.reportsTo = null }, /report to CAO/],
+    [({ state }) => { state.asa.reportsTo = 'hr' }, /report to CAO/],
+    [({ state }) => { state.asa.status = 'paused' }, /enabled/],
+    [({ state }) => { state.asa.metadata = {} }, /AI Slop Auditor/],
+    [({ state }) => { state.cao.runtimeConfig.heartbeat.enabled = true }, /heartbeat/],
+    [({ state }) => { state.ar.runtimeConfig.heartbeat.intervalSec = 3600 }, /heartbeat/],
+    [({ state }) => { state.asa.runtimeConfig.heartbeat.enabled = false }, /heartbeat/],
+    [({ state }) => { state.asa.runtimeConfig.heartbeat.skipTimerWhenNoActionableWork = true }, /heartbeat/],
     [({ state }) => { state.cao.status = 'paused' }, /enabled/],
     [({ state, asm }) => { state.ar.adapterConfig.cwd = path.dirname(asm) }, /working folder/],
     [({ state }) => { delete state.ar.adapterConfig }, /working folder/],
@@ -78,6 +90,16 @@ test('does nothing while the company differs from what was confirmed', async (t)
     assert.equal(f.state.cleanup.status, 'paused')
     await assert.rejects(readFile(f.resultFile), { code: 'ENOENT' })
   }
+})
+
+test('the setup check verifies explicit user timer choices without changing them', async (t) => {
+  const f = await fixture(t)
+  f.state.ar.runtimeConfig.heartbeat.enabled = false
+  f.state.asa.runtimeConfig.heartbeat.intervalSec = 7200
+  await assert.rejects(f.finish(['ar=off', 'asa=3600']), /heartbeat/)
+  await f.finish(['ar=off', 'asa=7200'])
+  assert.equal(f.state.ar.runtimeConfig.heartbeat.enabled, false)
+  assert.equal(f.state.asa.runtimeConfig.heartbeat.intervalSec, 7200)
 })
 
 test('turns the weekly cleanup on once, in the home of the company\'s runs', async (t) => {

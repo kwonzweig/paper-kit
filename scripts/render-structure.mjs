@@ -170,9 +170,10 @@ function structure(s) {
   svg.add(svg.text(60, 362, 'isolated instance, one company', { ramp: 'purple', size: 12, sub: true }));
   svg.box(60, 384, 164, 'plain', 'CAO', ['the user\'s contact']);
   svg.box(244, 384, 164, 'plain', 'AI Resources (AR)', ['hires roles']);
+  svg.box(60, 456, 164, 'plain', 'AI Slop Auditor', ['audits work for CAO']);
   svg.box(244, 456, 164, 'plain', 'Company\'s own ASM', ['run by AR'], { href: asmLink(s) });
-  const presets = s.asm.presets.join(' and ');
-  svg.box(520, 320, 220, 'gray', 'ASM: CAO and AR presets', [s.asm.repository, `${s.asm.folder}/${presets}`, `on ${s.asm.ref}`], { href: asmLink(s) });
+  const presets = s.asm.presets.join(',');
+  svg.box(520, 320, 220, 'gray', 'ASM presets', [s.asm.repository, `${s.asm.folder}/{${presets}}`, `on ${s.asm.ref}`], { href: asmLink(s) });
   svg.box(760, 320, 180, 'gray', 'User\'s Google Drive', ['the last 7 daily copies']);
 
   // Arrows, each with its verb.
@@ -183,7 +184,7 @@ function structure(s) {
   svg.arrow([[512, 248], [404, 382]], 'opens update Task', { at: [482, 300] });
   svg.arrow([[602, 248], [602, 318]], 'reads exports daily', { at: [608, 290] });
   svg.arrow([[840, 248], [840, 318]], 'copy daily', { at: [846, 290] });
-  svg.arrow([[518, 412], [426, 412]], ['CAO and AR', 'imported'], { at: [472, 378], anchor: 'middle' });
+  svg.arrow([[518, 412], [426, 412]], ['presets', 'imported'], { at: [472, 378], anchor: 'middle' });
   svg.arrow([[326, 436], [326, 454]], 'hires through', { at: [334, 445] });
 
   svg.legend(560, [['teal', 'Paper Kit, this repo'], ['purple', 'Paperclip'], ['gray', 'outside Paper Kit']]);
@@ -200,7 +201,7 @@ const STEPS = {
   'Prepare the host': { agent: 'Latest stable Paperclip, host-prepare', user: 'makes the Board login', condition: 'Windows only' },
   'Create the company': { agent: 'Saves the purpose and provisions company ASM' },
   'Connect GitHub': { agent: 'Starts each sign-in, gives both pages in one message, checks both', user: 'allows GitHub, signs in', condition: 'one sitting' },
-  'Bring in CAO, AI Resources and the routines': { agent: 'Imports the presets, routines and any requested team' },
+  'Bring in CAO, AR, ASA and the routines': { agent: 'Imports roles and routines, sets employee timers' },
   'Install the plugin': { agent: 'Installs it and saves the company config row' },
   'Sign in the agent accounts': { agent: 'Checks each login, signs in only what is not signed in yet', user: 'allows Google Drive' },
   "Set each agent's adapter and model": { agent: 'Flagship on CAO, next tier on the rest' },
@@ -248,11 +249,11 @@ function pluginCheck(s) {
   svg.arrow([[560, 74], [560, 96], [380, 96]]);
   svg.box(160, 116, 440, 'teal', 'Read the company\'s config row', [`defaults: ${p.repository} on ${p.ref}`]);
   svg.arrow([[380, 170], [380, 192]]);
-  svg.box(160, 194, 440, 'teal', 'Read each preset\'s .paperclip.yaml', [`${s.asm.folder}/${s.asm.presets.join(' and ')}, over public HTTPS`]);
+  svg.box(160, 194, 440, 'teal', 'Read each preset\'s .paperclip.yaml', [`${s.asm.folder}/{${s.asm.presets.join(',')}}, over public HTTPS`]);
   svg.box(620, 194, 130, 'plain', 'Read fails', ['no Task; the page', 'shows the cause']);
   svg.arrow([[600, 221], [618, 221]]);
   svg.arrow([[380, 248], [380, 270]]);
-  svg.box(160, 272, 440, 'teal', 'Compare with the company\'s CAO and AR', ['the revision recorded on each, against ASM\'s']);
+  svg.box(160, 272, 440, 'teal', 'Compare the company\'s preset revisions', ['one per agent, against ASM\'s']);
   svg.arrow([[380, 326], [380, 348]]);
 
   // The page statuses, as the page words them.
@@ -269,7 +270,7 @@ function pluginCheck(s) {
   });
   svg.add(svg.text(380, 398, 'the status of each row on the page', { size: 12, sub: true, anchor: 'middle' }));
   svg.arrow([[380, 410], [380, 432]], 'a revision differs and no Task is open', { at: [388, 421] });
-  svg.box(160, 434, 440, 'teal', 'Opens one Task, assigned to AI Resources', [`"${p.taskTitle} CAO" or AR, as todo`]);
+  svg.box(160, 434, 440, 'teal', 'Opens one Task, assigned to AI Resources', [`"${p.taskTitle} <role>", as todo`]);
   svg.arrow([[380, 488], [380, 510]]);
   svg.box(160, 512, 440, 'gray', 'AI Resources applies it', ['instruction file, skill Sources, skills, revision']);
   svg.legend(596, [['teal', `${p.displayName} plugin`], ['gray', 'outside the plugin']]);

@@ -5,7 +5,7 @@ title: Paper Kit plugin
 
 # Paper Kit plugin
 
-Paper Kit plugin은 [Paperclip plugin](https://docs.paperclip.ing/administration/plugins/)입니다. CAO와 AI Resources(AR)에 기록된 preset revision을
+Paper Kit plugin은 [Paperclip plugin](https://docs.paperclip.ing/administration/plugins/)입니다. CAO, AI Resources(AR), AI Slop Auditor(ASA)에 기록된 preset revision을
 [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager)(ASM)의 export와 대조합니다. 다르면 AR에게 Task를 엽니다. npm package는
 `@kwonzweig/paper-kit-plugin`이고, source는 Paper Kit repository의 `plugin/`입니다.
 
@@ -26,13 +26,13 @@ Paper Kit plugin은 [Paperclip plugin](https://docs.paperclip.ing/administration
 
 Config 행이 없는 회사는 확인하지 않습니다.
 
-**ASM의 export.** Preset `cao`와 `ar` 각각에 대해, 설정한 ref의
+**ASM의 export.** Preset `cao`, `ar`, `asa` 각각에 대해 설정한 ref의
 `exports/paperclip/<preset>/.paperclip.yaml`을 token 없이 공개 HTTPS로 읽습니다. 이 파일에는
 preset의 package ID와 revision(preset 내용의 digest)이 들어 있습니다. 기본값인 `main`을
 쓰면 Paper Kit을 업데이트하지 않아도 다음 확인에서 preset 변경 사항을 읽습니다. 테스트
 회사에서는 다른 branch, tag 또는 전체 commit ID를 지정할 수 있습니다.
 
-**회사의 agent.** Metadata의 ASM package id로 CAO와 AR을 찾고 각각에 기록된 revision을 읽습니다.
+**회사의 agent.** Metadata의 ASM package ID로 각 직원을 찾고 기록된 revision을 읽습니다.
 
 **시점.** 하루 한 번 daily job으로 config 행이 있는 모든 회사를, 그리고 plugin 페이지에서 누군가
 **Check now**를 누르면 그 회사를 확인합니다.
@@ -43,7 +43,7 @@ preset의 package ID와 revision(preset 내용의 digest)이 들어 있습니다
 
 - **자체 state:** 마지막 확인의 시각과 결과, 그리고 preset revision마다 연 Task.
 - **회사와 다른 preset revision마다 Task 하나.** AR에게 assign하고 todo로 엽니다. 제목은
-  "Apply ASM preset update: CAO"(또는 AR)입니다. 본문에는 preset, 회사의 revision, ASM의 revision,
+  "Apply ASM preset update: CAO"(또는 AR, ASA)입니다. 본문에는 preset, 회사의 revision, ASM의 revision,
   설정된 branch에서 export folder의 commit history link, export link가 있습니다. 그 Task가 열려 있는
   동안에는 두 번째 Task를 열지 않습니다. 같은 revision의 Task가 닫혔다면 다시 열지 않습니다. AR이
   paused인 동안 Paperclip은 그 Task를 blocked로 표시하고 [Board](https://docs.paperclip.ing/guides/welcome/glossary/#board-operator)에게 결정을 요청합니다. AR을 resume한
@@ -65,19 +65,20 @@ Paperclip의 [자동 Source update](https://docs.paperclip.ing/guides/org/skills
 
 ## Plugin 페이지
 
-<img src="/paper-kit-page.png" alt="Check now를 누른 뒤의 회사 Paper Kit 페이지: CAO 행과 AI Resources 행이 모두 Up to date이고, sidebar에 Paper Kit 항목이 있습니다">
-
-회사 sidebar의 **Paper Kit**으로 엽니다. 표 위에 **Check now** 버튼과 plugin 버전이 있습니다. 표에는
-**CAO** 행과 **AI Resources** 행이 있습니다.
+회사 sidebar의 **Paper Kit**으로 엽니다. 표 위에 **Check now** 버튼과 plugin 버전이 있습니다.
+표에는 각 preset이 한 행씩 표시됩니다.
 
 | 열 | 내용 |
 | --- | --- |
-| Role | CAO 또는 AI Resources |
+| Role | CAO, AI Resources 또는 AI Slop Auditor |
 | Agent | link된 agent. 없으면 None |
 | Preset in ASM | 설정한 ref의 preset 폴더 링크 |
 | Company's revision, ASM's revision | 확인에서 비교한 두 revision |
 | Last checked | 마지막 확인 시각 |
 | Status | Not checked yet, Up to date, Update available, Update Task open(link), Not in this company, Check failed. 실패 원인은 표 위에 표시됩니다 |
+
+**Not in this company**는 해당 직원이 없다는 뜻입니다. 기존 회사에 ASA를 추가하려면
+[Paper Kit update](./manage-existing-company.md#update-paper-kit)를 따릅니다.
 
 **Update available**은 확인에서 차이를 찾았지만 Task를 열 수 없었다는 뜻입니다. AR이 없거나 그
 revision의 Task가 이미 닫힌 경우입니다.

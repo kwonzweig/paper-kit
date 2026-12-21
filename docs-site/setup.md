@@ -69,7 +69,7 @@ skills, plugins, and tools available in its own runtime.
 
 ## Adding a predefined team
 
-CAO leads the company and AR reports to CAO. To import a predefined team, include the
+CAO leads the company. AR and ASA report to CAO. To import a predefined team, include the
 public GitHub folder URL in **Additional requests**, for example a package from
 [paperclipai/companies](https://github.com/paperclipai/companies). Extra roles arrive paused
 under CAO. You or CAO can resume them as needed.
@@ -89,7 +89,7 @@ secret values and the activity history stay behind, as
 [What a package contains](https://docs.paperclip.ing/how-to/back-up-and-restore-a-company/#what-a-package-contains)
 says, so you sign in the accounts of those roles again.
 
-CAO and AR are added on top. The former chief and every role that had no manager report to CAO,
+Setup reuses each of the three presets already present and adds any missing ones. The former chief and every role that had no manager report to CAO,
 and each other role keeps its manager. The roles and routines that came along arrive paused; you
 or CAO resume the roles as needed. The agent writes down which routines were on and turns each
 back on once its role runs here. Keep the old
@@ -101,12 +101,14 @@ Paperclip stopped but in place until you are sure nothing is missing.
 
 - One isolated Paperclip instance for this company, with its own home, temp directory, database and loopback port.
   Its service starts through Paper Kit's launcher. On Windows a logon task keeps WSL running.
-- CAO and AR, resumed after the check. The skills Paperclip assigns them come from Sources that track a branch with
+- CAO, AR and ASA, resumed after the check. By default CAO's timer is off. AR and ASA each
+  run a daily heartbeat even with no assigned Task. You can change or disable either timer.
+  The skills Paperclip assigns them come from Sources that track a branch with
   Paperclip's [Automatic updates](https://docs.paperclip.ing/guides/org/skills/#keep-sources-up-to-date) on.
 - Agents that work on this machine as the installation's OS user, with the same permissions on
   every adapter. [How agents use the host](./agents-on-the-host.md) says what they can reach on
   Linux, Windows and macOS.
-- The [Paper Kit plugin](./plugin.md), with both rows **Up to date**.
+- The [Paper Kit plugin](./plugin.md), with three rows showing **Up to date**.
 - A company-owned ASM checkout that AR uses for hiring. It is on a branch of the company's own and
   cannot push to the original.
 - [Daily upkeep](./routines/daily-upkeep.md), which removes what ended runs left and copies the company

@@ -8,7 +8,7 @@ description: The routines Paper Kit adds to a company, each paused with its trig
 
 # Paper Kit routines
 
-This package holds routines only. It has no agents and no skills: CAO and AI Resources come
+This package holds routines only. CAO, AI Resources and AI Slop Auditor come
 from their presets in Agent Stack Manager. Each routine is assigned to CAO and arrives paused
 with its triggers off. Setup turns each one on after its company-specific setup is recorded and
 checked.

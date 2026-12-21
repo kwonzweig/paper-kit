@@ -3,7 +3,7 @@ title: Paper Kit plugin
 ---
 # Paper Kit plugin
 
-The Paper Kit plugin is a [Paperclip plugin](https://docs.paperclip.ing/administration/plugins/). It compares the preset revisions recorded on CAO and AI Resources (AR) with the exports in
+The Paper Kit plugin is a [Paperclip plugin](https://docs.paperclip.ing/administration/plugins/). It compares the preset revisions recorded on CAO, AI Resources (AR) and AI Slop Auditor (ASA) with the exports in
 [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) (ASM). A difference opens a Task for AR. Its npm
 package is `@kwonzweig/paper-kit-plugin`, and its source is `plugin/` in the Paper Kit
 repository.
@@ -25,13 +25,13 @@ repository.
 
 A company without a config row is not checked.
 
-**ASM's exports.** For each preset, `cao` and `ar`, it reads
+**ASM's exports.** For each preset (`cao`, `ar`, `asa`) it reads
 `exports/paperclip/<preset>/.paperclip.yaml` at the configured ref over public HTTPS without a
 token. The file carries the preset's package ID and revision, a digest of the preset's content.
 With the default `main` branch, the next check reads preset changes without a Paper Kit update.
 A test company can use a different branch, tag, or full commit ID.
 
-**The company's agents.** It finds CAO and AR by the ASM package id in their metadata and reads
+**The company's agents.** It finds each agent by the ASM package ID in its metadata and reads
 the revision recorded on each.
 
 **When.** Once a day, through its daily job, for every company with a config row; and when someone
@@ -44,7 +44,7 @@ presses **Check now** on the plugin's page, for that company.
 - **Its own state:** the time and result of the last check, and the Task it opened for each preset
   revision.
 - **One Task for each preset revision that differs from the company**, assigned to AR and opened
-  as todo. Its title is "Apply ASM preset update: CAO" (or AR). Its body gives the preset, the
+  as todo. Its title is "Apply ASM preset update: CAO" (or AR or ASA). Its body gives the preset, the
   company's revision, ASM's revision, a link to the export folder's commit history on the
   configured branch, and the export's link. While that Task is open, no second one is opened. A
   closed Task for the same revision is not opened again. While AR is paused, Paperclip marks the
@@ -66,19 +66,20 @@ or a `.paperclip.yaml` file that could not be parsed.
 
 ## Its page
 
-<img src="/paper-kit-page.png" alt="The Paper Kit page of a company after Check now: the CAO and AI Resources rows, both Up to date, and the Paper Kit entry in the sidebar">
-
 **Paper Kit** in the company sidebar opens it. Above the table are the **Check now** button and
-the plugin version. The table has one row for **CAO** and one for **AI Resources**:
+the plugin version. The table has one row per preset.
 
 | Column | What it shows |
 | --- | --- |
-| Role | CAO or AI Resources |
+| Role | CAO, AI Resources or AI Slop Auditor |
 | Agent | The agent, linked, or None |
 | Preset in ASM | The preset, linked to its folder at the configured ref |
 | Company's revision, ASM's revision | The two revisions the check compared |
 | Last checked | When it was last checked |
 | Status | Not checked yet, Up to date, Update available, Update Task open (linked), Not in this company, or Check failed, with the cause above the table |
+
+**Not in this company** means the agent is missing. To add ASA to an older company, follow
+[Update Paper Kit](./manage-existing-company.md#update-paper-kit).
 
 **Update available** means the check found a difference but could not open a Task: there is no
 AR, or the Task for that revision is already closed.

@@ -1,7 +1,7 @@
 {
   "name": "paper-kit",
   "private": true,
-  "description": "Sets up a local Paperclip company with a suggested CAO and AI Resources.",
+  "description": "Sets up a local Paperclip company with CAO, AI Resources and AI Slop Auditor.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kwonzweig/paper-kit.git"

@@ -2,8 +2,8 @@
 
 Follow this file when you are asked to set up a Paperclip company with
 [Paper Kit](https://github.com/kwonzweig/paper-kit). You end with one isolated local
-[Paperclip](https://github.com/paperclipai/paperclip) instance for one operating company: CAO and
-AI Resources (AR) from their [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager)
+[Paperclip](https://github.com/paperclipai/paperclip) instance for one operating company with CAO, AI Resources (AR)
+and AI Slop Auditor (ASA) from their [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager)
 presets, a company-owned ASM checkout, a [daily upkeep](docs-site/routines/daily-upkeep.md) that
 cleans up and copies the company to the user's Google Drive, and the Paper Kit plugin.
 The user opens a local HTML file and presses **Install** to start the installation agent.
@@ -267,7 +267,8 @@ at `http://127.0.0.1:<port>/<issue prefix>/...`.
 [Paperclip's migration steps](https://docs.paperclip.ing/how-to/back-up-and-restore-a-company/#8-migrating-to-another-instance)
 to import it as the new company.
 
-1. On the source, save the export fidelity report. Record agent and routine states, enabled
+1. On the source, save the export fidelity report. Record each preset's `runtimeConfig.heartbeat`
+   from `GET /api/companies/<company-id>/agents` before export. Record agent and routine states, enabled
    triggers, the repository, branch and chosen skills of each **Skills → Sources** entry, and the
    local workspace paths. Keep a database and filesystem backup alongside the company export.
 2. Let active runs finish, then pause the source company before the final export. Include its
@@ -306,8 +307,8 @@ git -C <asm-workspace> config user.name "<companyName>"
 git -C <asm-workspace> config user.email company@localhost
 ```
 
-Check that `exports/paperclip/cao/.paperclip.yaml` and `exports/paperclip/ar/.paperclip.yaml` are
-present. Follow the local install steps of its
+Check that `exports/paperclip/<preset>/.paperclip.yaml` exists for `cao`, `ar` and `asa`.
+Follow the local install steps of its
 [README](https://github.com/kwonzweig/agent-stack-manager#readme) in this checkout so AR can use its
 CLI and API when needed. Setup needs only the install, not `serve`. On Ubuntu, WSL included,
 `python3 -m venv` stops with "ensurepip is not available" until `sudo apt install python3-venv` has
@@ -356,7 +357,7 @@ check the connection as item 3 below says and verify each login using its docume
    (the reason above) and go on to step 5 without this check. The setup record of step 9 lists the
    connection as pending, and the user can make it later on the same page.
 
-## 5. Bring in CAO, AI Resources and the routines
+## 5. Bring in CAO, AR, ASA and the routines
 
 From the clone, in this order, one command at a time. Go on to the next only when the one before
 succeeded. A command that answers `skill_source_github_rate_limited` means that GitHub was read
@@ -367,6 +368,7 @@ again.
 ```sh
 node scripts/import.mjs preset cao --root <root> --company <company-id>
 node scripts/import.mjs preset ar --root <root> --company <company-id>
+node scripts/import.mjs preset asa --root <root> --company <company-id>
 node scripts/import.mjs routines --root <root> --company <company-id>
 ```
 
@@ -379,13 +381,23 @@ node scripts/import.mjs routines --root <root> --company <company-id>
   CAO and paused. Daily upkeep is not among them: the last step installs it and turns these on.
   Without CAO in the company the command creates nothing and fails.
 
-Each command prints what it did, the preset commands with the agent's `id`, and can be run again
-safely. When Paperclip limits how often it scans repositories, the command waits and goes on. Then set
-AR to report to CAO: `PATCH /api/agents/<AR id>` with `{"reportsTo": "<CAO id>"}`.
+Paperclip [disables timers on import](https://github.com/paperclipai/paperclip/blob/v2026.1214.0/server/src/services/company-portability.ts#L1335-L1344).
+The preset commands set and read back the new agents' settings while paused. CAO's timer stays
+off. AR and ASA report to CAO and each runs a daily heartbeat (`intervalSec: 86400`,
+`skipTimerWhenNoActionableWork: false`) even with an empty inbox. ASA gets no extra rights.
+Ordinary assignments still wake each role. The commands reuse agents by ASM package ID on retry.
 
-**If the user asked to bring in an existing company**, CAO and AR arrive beside its roles, and
-its own routines stay as they arrived. Set every agent whose `reportsTo` is empty to report to
-CAO, as for AR, the company's former chief included, and give the former chief a role other than
+For a user exception, append `--heartbeat off` or `--heartbeat <seconds>` to that preset's command.
+An existing agent keeps its timer unless you pass this option. **When moving a company**, pass the
+source setting from step 3 for each moved preset because the imported copy starts off. Follow the
+[AR migration in step 4](docs-site/manage-existing-company.md#update-paper-kit) before resuming a
+moved AR. Compare the printed agent ID, reporting line and heartbeat with the expected
+values before resuming. If interrupted between import and configuration, rerun with the intended
+`--heartbeat` value. When Paperclip limits repository scans, the command waits and retries.
+
+For a moved company, keep existing reporting lines. Set each role other than CAO with no manager
+to report to CAO (`PATCH /api/agents/<id>` with `{"reportsTo": "<CAO id>"}`), the company's former
+chief included, and give the former chief a role other than
 `ceo`: `PATCH /api/agents/<id>` with `{"role": "general"}`. CAO is then the company's only chief,
 and every other role keeps the manager it had.
 
@@ -406,8 +418,8 @@ POST /api/companies/import
 `<package URL>` is the GitHub URL of the package's folder, the one that holds its `COMPANY.md`, for
 example `https://github.com/paperclipai/companies/tree/main/<package>`. The agent slugs are the
 folder names under the package's `agents/`. Its chief, such as its CEO, is the agent whose
-`AGENTS.md` says `reportsTo: null`; leave it out of `agents` and list every other slug, so CAO and
-AR stay and CAO stays on top. Read these through GitHub's contents API, which creates nothing on
+`AGENTS.md` says `reportsTo: null`. Leave it and any copies of the three ASM presets out of `agents`
+and list the remaining slugs. Read these through GitHub's contents API, which creates nothing on
 the host: `GET https://api.github.com/repos/<owner>/<repo>/contents/<package path>/agents?ref=<branch>`
 lists one entry of `"type": "dir"` per agent, whose `name` is the slug, and
 `GET https://api.github.com/repos/<owner>/<repo>/contents/<package path>/agents/<slug>/AGENTS.md?ref=<branch>`
@@ -544,7 +556,7 @@ the setup record of step 9.
 1. Write the setup record in the description of an unassigned Task titled "Paper Kit setup
    record". Include `<root>`, the instance ID, the private host config path, the clone,
    its branch and its commit (`git rev-parse HEAD`), the company and plugin IDs,
-   the plugin version its page shows, the ASM project and checkout path, and any pending work.
+   the plugin version its page shows, the ASM project and checkout path, user timer exceptions and any pending work.
    Create it with `POST /api/companies/<company-id>/issues` and
    `{"title": "Paper Kit setup record", "description": "<the record>"}`. Read back the description
    via `GET /api/issues/<setup-record-task-id>` and keep its ID. On a retry, update the existing
@@ -553,8 +565,8 @@ the setup record of step 9.
 2. `node scripts/host.mjs host-status --config <private-host.json>` reports `"state": "running"`
    with a healthy server.
 3. On the company's **Paper Kit** page (in the sidebar under Work, at
-   `http://127.0.0.1:<port>/<issue prefix>/paper-kit`), press **Check now**. Both rows, CAO and AI
-   Resources, show **Up to date**. Without a browser, the button's call is
+   `http://127.0.0.1:<port>/<issue prefix>/paper-kit`), press **Check now**. The CAO, AI Resources
+   and AI Slop Auditor rows show **Up to date**. Without a browser, the button's call is
    `POST /api/plugins/<plugin id>/actions/check-now` with
    `{"companyId": "<company-id>", "params": {"companyId": "<company-id>"}}`; each row's `status`
    must be `up_to_date`. A row may show **Update Task open** (`task_open`) instead when ASM's `main`
@@ -571,7 +583,7 @@ the setup record of step 9.
    record and do not hold the result back for it. Such a company's Sources read GitHub within the
    anonymous allowance that the whole machine shares, so one can show `"syncState": "error"` until
    the allowance resets within the hour, and then recovers by itself, with nothing to repair.
-5. Resume CAO and AR: `POST /api/agents/<id>/resume`. Its own answer can still say `paused`
+5. Resume CAO, AR and ASA with `POST /api/agents/<id>/resume`. Its own answer can still say `paused`
    (observed on Paperclip 2026.1106.0), so read `GET /api/agents/<id>` until `status` is no longer
    `paused`.
 6. Send the company purpose to CAO in a "Company kickoff" Task via
@@ -589,14 +601,16 @@ the setup record of step 9.
      --project <asm-project-id> --asm <absolute-asm-workspace>
    ```
 
-   The command checks the company, CAO, AR and the ASM checkout against the steps above. It installs
-   [Daily upkeep](docs-site/routines/daily-upkeep.md), runs it once, proves that the copy on Google Drive
+   The command verifies all three roles, their timers, the company and the ASM checkout.
+   Pass each timer exception from step 5, for example `--heartbeat ar=off --heartbeat asa=7200`.
+   It installs [Daily upkeep](docs-site/routines/daily-upkeep.md), runs it once, proves that the copy on Google Drive
    can be restored, and turns the weekly [Disk cleanup](docs-site/routines/disk-cleanup.md) on. Then it
    publishes `ready` with the folder on Google Drive and the next run. When it stops, do what it says and
    run it again. Pass `--result <file>` if you chose a path of your own for the local result. Add the
-   folder and the time of the daily run to the setup record.
+   folder and the time of the daily run to the setup record. Verify the first scheduled checks
+   from the run history when due. A saved timer alone does not confirm a run.
 
-   It needs CAO and AR resumed, and they stay paused while a test of step 8 fails, so it cannot run
+   It needs all three resumed, and they stay paused while a test of step 8 fails, so it cannot run
    while a sign-in of step 7 is still pending. Meanwhile the upkeep's install and the check of its
    copy, items 4 and 5 of [Set it up](docs-site/routines/daily-upkeep.md#setup), can run on their own.
    Run this command once the agents are on.

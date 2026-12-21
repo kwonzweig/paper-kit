@@ -16,7 +16,7 @@
 <polyline points="380,170 380,192" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
 <rect x="160" y="194" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
 <text x="380" y="213" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Read each preset's .paperclip.yaml</text>
-<text x="380" y="232" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">exports/paperclip/cao and ar, over public HTTPS</text>
+<text x="380" y="232" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">exports/paperclip/{cao,ar,asa}, over public HTTPS</text>
 <rect x="620" y="194" width="130" height="70" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
 <text x="685" y="213" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Read fails</text>
 <text x="685" y="232" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">no Task; the page</text>
@@ -24,8 +24,8 @@
 <polyline points="600,221 618,221" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
 <polyline points="380,248 380,270" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
 <rect x="160" y="272" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
-<text x="380" y="291" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Compare with the company's CAO and AR</text>
-<text x="380" y="310" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">the revision recorded on each, against ASM's</text>
+<text x="380" y="291" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Compare the company's preset revisions</text>
+<text x="380" y="310" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">one per agent, against ASM's</text>
 <polyline points="380,326 380,348" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
 <rect x="24" y="350" width="136" height="32" rx="16" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
 <text x="92" y="366" font-size="12" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Up to date</text>
@@ -42,7 +42,7 @@
 <text x="388" y="421" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">a revision differs and no Task is open</text>
 <rect x="160" y="434" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
 <text x="380" y="453" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Opens one Task, assigned to AI Resources</text>
-<text x="380" y="472" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">&quot;Apply ASM preset update: CAO&quot; or AR, as todo</text>
+<text x="380" y="472" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">&quot;Apply ASM preset update: &lt;role&gt;&quot;, as todo</text>
 <polyline points="380,488 380,510" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-plugin-check-arrow)"/>
 <rect x="160" y="512" width="440" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
 <text x="380" y="531" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">AI Resources applies it</text>
