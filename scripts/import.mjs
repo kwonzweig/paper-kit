@@ -1,4 +1,4 @@
-// Brings CAO and AI Resources from their ASM export folders into a Paperclip company, and the
+// Brings the company roles from their ASM export folders into a Paperclip company, and the
 // routines from company/. Paperclip's own import creates no skill Source, refuses unpinned skill
 // stubs and refuses an agent with no adapter on its agent-safe route, so this script makes the
 // calls in order. Every
@@ -12,12 +12,15 @@ import { boardApi, readInstance } from './instance.mjs';
 
 const EXPORTS = 'https://raw.githubusercontent.com/kwonzweig/agent-stack-manager/main/exports/paperclip';
 const COMPANY_DIR = fileURLToPath(new URL('../company/', import.meta.url));
-const PRESETS = ['cao', 'ar'];
+export const PRESETS = ['cao', 'ar', 'asa'];
 const PACKAGE_ID = 'agentStackManagerPackageId';
 const COMPANY_SETUP = '\n\n## Company-specific setup';
-// The company's shape is Paper Kit's, not the preset's: ASM's export writes every agent with the role
-// general and no rights, and setup makes CAO the company's ceo and lets AI Resources create agents.
-const COMPANY_SHAPE = { cao: { role: 'ceo' }, ar: { permissions: { canCreateAgents: true } } };
+// Paperclip can grant hiring on creation when the preset omits permissions.
+const COMPANY_SHAPE = {
+  cao: { role: 'ceo' },
+  ar: { permissions: { canCreateAgents: true } },
+  asa: { permissions: { canCreateAgents: false } },
+};
 
 function frontmatter(text, where) {
   const match = text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -63,7 +66,6 @@ async function readPreset(id, exportBase) {
 // the Instruction body included, is sent as the export has it.
 function withCompanyShape(id, files) {
   const shape = COMPANY_SHAPE[id];
-  if (!shape) return files;
   const agentPath = `agents/${id}/AGENTS.md`;
   const settings = YAML.parseDocument(files['.paperclip.yaml']);
   if (shape.role) settings.setIn(['agents', id, 'role'], shape.role);
@@ -117,7 +119,29 @@ async function ensureSources(api, stubs) {
   return results;
 }
 
-export const findPresetAgent = (agents, id) => agents.find((agent) => agent.metadata?.[PACKAGE_ID] === id);
+export function findPresetAgent(agents, id) {
+  const matches = agents.filter((agent) => agent.status !== 'terminated' && agent.metadata?.[PACKAGE_ID] === id);
+  if (matches.length > 1) throw new Error(`More than one agent has the ${id} preset. Check the company's agents.`);
+  return matches[0];
+}
+
+export function presetHeartbeat(id, value = id === 'cao' ? 'off' : '86400') {
+  if (value === 'off') return { enabled: false };
+  if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) {
+    throw new Error('--heartbeat takes off or a positive interval in seconds.');
+  }
+  return { enabled: true, intervalSec: Number(value), ...(id !== 'cao' && { skipTimerWhenNoActionableWork: false }) };
+}
+
+function matchesHeartbeat(agent, expected) {
+  return Object.entries(expected).every(([key, value]) => agent.runtimeConfig?.heartbeat?.[key] === value);
+}
+
+export function checkHeartbeat(agent, expected) {
+  if (!matchesHeartbeat(agent, expected)) {
+    throw new Error(`Check the heartbeat on ${agent.name}. Expected ${JSON.stringify(expected)}.`);
+  }
+}
 
 const importBody = (companyId, rootPath, files, include) => ({
   source: { type: 'inline', rootPath, files, expectedFileCount: Object.keys(files).length },
@@ -127,24 +151,47 @@ const importBody = (companyId, rootPath, files, include) => ({
   pauseAutomations: true,
 });
 
-export async function importPreset(id, { root, companyId, exportBase = EXPORTS }) {
-  if (!PRESETS.includes(id)) throw new Error('preset takes cao or ar.');
+export async function importPreset(id, { root, companyId, exportBase = EXPORTS, heartbeat }) {
+  if (!PRESETS.includes(id)) throw new Error(`preset takes ${PRESETS.join(', ')}.`);
   const api = await client(root, companyId);
+  const agents = await api.call('GET', `${api.company}/agents`);
+  let agent = findPresetAgent(agents, id);
+  const cao = findPresetAgent(agents, 'cao');
+  if (id !== 'cao' && !cao) throw new Error('Import CAO first.');
+  const expected = agent && heartbeat === undefined ? null : presetHeartbeat(id, heartbeat);
   const preset = await readPreset(id, exportBase);
   const sources = await ensureSources(api, preset.stubs);
-  let agent = findPresetAgent(await api.call('GET', `${api.company}/agents`), id);
   const action = agent ? 'kept' : 'imported';
-  if (!agent) {
+  if (agent) {
+    // Source scans can wait on rate limits. Merge into the current runtime.
+    agent = await api.call('GET', `/agents/${agent.id}`);
+  } else {
     // The board route, because the export has no adapter; the stubs stay out of the files.
     await api.call('POST', '/companies/import', { ...importBody(companyId, id, withCompanyShape(id, preset.files), { agents: true }), agents: [id] });
     agent = findPresetAgent(await api.call('GET', `${api.company}/agents`), id);
     if (!agent) throw new Error(`The import of ${id} finished, but no agent in the company carries the ${id} marker.`);
   }
+  // Paperclip disables timers on import. Apply the policy while the agent is still paused.
+  // An existing off or hourly setting can be deliberate. Only migrate it when explicitly requested.
+  const patch = {};
+  if (id !== 'cao' && !agent.reportsTo) patch.reportsTo = cao.id;
+  if (expected && !matchesHeartbeat(agent, expected)) {
+    const runtime = agent.runtimeConfig;
+    patch.runtimeConfig = { ...runtime, heartbeat: { ...runtime?.heartbeat, ...expected } };
+  }
+  if (Object.keys(patch).length) {
+    await api.call('PATCH', `/agents/${agent.id}`, patch);
+    agent = await api.call('GET', `/agents/${agent.id}`);
+  }
+  if (expected) checkHeartbeat(agent, expected);
+  if (patch.reportsTo && agent.reportsTo !== cao.id) throw new Error(`${agent.name} must report to CAO.`);
   const assigned = await api.call('POST', `/agents/${agent.id}/skills/sync`, { mode: 'add', desiredSkills: preset.slugs });
-  const skills = preset.slugs.map((slug) => (assigned.desiredSkills ?? []).find((key) => key === slug || key.endsWith(`/${slug}`)));
+  // An invalid source can echo the requested slug even when it has no skill version.
+  const skills = preset.slugs.map((slug) => (assigned.desiredSkills ?? [])
+    .find((key) => key.startsWith('github/') && key.endsWith(`/${slug}`)));
   const unresolved = preset.slugs.filter((_slug, index) => !skills[index]);
   if (unresolved.length > 0) throw new Error(`${agent.name} did not get ${unresolved.join(', ')} from its Sources.`);
-  return { preset: id, agent: { id: agent.id, name: agent.name, action }, sources, skills };
+  return { preset: id, agent: { id: agent.id, name: agent.name, action, reportsTo: agent.reportsTo, heartbeat: agent.runtimeConfig?.heartbeat }, sources, skills };
 }
 
 async function readCompany(companyDir) {
@@ -218,26 +265,27 @@ export async function replaceRoutine(slug, { root, companyId, companyDir = COMPA
 }
 
 const usage = `Paper Kit import\n\n`
-  + `  node scripts/import.mjs preset <cao|ar> --root <root> --company <company-id>\n`
+  + `  node scripts/import.mjs preset <cao|ar|asa> [--heartbeat <seconds|off>] --root <root> --company <company-id>\n`
   + `  node scripts/import.mjs routines --root <root> --company <company-id>\n`
   + `  node scripts/import.mjs routines --replace <slug> --root <root> --company <company-id>\n\n`
   + `--root is the instance directory that host-prepare made. preset reads the export folder in ASM,\n`
   + `creates the skill Sources, imports the agent and assigns its skills; it makes CAO the company's ceo\n`
-  + `and gives AI Resources the right to create agents. routines imports the routines in company/ that the\n`
+  + `and gives AI Resources the right to create agents. New AR and ASA timers run daily. An existing\n`
+  + `timer changes only with --heartbeat. routines imports the routines in company/ that the\n`
   + `company does not have, matched by the TASK.md name. --replace writes a routine's title and instructions\n`
   + `again and keeps its company-specific setup, assignee, status and triggers. The calls are made\n`
   + `as the Board, so run this on the instance's host.\n`;
 
 async function main(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true,
-    options: { root: { type: 'string' }, company: { type: 'string' }, replace: { type: 'string' }, help: { type: 'boolean' } } });
+    options: { root: { type: 'string' }, company: { type: 'string' }, heartbeat: { type: 'string' }, replace: { type: 'string' }, help: { type: 'boolean' } } });
   if (values.help) return process.stdout.write(usage);
   const options = { root: values.root, companyId: values.company };
   const [command, id] = positionals;
   let result;
   if (command === 'preset' && positionals.length === 2 && values.replace === undefined) {
-    result = await importPreset(id, options);
-  } else if (command === 'routines' && positionals.length === 1) {
+    result = await importPreset(id, { ...options, heartbeat: values.heartbeat });
+  } else if (command === 'routines' && positionals.length === 1 && values.heartbeat === undefined) {
     result = values.replace === undefined ? await importRoutines(options) : await replaceRoutine(values.replace, options);
   } else throw new Error(usage);
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

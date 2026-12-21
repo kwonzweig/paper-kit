@@ -23,7 +23,7 @@ export interface PageView {
   version: string;
   footer: string;
   // Why the last check failed, shown above the table; null when it passed. A
-  // check fails whole, so one cause covers both rows.
+  // check fails whole, so one cause covers all rows.
   cause: string | null;
   rows: PageRow[];
 }

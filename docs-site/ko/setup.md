@@ -68,7 +68,7 @@ Agent는 고른 계정 중에서 CAO에 현재 flagship model을 가장 높은 r
 
 ## 미리 정의된 팀 추가
 
-CAO가 회사를 이끌고 AR은 CAO에게 보고합니다. 미리 정의된 팀을 가져오려면 **추가 요청**에 공개
+CAO가 회사를 이끌고 AR과 ASA는 CAO에게 보고합니다. 미리 정의된 팀을 가져오려면 **추가 요청**에 공개
 GitHub 폴더 URL을 적습니다. [paperclipai/companies](https://github.com/paperclipai/companies)의
 package를 쓸 수 있습니다. 추가 role은 CAO 아래에 paused 상태로 들어옵니다. 필요할 때 사용자나
 CAO가 resume할 수 있습니다.
@@ -87,7 +87,7 @@ package를 고치지 않고 이를 보고합니다.
 activity 기록은 [What a package contains](https://docs.paperclip.ing/how-to/back-up-and-restore-a-company/#what-a-package-contains)가
 말하는 대로 남으므로, 그 role들의 계정에는 다시 로그인합니다.
 
-CAO와 AR이 그 위에 추가됩니다. 이전 chief와 manager가 없던 role은 CAO에게 보고하고, 나머지
+세 preset 중 이미 있는 직원은 유지하고 빠진 직원만 추가합니다. 이전 chief와 manager가 없던 role은 CAO에게 보고하고, 나머지
 role은 원래 manager를 유지합니다. 함께 온 role과 routine은 paused 상태로 들어오며, role은 필요할 때
 사용자나 CAO가 resume합니다. Agent는 어떤 routine이 켜져 있었는지 적어 두고, 각 routine의 role이
 이곳에서 실행되면 다시 켭니다.
@@ -99,12 +99,14 @@ role은 원래 manager를 유지합니다. 함께 온 role과 routine은 paused 
 
 - 이 회사 전용의 격리된 Paperclip instance 하나. 자체 home, temp directory, database, loopback port가 있고, service는
   Paper Kit의 launcher로 시작합니다. Windows에서는 logon task가 WSL을 계속 실행합니다.
-- 확인 후 resume된 CAO와 AR. Paperclip에서 두 agent에게 배정한 skill은 [Automatic updates](https://docs.paperclip.ing/guides/org/skills/#keep-sources-up-to-date)가 켜진 채
+- 확인 후 resume된 CAO, AR, ASA. 기본적으로 CAO의 타이머는 꺼져 있습니다. AR과 ASA는 배정된 Task가
+  없어도 하루 한 번씩 heartbeat로 점검합니다. 사용자는 각 타이머의 주기를 바꾸거나 끌 수 있습니다.
+  Paperclip에서 세 직원에게 배정한 skill은 [Automatic updates](https://docs.paperclip.ing/guides/org/skills/#keep-sources-up-to-date)가 켜진 채
   branch를 추적하는 Source에서 옵니다.
 - 설치를 소유한 OS 사용자로 이 컴퓨터에서 일하는 agent. 권한은 어느 adapter에서나 같습니다. Linux,
   Windows, macOS에서 agent가 닿을 수 있는 곳은 [Agent가 host를 쓰는 방식](./agents-on-the-host.md)에
   있습니다.
-- 두 행 모두 **Up to date**인 [Paper Kit plugin](./plugin.md).
+- 세 행 모두 **Up to date**인 [Paper Kit plugin](./plugin.md).
 - AR이 채용에 쓰는 회사 전용 ASM checkout. 회사 자체의 branch에 있고 원본에는 push할 수 없습니다.
 - 끝난 run이 남긴 것을 지우고 회사를 내 Google Drive에 복사하는
   [Daily upkeep](./routines/daily-upkeep.md)과 매주 실행하는

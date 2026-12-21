@@ -3,11 +3,9 @@ title: Introduction
 ---
 # Paper Kit
 
-Paper Kit sets up your own local Paperclip company with two suggested agents: a CAO, the one
-agent you give instructions to, and AI Resources (AR), which hires the roles the company needs and
-keeps their skills. It is for people who want to use
-[Paperclip](https://github.com/paperclipai/paperclip) but find it hard to choose the parts
-themselves.
+Paper Kit sets up a local [Paperclip](https://github.com/paperclipai/paperclip) company.
+Give work to CAO, who owns delivery. AI Resources (AR) hires agents and maintains their skills.
+AI Slop Auditor (ASA) independently checks for missed requests and wasted work, then reports to CAO.
 
 <div class="pk-diagram">
 <!--@include: ./public/structure.svg-->
@@ -17,16 +15,16 @@ themselves.
 
 - An isolated local Paperclip instance with its own home, temp directory, database and loopback
   port, and a service that starts through Paper Kit's launcher.
-- One company with CAO and AR, imported from their presets in
+- One company with CAO, AR and ASA, imported from their presets in
   [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) (ASM). A preset is a
-  ready-made agent with its instruction and skill list. CAO's and AR's skills come from skill
+  ready-made agent with its instruction and skill list. Their skills come from skill
   [Sources](https://docs.paperclip.ing/guides/org/skills/#sync-skills-from-a-github-repository),
   the GitHub repositories and branches that Paperclip reads a company's skills from. The Sources
   track the original repositories, so a skill change reaches the company without Paper Kit.
 - A company-owned ASM checkout on a branch of the company's own, and a
   [daily upkeep](./routines/daily-upkeep.md) that cleans up after ended runs and copies the company to
   your Google Drive.
-- The [Paper Kit plugin](./plugin.md), which tells AR when the preset revision recorded on CAO or AR differs
+- The [Paper Kit plugin](./plugin.md), which tells AR when a recorded preset revision differs
   from the corresponding ASM export.
 - [Manage an existing company](./manage-existing-company.md), the manual for the agent that looks
   after the company.
@@ -41,7 +39,7 @@ same way.
 | Owner | What it owns |
 | --- | --- |
 | [Paperclip](https://github.com/paperclipai/paperclip) | Companies, agents, skills and their Sources, Tasks, routines, plugins and runs |
-| [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) | The CAO and AR presets, exported to `exports/paperclip/` |
+| [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) | The CAO, AR and ASA presets, exported to `exports/paperclip/` |
 | The original skill repositories | Each skill's content |
 | [Paper Kit](https://github.com/kwonzweig/paper-kit) | The host and import scripts, the routines, the plugin and these docs |
 

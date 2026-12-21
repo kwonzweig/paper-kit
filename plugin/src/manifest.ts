@@ -6,10 +6,10 @@ import { DEFAULT_CONFIG } from './config.ts';
 const manifest: PaperclipPluginManifestV1 = {
   id: 'kwonzweig.paper-kit',
   apiVersion: 1,
-  version: '0.1.1',
+  version: '0.2.0',
   displayName: 'Paper Kit',
   description:
-    'Compares the recorded CAO and AI Resources preset revisions with the ASM exports and opens a Task for AI Resources when the revisions differ.',
+    'Checks the CAO, AR and ASA presets against ASM exports and assigns updates to AI Resources.',
   author: 'kwonzweig',
   categories: ['automation', 'ui'],
   capabilities: [
@@ -31,7 +31,7 @@ const manifest: PaperclipPluginManifestV1 = {
       repository: {
         type: 'string',
         title: 'Agent Stack Manager repository',
-        description: 'The public GitHub repository, as owner/name, whose exports/paperclip/ folders hold the CAO and AR presets.',
+        description: 'The public GitHub repository, as owner/name, whose exports/paperclip/ folders hold the company presets.',
         default: DEFAULT_CONFIG.repository,
       },
       ref: {
@@ -47,7 +47,7 @@ const manifest: PaperclipPluginManifestV1 = {
     {
       jobKey: 'daily-check',
       displayName: 'Daily check',
-      description: 'Checks CAO and AI Resources against Agent Stack Manager in every configured company.',
+      description: 'Checks CAO, AR and ASA against Agent Stack Manager in every configured company.',
       schedule: '0 3 * * *',
     },
   ],

@@ -22,7 +22,7 @@ const REPOS = {
   'vercel-labs/skills': { id: '1002', paths: ['skills/find-skills/SKILL.md', 'skills/other/SKILL.md'] },
   'kwonzweig/there-is-a-tool-for-that': { id: '1003', paths: ['skills/find-tools/SKILL.md'] },
   'blader/humanizer': { id: '1004', paths: ['SKILL.md'] },
-  'kwonzweig/agent-stack-manager': { id: '1005', paths: ['packages/ar/.apm/skills/technology-research/SKILL.md'] },
+  'kwonzweig/agent-stack-manager': { id: '1005', paths: ['packages/ar/.apm/skills/technology-research/SKILL.md', 'skills/fix-ai-sabotage/SKILL.md'] },
 };
 const BUNDLED = ['paperclipai/paperclip/paperclip', 'paperclipai/paperclip/complain', 'paperclipai/paperclip/suggestion-box'];
 
@@ -86,6 +86,9 @@ function fakePaperclip(exportRoot = fixtures) {
         const agent = {
           id: id(), name: taken ? `${name} 2` : name, role: block.role ?? front.role ?? 'general', status: 'paused',
           adapterType: body.adapterOverrides?.[slug]?.adapterType ?? 'process', reportsTo: null, instructions,
+          // Paperclip disables timers on import, even when the package requests one.
+          runtimeConfig: { ...block.runtime, heartbeat: { ...block.runtime?.heartbeat, enabled: false } },
+          permissions: { canCreateAgents: true, ...block.permissions },
           metadata: {
             agentStackManagerPackageId: block.metadata?.agentStackManagerPackageId,
             agentStackManagerRevision: block.metadata?.agentStackManagerRevision,
@@ -131,6 +134,16 @@ function fakePaperclip(exportRoot = fixtures) {
       return res.end(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
     }
     if (route === `GET ${company}/agents`) return send(res, 200, state.agents);
+    const agentMatch = url.pathname.match(/^\/api\/agents\/([^/]+)$/);
+    if (agentMatch) {
+      const agent = state.agents.find((item) => item.id === agentMatch[1]);
+      if (!agent) return send(res, 404, { error: 'Agent not found' });
+      if (req.method === 'GET') return send(res, 200, agent);
+      if (req.method === 'PATCH') {
+        if (state.ignoreRuntime) return send(res, 200, { ...agent, ...body });
+        return send(res, 200, Object.assign(agent, body));
+      }
+    }
     if (route === `GET ${company}/skill-sources`) return send(res, 200, state.sources);
     if (route === `POST ${company}/skill-sources/discover`) {
       if (state.limited > 0) {
@@ -146,6 +159,7 @@ function fakePaperclip(exportRoot = fixtures) {
       });
     }
     if (route === `POST ${company}/skill-sources`) {
+      state.onCreateSource?.();
       if (state.sources.some((source) => source.repositoryUrl === body.repositoryUrl && source.trackingRef === body.trackingRef)) {
         return send(res, 409, { error: 'This repository and branch are already in Sources. Manage its skills there.' });
       }
@@ -181,7 +195,9 @@ function fakePaperclip(exportRoot = fixtures) {
       if (body.mode === 'add') agent.desiredSkills = [...new Set([...agent.desiredSkills, ...keys])];
       if (body.mode === 'remove') agent.desiredSkills = agent.desiredSkills.filter((key) => !keys.includes(key));
       if (body.mode === 'replace') agent.desiredSkills = [...BUNDLED, ...keys];
-      return send(res, 200, { adapterType: agent.adapterType, desiredSkills: agent.desiredSkills });
+      const desiredSkills = agent.desiredSkills.map((key) =>
+        key.endsWith(`/${state.unresolvedSlug}`) ? state.unresolvedSlug : key);
+      return send(res, 200, { adapterType: agent.adapterType, desiredSkills });
     }
     if (route === `GET ${company}/routines`) return send(res, 200, state.routines);
     const routineMatch = url.pathname.match(/^\/api\/routines\/([^/]+)$/);
@@ -291,7 +307,7 @@ const agentFile = (text) => { const { head, body } = frontmatter(text); return {
 const agentSettings = (text, id) => YAML.parse(text).agents[id];
 
 test('the fixtures are the export as ASM writes it: every agent general, with no rights', () => {
-  for (const id of ['cao', 'ar']) {
+  for (const id of ['cao', 'ar', 'asa']) {
     assert.equal(agentFile(exported(id, `agents/${id}/AGENTS.md`)).front.role, 'general');
     const settings = agentSettings(exported(id, '.paperclip.yaml'), id);
     assert.equal(settings.role, 'general');
@@ -331,6 +347,11 @@ test('preset ar gives AI Resources the right to create agents in .paperclip.yaml
   const arSync = fake.state.calls.filter((call) => call.path === `/api/agents/${ar.id}/skills/sync`);
   assert.deepEqual(arSync.map((call) => call.body.desiredSkills), [agentFile(exported('ar', 'agents/ar/AGENTS.md')).front.skills],
     'the skills are the export\'s');
+}));
+
+test('a desired slug echoed without a resolved source key is not an installed skill', () => withFake(async (fake, options) => {
+  fake.state.unresolvedSlug = 'humanizer';
+  await assert.rejects(importPreset('cao', options), /did not get humanizer/);
 }));
 
 test('preset cao assigns its skills by slug and they resolve to the Source skills', () => withFake(async (fake, options) => {
@@ -385,8 +406,93 @@ test('an export file that cannot be read fails the preset before anything is wri
   assert.deepEqual(fake.writes(), []);
 }));
 
-test('preset accepts only cao and ar', () => withFake(async (_fake, options) => {
-  await assert.rejects(importPreset('web-app-engineer', options), /cao or ar/);
+test('preset accepts only the three company roles', () => withFake(async (_fake, options) => {
+  await assert.rejects(importPreset('web-app-engineer', options), /cao.*ar.*asa/);
+}));
+
+const daily = { enabled: true, intervalSec: 86400, skipTimerWhenNoActionableWork: false };
+
+test('AR and ASA report to CAO and can run with empty inboxes, without starting them during import', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  await importPreset('ar', options);
+  const [cao, ar] = fake.state.agents;
+  assert.deepEqual(ar.runtimeConfig.heartbeat, daily);
+  await importPreset('asa', options);
+  const asa = fake.state.agents[2];
+  assert.equal(asa.name, 'AI Slop Auditor');
+  assert.equal(asa.permissions.canCreateAgents, false);
+  assert.deepEqual(asa.runtimeConfig.heartbeat, daily);
+  assert.equal(cao.runtimeConfig.heartbeat.enabled, false);
+  assert.deepEqual([ar.reportsTo, asa.reportsTo], [cao.id, cao.id]);
+  assert.ok(fake.state.agents.every((agent) => agent.status === 'paused'));
+  const source = fake.state.sources.find((item) => item.fullName === 'kwonzweig/agent-stack-manager');
+  assert.deepEqual(source.entries.map((entry) => entry.path), ['packages/ar/.apm/skills/technology-research/SKILL.md', 'skills/fix-ai-sabotage/SKILL.md']);
+  assert.ok(asa.desiredSkills.some((key) => key.endsWith('/fix-ai-sabotage')));
+}));
+
+test('migration changes the old AR timer in place and keeps later overrides, unrelated runtime and reporting lines', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  const ar = { id: 'old', name: 'AI Resources', reportsTo: 'manager', status: 'idle', metadata: { agentStackManagerPackageId: 'ar' },
+    desiredSkills: ['company-skill'], runtimeConfig: { aiConnection: { id: 'ours' }, heartbeat: {
+      enabled: true, intervalSec: 3600, maxConcurrentRuns: 2, skipTimerWhenNoActionableWork: true, wakeOnAssignment: true,
+    } } };
+  fake.state.agents.push(ar);
+  await importPreset('ar', options);
+  assert.equal(ar.runtimeConfig.heartbeat.intervalSec, 3600, 'a user can also choose hourly');
+  await importPreset('ar', { ...options, heartbeat: '86400' });
+  assert.deepEqual(ar.runtimeConfig, { aiConnection: { id: 'ours' }, heartbeat: { ...daily, maxConcurrentRuns: 2, wakeOnAssignment: true } });
+  assert.equal(ar.reportsTo, 'manager');
+  assert.equal(ar.status, 'idle');
+  assert.ok(ar.desiredSkills.includes('company-skill'));
+  await importPreset('asa', { ...options, heartbeat: 'off' });
+  const asa = fake.state.agents[2];
+  assert.equal(asa.runtimeConfig.heartbeat.enabled, false);
+  ar.runtimeConfig.heartbeat.intervalSec = 7200;
+  const count = fake.writes().length;
+  await importPreset('ar', options);
+  await importPreset('asa', options);
+  assert.equal(ar.runtimeConfig.heartbeat.intervalSec, 7200);
+  assert.equal(asa.runtimeConfig.heartbeat.enabled, false);
+  assert.equal(fake.state.agents.length, 3);
+  assert.ok(fake.writes().slice(count).every((call) => call.path.endsWith('/skills/sync')));
+}));
+
+test('an imported timer reset by Paperclip can be restored and a failed readback blocks success', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  fake.state.ignoreRuntime = true;
+  await assert.rejects(importPreset('ar', options), /heartbeat/i);
+  fake.state.ignoreRuntime = false;
+  await importPreset('ar', { ...options, heartbeat: '7200' });
+  assert.equal(fake.state.agents.length, 2);
+  assert.deepEqual(fake.state.agents[1].runtimeConfig.heartbeat, { ...daily, intervalSec: 7200 });
+}));
+
+test('a slow Source scan does not roll back a concurrent runtime change', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  const ar = { id: 'old', name: 'AI Resources', reportsTo: 'manager', status: 'idle', metadata: { agentStackManagerPackageId: 'ar' },
+    desiredSkills: [], runtimeConfig: { heartbeat: { enabled: true, intervalSec: 3600 } } };
+  fake.state.agents.push(ar);
+  fake.state.onCreateSource = () => { ar.runtimeConfig.heartbeat.maxConcurrentRuns = 3; };
+  await importPreset('ar', { ...options, heartbeat: '86400' });
+  assert.deepEqual(ar.runtimeConfig.heartbeat, { ...daily, maxConcurrentRuns: 3 });
+}));
+
+test('no orphaned auditor is imported and malformed overrides make no writes', () => withFake(async (fake, options) => {
+  await assert.rejects(importPreset('asa', options), /CAO/);
+  await assert.rejects(importPreset('cao', { ...options, heartbeat: '0' }), /heartbeat/);
+  assert.deepEqual(fake.writes(), []);
+}));
+
+test('a terminated auditor is replaced but multiple current auditors are not updated at random', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  await importPreset('asa', options);
+  fake.state.agents[1].status = 'terminated';
+  const next = await importPreset('asa', options);
+  assert.equal(next.agent.action, 'imported');
+  fake.state.agents[1].status = 'idle';
+  const writes = fake.writes().length;
+  await assert.rejects(importPreset('asa', options), /more than one/i);
+  assert.equal(fake.writes().length, writes);
 }));
 
 const companyImport = (fake) => fake.state.calls.find((item) => item.path === '/api/companies/import' && item.body.include.issues);

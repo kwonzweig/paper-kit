@@ -35,10 +35,13 @@
 <rect x="244" y="384" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
 <text x="326" y="403" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">AI Resources (AR)</text>
 <text x="326" y="422" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">hires roles</text>
+<rect x="60" y="456" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
+<text x="142" y="475" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">AI Slop Auditor</text>
+<text x="142" y="494" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">audits work for CAO</text>
 <rect x="244" y="456" width="164" height="52" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="1"/>
 <a href="https://github.com/kwonzweig/agent-stack-manager"><text x="326" y="475" font-size="14" font-weight="600" fill="#2C2C2A" text-anchor="middle" dominant-baseline="central">Company's own ASM</text><text x="326" y="494" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">run by AR</text></a>
 <rect x="520" y="320" width="220" height="88" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
-<a href="https://github.com/kwonzweig/agent-stack-manager"><text x="630" y="339" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">ASM: CAO and AR presets</text><text x="630" y="358" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">kwonzweig/agent-stack-manager</text><text x="630" y="376" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">exports/paperclip/cao and ar</text><text x="630" y="394" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">on main</text></a>
+<a href="https://github.com/kwonzweig/agent-stack-manager"><text x="630" y="339" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">ASM presets</text><text x="630" y="358" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">kwonzweig/agent-stack-manager</text><text x="630" y="376" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">exports/paperclip/{cao,ar,asa}</text><text x="630" y="394" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">on main</text></a>
 <rect x="760" y="320" width="180" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
 <text x="850" y="339" font-size="14" font-weight="600" fill="#444441" text-anchor="middle" dominant-baseline="central">User's Google Drive</text>
 <text x="850" y="358" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">the last 7 daily copies</text>
@@ -57,7 +60,7 @@
 <polyline points="840,248 840,318" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
 <text x="846" y="290" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">copy daily</text>
 <polyline points="518,412 426,412" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
-<text x="472" y="378" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">CAO and AR</text>
+<text x="472" y="378" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">presets</text>
 <text x="472" y="392" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">imported</text>
 <polyline points="326,436 326,454" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-structure-arrow)"/>
 <text x="334" y="445" font-size="12" fill="#5F5E5A" text-anchor="start" dominant-baseline="central">hires through</text>

@@ -63,8 +63,8 @@
 <rect x="20" y="466" width="28" height="28" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
 <text x="34" y="480" font-size="12" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">5</text>
 <rect x="64" y="452" width="440" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
-<text x="284" y="471" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Bring in CAO, AI Resources and the routines</text>
-<text x="284" y="490" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">Imports the presets, routines and any requested team</text>
+<text x="284" y="471" font-size="14" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">Bring in CAO, AR, ASA and the routines</text>
+<text x="284" y="490" font-size="12" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">Imports roles and routines, sets employee timers</text>
 <polyline points="34,506 34,522" fill="none" stroke="#73726C" stroke-width="1.2" marker-end="url(#pk-setup-arrow)"/>
 <rect x="20" y="538" width="28" height="28" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
 <text x="34" y="552" font-size="12" font-weight="600" fill="#085041" text-anchor="middle" dominant-baseline="central">6</text>

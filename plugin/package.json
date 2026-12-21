@@ -1,7 +1,7 @@
 {
   "name": "@kwonzweig/paper-kit-plugin",
-  "version": "0.1.1",
-  "description": "Compares the recorded CAO and AI Resources preset revisions with the ASM exports and opens a Task for AI Resources when the revisions differ.",
+  "version": "0.2.0",
+  "description": "Checks the CAO, AR and ASA presets against ASM exports and assigns updates to AI Resources.",
   "license": "UNLICENSED",
   "homepage": "https://github.com/kwonzweig/paper-kit/blob/main/docs-site/plugin.md",
   "bugs": "https://github.com/kwonzweig/paper-kit/issues",

@@ -11,7 +11,7 @@ For Paperclip behavior the guides leave open, use the [official docs](https://do
 ## Changes
 
 - Use Paperclip's public API, CLI and plugin SDK. Leave its runtime files alone.
-- Read CAO and AI Resources presets from [ASM exports](https://github.com/kwonzweig/agent-stack-manager/tree/main/exports/paperclip). Keep skills in their source repositories. Only paused routines with disabled triggers belong in `company/`.
+- Read CAO, AI Resources and AI Slop Auditor presets from [ASM exports](https://github.com/kwonzweig/agent-stack-manager/tree/main/exports/paperclip). Keep skills in their source repositories. Only paused routines with disabled triggers belong in `company/`.
 - Keep vendor instructions in [the account guides](docs-site/vendors/README.md). Keep other docs and code vendor-neutral except where the platform requires a specific setting.
 - Write a failing test before changing behavior. Remove obsolete paths, tests and references together.
 - Explain each operation once. Link to it from other pages. Update English and Korean guides together, keeping matching heading IDs and navigation in `docs-site/.vitepress/config.ts`.

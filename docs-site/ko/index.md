@@ -5,10 +5,10 @@ title: 소개
 
 # Paper Kit
 
-Paper Kit은 추천 agent 둘을 갖춘 나만의 로컬 Paperclip 회사를 설치합니다. 사용자가 지시하는 유일한
-agent인 CAO와, 회사에 필요한 role을 채용하고 그 skill을 관리하는 AI Resources(AR)입니다.
-[Paperclip](https://github.com/paperclipai/paperclip)을 쓰고 싶지만 구성 요소를 직접 고르기 어려운
-사람을 위해 만들었습니다.
+Paper Kit은 로컬 [Paperclip](https://github.com/paperclipai/paperclip) 회사를 설치합니다.
+사용자가 CAO에게 일을 맡기면 CAO가 결과를 전달할 때까지 책임집니다. AI Resources(AR)는 직원을
+채용하고 skill을 관리합니다. AI Slop Auditor(ASA)는 누락된 요청과 불필요한 작업을 독립적으로
+점검해 CAO에게 보고합니다.
 
 <div class="pk-diagram">
 <!--@include: ../public/structure.svg-->
@@ -21,14 +21,13 @@ agent인 CAO와, 회사에 필요한 role을 채용하고 그 skill을 관리하
 - 자체 home, temp directory, database, loopback port를 가진 격리된 로컬 Paperclip instance와, Paper Kit의 launcher로
   시작하는 service.
 - [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager)(ASM)의 preset에서 import한
-  CAO와 AR이 있는 회사 하나. Preset은 instruction과 skill 목록을 갖춘 기성 agent입니다. CAO와 AR의
-  skill은 skill
+  CAO, AR, ASA가 있는 회사 하나. Preset은 instruction과 skill 목록을 갖춘 기성 agent입니다. 각자의 skill은
   [Source](https://docs.paperclip.ing/guides/org/skills/#sync-skills-from-a-github-repository)에서
   옵니다. Source는 Paperclip이 회사의 skill을 읽어 오는 GitHub repository와 branch입니다. Source가
   원본 repository를 추적하므로, skill이 바뀌면 Paper Kit 없이 회사에 반영됩니다.
 - 회사 자체의 branch에 있는 회사 전용 ASM checkout과, 끝난 run의 뒷정리를 하고 회사를 내 Google
   Drive에 복사하는 [Daily upkeep](./routines/daily-upkeep.md).
-- CAO나 AR에 기록된 preset revision이 ASM export와 다를 때 AR에게 알리는
+- 직원에게 기록된 preset revision이 ASM export와 다를 때 AR에게 알리는
   [Paper Kit plugin](./plugin.md).
 - 회사를 돌보는 agent를 위한 manual, [기존 회사 관리](./manage-existing-company.md).
 
@@ -44,7 +43,7 @@ export한 뒤 그 export로 role을 채용하며, 외부 role도 그 package의 
 | 소유자 | 소유하는 것 |
 | --- | --- |
 | [Paperclip](https://github.com/paperclipai/paperclip) | 회사, agent, skill과 그 Source, Task, routine, plugin, run |
-| [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) | `exports/paperclip/`로 export되는 CAO와 AR preset |
+| [Agent Stack Manager](https://github.com/kwonzweig/agent-stack-manager) | `exports/paperclip/`로 export되는 CAO, AR, ASA preset |
 | 원본 skill repository | 각 skill의 내용 |
 | [Paper Kit](https://github.com/kwonzweig/paper-kit) | Host와 import script, routine, plugin, 이 문서 |
 

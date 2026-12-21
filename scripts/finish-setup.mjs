@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { install } from './daily-upkeep.mjs'
 import { driveFolder, execute } from './drive.mjs'
-import { findPresetAgent } from './import.mjs'
+import { PRESETS, checkHeartbeat, findPresetAgent, presetHeartbeat } from './import.mjs'
 import { boardApi, readInstance } from './instance.mjs'
 import { checkBackup } from './restore.mjs'
 import { normalizeConfig } from './setup-form.mjs'
@@ -45,7 +45,7 @@ async function turnOnCleanup({ api, company, folder }) {
   await api('POST', `/routines/${routine.id}/triggers`, { kind: 'schedule', cronExpression: '0 10 * * 0', timezone, enabled: true })
 }
 
-export async function finishSetup({ config, root, company, project, asm, result }, { api, exec = execute, installUpkeep = install, check = checkBackup } = {}) {
+export async function finishSetup({ config, root, company, project, asm, result, heartbeat = [] }, { api, exec = execute, installUpkeep = install, check = checkBackup } = {}) {
   required(path.isAbsolute(asm), 'Use an absolute path for the company ASM checkout.')
   const output = path.resolve(result ?? path.join(path.dirname(config), 'setup-result.json'))
   required(output !== path.resolve(config), 'The result and setup config must be different files.')
@@ -59,9 +59,17 @@ export async function finishSetup({ config, root, company, project, asm, result 
     'Check that the company is active and has the confirmed name and purpose.')
   required(asmProject.companyId === company && await samePlace(workspaces.find((item) => item.isPrimary)?.cwd, checkout),
     'Check that the company ASM project uses this checkout as its primary workspace.')
-  const cao = findPresetAgent(agents, 'cao'), ar = findPresetAgent(agents, 'ar')
-  required(cao?.role === 'ceo' && ar?.reportsTo === cao.id && [cao, ar].every((agent) => ['idle', 'active', 'running'].includes(agent.status)),
-    'CAO and AI Resources must be enabled, and AI Resources must report to CAO.')
+  const team = PRESETS.map((id) => findPresetAgent(agents, id))
+  const [cao, ar, asa] = team
+  required(cao?.role === 'ceo' && ar?.reportsTo === cao.id && asa?.reportsTo === cao.id && team.every((agent) => ['idle', 'active', 'running'].includes(agent.status)),
+    'CAO, AI Resources and AI Slop Auditor must be enabled. AI Resources and AI Slop Auditor must report to CAO.')
+  const overrides = new Map()
+  for (const choice of heartbeat) {
+    const [id, value, ...extra] = choice.split('=')
+    required(PRESETS.includes(id) && value && !extra.length && !overrides.has(id), 'Use --heartbeat <preset>=<seconds|off> once per override.')
+    overrides.set(id, value)
+  }
+  PRESETS.forEach((id, index) => checkHeartbeat(team[index], presetHeartbeat(id, overrides.get(id))))
   required(await samePlace(ar.adapterConfig?.cwd, checkout), 'Check that AI Resources uses the company ASM checkout as its working folder.')
   await checkAsm(checkout, exec)
 
@@ -71,7 +79,7 @@ export async function finishSetup({ config, root, company, project, asm, result 
   await turnOnCleanup({ api, company, folder: path.join(root, 'home') })
   const companyUrl = `${instance.origin}/${encodeURIComponent(org.issuePrefix)}`
   const ready = { status: 'ready', companyName: org.name, companyUrl, caoUrl: `${companyUrl}/agents/${encodeURIComponent(cao.urlKey || cao.id)}`,
-    asmWorkspace: checkout, presets: [cao.name, ar.name],
+    asmWorkspace: checkout, presets: team.map((agent) => agent.name),
     backup: { folder: drive.slice(drive.indexOf(':') + 1), restoredDay: day, verifiedAt: new Date().toISOString(), nextRunAt } }
   const temporary = `${output}.${randomUUID()}.tmp`
   try {
@@ -87,11 +95,13 @@ const usage = `Paper Kit finish setup
 
   node scripts/finish-setup.mjs --config <setup.json> --root <root> --company <company id>
                                 --project <ASM project id> --asm <checkout> [--result <setup-result.json>]
+                                [--heartbeat <preset>=<seconds|off> ...]
 `
 
 async function main(argv) {
   const needed = ['config', 'root', 'company', 'project', 'asm']
-  const { values } = parseArgs({ args: argv, options: { ...Object.fromEntries([...needed, 'result'].map((name) => [name, { type: 'string' }])), help: { type: 'boolean' } } })
+  const { values } = parseArgs({ args: argv, options: { ...Object.fromEntries([...needed, 'result'].map((name) => [name, { type: 'string' }])),
+    heartbeat: { type: 'string', multiple: true }, help: { type: 'boolean' } } })
   if (values.help) return process.stdout.write(usage)
   for (const name of needed) required(values[name], `Missing --${name}.\n\n${usage}`)
   const { companyUrl, backup } = await finishSetup(values)

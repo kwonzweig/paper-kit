@@ -141,13 +141,14 @@ update하기 전에 로그인을 만듭니다. 그 뒤로는 key 없이 이 회�
 그다음 `GET /api/plugins/<plugin id>/config?companyId=<company id>`로 회사의 config 행을 읽고, 없으면
 설치 6단계처럼 다시 저장한 뒤 plugin 페이지에서 **Check now**를 누릅니다.
 
-CAO나 AR preset이 바뀌어도 plugin을 update할 필요는 없습니다. 다음 확인 때 바뀐 preset을 읽습니다.
+Plugin이 추적하는 preset은 다음 확인 때 변경 사항을 읽습니다. 두 직원만 확인하는 이전 버전이라면
+[Paper Kit update](#update-paper-kit)로 ASA를 추가합니다.
 
 <a name="plugin-tasks"></a>
 
 ## Plugin의 update Task
 
-CAO나 AR에 기록된 preset revision이 ASM export와 다르면 plugin이 AR에게 Task를 엽니다. AR이 paused인 동안
+CAO, AR, ASA에 기록된 preset revision이 ASM export와 다르면 plugin이 AR에게 Task를 엽니다. AR이 paused인 동안
 Paperclip은 그 Task를 blocked로 표시하고 Board에게 결정을 요청합니다. AR을 resume한 뒤에는 Board가
 Task를 다시 todo로 돌립니다. **Up to date** 상태에서 update Task가 열려 있으면 직원의 실제 지침과 배정된 skill을 preset과 대조한 뒤 취소 여부를 판단합니다.
 
@@ -167,7 +168,7 @@ CAO는 실행될 때마다 멈춘 일을 먼저 찾지만, Paperclip이 Board에
 Paperclip은 기다리던 일이 모두 done일 때만 Task를 다시 엽니다. 취소된 Task는 그것을 기다리는
 Task에서 뺍니다.
 
-같은 이유로 계속 멈추면 원인은 preset이나 Paper Kit, 또는 설치에 있습니다. CAO나 AR preset이 원인이면
+같은 이유로 계속 멈추면 원인은 preset이나 Paper Kit, 또는 설치에 있습니다. CAO, AR, ASA preset이 원인이면
 [ASM에 issue를 엽니다](https://github.com/kwonzweig/agent-stack-manager/issues/new/choose). 거기서 고치면
 모든 회사에 반영됩니다.
 
@@ -175,8 +176,7 @@ Task에서 뺍니다.
 
 ## Paper Kit update
 
-사용자가 요청할 때만 합니다. Skill이나 CAO·AR preset이 바뀐 것은 update하지 않아도 회사에 반영됩니다
-([Skill](#skills), [plugin의 update Task](#plugin-tasks)).
+사용자가 요청할 때만 합니다. 설치된 [skill](#skills)과 [preset revision](#plugin-tasks)의 변경 사항은 따로 반영됩니다.
 
 1. "Paper Kit setup record" Task에서 기록된 commit을 읽습니다. Clone에서 `git switch main`을 실행한 뒤(사용자가
    고른 branch가 record에 있으면 그 branch) `git pull --ff-only`와 `npm ci --ignore-scripts`를 실행합니다.
@@ -195,9 +195,18 @@ Task에서 뺍니다.
    [설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)처럼
    설정하고 다른 모든 field는 그대로 둡니다. 이미 실행된 Task는 이전 run이 쓴 execution
    workspace를 계속 쓰므로, 이 변경은 그 Task를 옮기지 않습니다(Paperclip 2026.1117.0에서 관찰).
-   AR에게 줄 ASM 작업은 새 Task로 줍니다.
-5. `GET /api/companies/<company-id>/agents`가 돌려주는 모든 agent마다, 즉 CAO와 AR만이 아니라 고용한
-   role과 import한 role까지 포함해, 그 `adapterConfig`를
+   AR에게 줄 ASM 작업은 새 Task로 줍니다. 기존 AR 지침이 자기 타이머를 켜도록 돼 있다면 깨우기 전에
+   Board로 [기존 직원의 preset을 갱신](https://github.com/kwonzweig/agent-stack-manager/blob/main/docs/paperclip.md#apply-a-preset-update)합니다.
+   Setup record와 변경 이력에서 사용자가 끄거나 직접 1시간으로 설정했는지 확인합니다. 예전 1시간
+   기본값일 때만 `node scripts/import.mjs preset ar --root <root> --company <company-id> --heartbeat 86400`을 실행합니다.
+   `GET /api/companies/<company-id>/agents` 결과에서 `metadata.agentStackManagerPackageId`를 확인합니다.
+   `asa`가 없으면 AR이 [ASA preset을 채용](https://github.com/kwonzweig/agent-stack-manager/blob/main/docs/paperclip.md#import-a-preset)하게 합니다.
+   ASA는 CAO에게 보고하고 채용 권한을 주지 않습니다. 진행 중인 채용이 있으면 그 건을 이어갑니다.
+   ASA가 한 명이고 지침과 skill이 맞는지 확인합니다. 새로 채용했다면 Board로
+   `node scripts/import.mjs preset asa --root <root> --company <company-id> --heartbeat 86400`을
+   실행합니다. 사용자가 주기를 지정했다면 `86400` 대신 그 값을 씁니다. Package ID로 기존 직원을
+   찾아 타이머를 설정하고 저장된 값을 확인합니다. 사용자 설정과 기존 직원의 정지 상태를 유지합니다.
+5. API가 돌려준 모든 직원의 `adapterConfig`를 채용하거나 import한 role까지 포함해
    [설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)가
    그 adapter에 설정하는 내용과 비교해 빠진 것을 더합니다. Model과 다른 모든 field는 그대로 둡니다. 8단계처럼
    `adapterConfig` 전체를 담아 `PATCH /api/agents/<id>`를 보냅니다. 이 단계에서 값을 바로잡는 것은 두
@@ -214,7 +223,12 @@ Task에서 뺍니다.
    페이지에서 **Check now**를 누릅니다(browser가 없으면
    [설치 9단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#9-check-and-hand-over)가
    알려 주는 호출을 보냅니다). 그렇지 않으면 [Plugin update](#update-the-plugin)대로 plugin을 update합니다.
-7. 같은 config로 `host-status`를 한 번 더 실행합니다. 문제가 없어야 합니다: `"state": "running"`이고
+   세 행을 모두 확인하고 update 후 실제 지침과 skill을 대조합니다.
+7. 세 직원의 `runtimeConfig.heartbeat`를 다시 읽고
+   [설치 5단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#5-bring-in-cao-ar-asa-and-the-routines)와
+   사용자 예외 설정에 맞는지 대조합니다. 다음 타이머 실행 기록에서 AR과 ASA가 inbox가 비어 있어도
+   점검했는지 확인합니다. 아직 관찰하지 못한 실행은 따로 기록합니다.
+   같은 config로 `host-status`를 한 번 더 실행합니다. 문제가 없어야 합니다: `"state": "running"`이고
    server가 정상이며 알리는 문제가 없습니다.
 8. "Paper Kit setup record" Task의 description에 새 commit과 plugin 버전을 적고, 4단계에서 ASM project와
    checkout을 만들었으면 그것도 적습니다. 그다음 이번 update가 무엇을 바꿨는지 적은 comment를 그 Task에

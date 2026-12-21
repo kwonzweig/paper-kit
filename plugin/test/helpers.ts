@@ -53,10 +53,11 @@ export function agent(id: string, packageId: string, name: string, revision: str
   };
 }
 
-// The company as setup leaves it: CAO and AR at the fixture revisions.
+// The company as setup leaves it, at the fixture revisions.
 export const matchingAgents = (companyId = COMPANY) => [
   agent(`${companyId}-cao`, 'cao', 'CAO', fixtureRevision('cao'), companyId),
   agent(`${companyId}-ar`, 'ar', 'AI Resources', fixtureRevision('ar'), companyId),
+  agent(`${companyId}-asa`, 'asa', 'AI Slop Auditor', fixtureRevision('asa'), companyId),
 ];
 
 export interface Host {

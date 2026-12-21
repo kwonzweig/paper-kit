@@ -17,7 +17,7 @@ const record = (host: Awaited<ReturnType<typeof startHost>>, companyId = COMPANY
   host.harness.getState(checkKey(companyId)) as CheckRecord | undefined;
 
 test('the fixtures are the ASM export folders, one per preset', () => {
-  for (const id of ['cao', 'ar']) {
+  for (const id of ['cao', 'ar', 'asa']) {
     for (const file of ['.paperclip.yaml', 'COMPANY.md', `agents/${id}/AGENTS.md`]) {
       assert.ok(fs.existsSync(`${FIXTURES}${id}/${file}`), `${id}/${file}`);
     }
@@ -25,20 +25,32 @@ test('the fixtures are the ASM export folders, one per preset', () => {
   }
 });
 
-test('Up to date: both agents carry the exported revision', async () => {
+test('Up to date: all three agents carry the exported revision', async () => {
   const host = await startHost();
   const view = await checkNow(host);
-  assert.deepEqual(statuses(view), [['CAO', 'up_to_date'], ['AI Resources', 'up_to_date']]);
-  assert.deepEqual(view.rows.map((row) => row.statusText), ['Up to date', 'Up to date']);
+  assert.deepEqual(statuses(view), [['CAO', 'up_to_date'], ['AI Resources', 'up_to_date'], ['AI Slop Auditor', 'up_to_date']]);
+  assert.ok(view.rows.every((row) => row.statusText === 'Up to date'));
   assert.equal(view.cause, null);
   assert.equal(host.created.length, 0);
-  assert.deepEqual(host.github.requested, [`${RAW}/cao/.paperclip.yaml`, `${RAW}/ar/.paperclip.yaml`]);
+  assert.deepEqual(host.github.requested, [`${RAW}/cao/.paperclip.yaml`, `${RAW}/ar/.paperclip.yaml`, `${RAW}/asa/.paperclip.yaml`]);
+});
+
+test('a stale ASA opens one update for AR across manual and daily checks', async () => {
+  const agents = [cao(fixtureRevision('cao')), ar(fixtureRevision('ar')), agent('audit', 'asa', 'AI Slop Auditor', OLD)];
+  const host = await startHost({ agents });
+  await host.harness.runJob('daily-check');
+  const view = await checkNow(host);
+  assert.equal(view.rows[2]?.status, 'task_open');
+  assert.equal(host.created.length, 1);
+  assert.equal(host.created[0].title, 'Apply ASM preset update: ASA');
+  assert.equal(host.created[0].assigneeAgentId, `${COMPANY}-ar`);
+  assert.ok(String(host.created[0].description).includes('/exports/paperclip/asa'));
 });
 
 test('Update Task open: a differing CAO opens one todo Task assigned to AR', async () => {
   const host = await startHost({ agents: [cao(OLD), ar(fixtureRevision('ar'))] });
   const view = await checkNow(host);
-  assert.deepEqual(statuses(view), [['CAO', 'task_open'], ['AI Resources', 'up_to_date']]);
+  assert.deepEqual(statuses(view), [['CAO', 'task_open'], ['AI Resources', 'up_to_date'], ['AI Slop Auditor', 'not_in_company']]);
   assert.equal(host.created.length, 1);
   const [task] = host.created;
   assert.equal(task.title, 'Apply ASM preset update: CAO');
@@ -153,7 +165,7 @@ test('Not in this company: an agent without the package marker is not matched', 
   const stranger = { ...cao(OLD), metadata: {} };
   const host = await startHost({ agents: [stranger, ar(fixtureRevision('ar'))] });
   const view = await checkNow(host);
-  assert.deepEqual(statuses(view), [['CAO', 'not_in_company'], ['AI Resources', 'up_to_date']]);
+  assert.deepEqual(statuses(view), [['CAO', 'not_in_company'], ['AI Resources', 'up_to_date'], ['AI Slop Auditor', 'not_in_company']]);
   assert.equal(view.rows[0].agent, null);
   assert.equal(view.rows[0].statusText, 'Not in this company');
   assert.equal(host.created.length, 0);
@@ -162,7 +174,7 @@ test('Not in this company: an agent without the package marker is not matched', 
 test('Update available, with no Task, when there is no AR to assign it to', async () => {
   const host = await startHost({ agents: [cao(OLD)] });
   const view = await checkNow(host);
-  assert.deepEqual(statuses(view), [['CAO', 'update_available'], ['AI Resources', 'not_in_company']]);
+  assert.deepEqual(statuses(view), [['CAO', 'update_available'], ['AI Resources', 'not_in_company'], ['AI Slop Auditor', 'not_in_company']]);
   assert.equal(host.created.length, 0);
 });
 
@@ -180,8 +192,8 @@ for (const [name, reply, cause] of [
     });
     const view = await checkNow(host);
     assert.equal(host.created.length, 0, 'fail whole: not even the differing CAO gets a Task');
-    assert.deepEqual(statuses(view), [['CAO', 'check_failed'], ['AI Resources', 'check_failed']]);
-    assert.deepEqual(view.rows.map((row) => row.statusText), ['Check failed', 'Check failed']);
+    assert.deepEqual(statuses(view), [['CAO', 'check_failed'], ['AI Resources', 'check_failed'], ['AI Slop Auditor', 'check_failed']]);
+    assert.ok(view.rows.every((row) => row.statusText === 'Check failed'));
     assert.equal(view.cause, cause, 'the page names the cause');
     assert.equal(record(host)?.cause, cause);
     assert.equal(host.harness.getState(tasksKey(COMPANY)), undefined);
@@ -214,7 +226,7 @@ test('a failed check saved by the previous plugin version still shows the failur
     })),
   });
   const view = await host.harness.getData<PageView>('status', { companyId: COMPANY });
-  assert.deepEqual(statuses(view), [['CAO', 'check_failed'], ['AI Resources', 'check_failed']]);
+  assert.deepEqual(statuses(view), [['CAO', 'check_failed'], ['AI Resources', 'check_failed'], ['AI Slop Auditor', 'not_checked']]);
   assert.equal(view.cause, cause);
 });
 
@@ -225,6 +237,7 @@ test('config pointed at another repository and ref reads from there, and the lin
   assert.deepEqual(github.requested, [
     'https://raw.githubusercontent.com/someone/asm-fork/test-branch/exports/paperclip/cao/.paperclip.yaml',
     'https://raw.githubusercontent.com/someone/asm-fork/test-branch/exports/paperclip/ar/.paperclip.yaml',
+    'https://raw.githubusercontent.com/someone/asm-fork/test-branch/exports/paperclip/asa/.paperclip.yaml',
   ]);
   assert.equal(view.rows[0].preset.url, 'https://github.com/someone/asm-fork/tree/test-branch/exports/paperclip/cao');
   assert.ok(String(host.created[0].description).includes('https://github.com/someone/asm-fork/commits/test-branch/exports/paperclip/cao'));
@@ -266,13 +279,14 @@ test('Check now checks the company the page passes, and the job checks every con
 test('the page shows the version, no IDs, and how this copy updates', async () => {
   const host = await startHost();
   const before = await host.harness.getData<PageView>('status', { companyId: COMPANY });
-  assert.deepEqual(statuses(before), [['CAO', 'not_checked'], ['AI Resources', 'not_checked']]);
+  assert.deepEqual(statuses(before), [['CAO', 'not_checked'], ['AI Resources', 'not_checked'], ['AI Slop Auditor', 'not_checked']]);
   const view = await checkNow(host);
-  assert.equal(view.version, '0.1.1');
+  assert.equal(view.version, '0.2.0');
   assert.equal(view.footer, 'Installed from a local build: update by hand, see Manage an existing company.');
   assert.deepEqual(view.rows[0].agent, { name: 'CAO', path: '/agents/cao' });
   assert.deepEqual(view.rows[1].agent, { name: 'AI Resources', path: '/agents/ai-resources' });
+  assert.deepEqual(view.rows[2].agent, { name: 'AI Slop Auditor', path: '/agents/ai-slop-auditor' });
   // The SDK's DataTable wants a stable id on every row; the preset id is one.
-  assert.deepEqual(view.rows.map((row) => row.id), ['cao', 'ar']);
+  assert.deepEqual(view.rows.map((row) => row.id), ['cao', 'ar', 'asa']);
   assert.ok(!JSON.stringify(view).includes(COMPANY), 'no company or agent id reaches the page');
 });

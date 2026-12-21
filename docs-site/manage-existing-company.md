@@ -143,7 +143,8 @@ Then read the company's config row with `GET /api/plugins/<plugin id>/config?com
 and save it again if it is missing, as setup step 6 does, and press **Check now** on the plugin's
 page.
 
-A change to the CAO or AR preset needs no plugin update: the next check reads it.
+The next check reads changes to the presets the plugin tracks. A company still on the two-role
+plugin needs [a Paper Kit update](#update-paper-kit) to add ASA.
 
 <a name="plugin-tasks"></a>
 
@@ -170,15 +171,15 @@ Paperclip reopens a waiting Task only when everything it waits for is done. Take
 off the Tasks that wait for it.
 
 When work keeps stopping for the same reason, the cause is in the presets, in Paper Kit or in the
-setup. For the CAO or AR preset, [open an issue in ASM](https://github.com/kwonzweig/agent-stack-manager/issues/new/choose):
+setup. For the CAO, AR or ASA preset, [open an issue in ASM](https://github.com/kwonzweig/agent-stack-manager/issues/new/choose):
 a fix there reaches every company.
 
 <a name="update-paper-kit"></a>
 
 ## Update Paper Kit
 
-Only when the user asks. A change to a skill or to the CAO or AR preset needs no update: it reaches the
-company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)).
+Only when the user asks. Changes to installed [skills](#skills) and [preset revisions](#plugin-tasks)
+arrive separately.
 
 1. Read the recorded commit from the "Paper Kit setup record" Task. In the clone run
    `git switch main`, or the branch the record says the user chose, then `git pull --ff-only` and
@@ -199,9 +200,19 @@ company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)
    [setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)
    does, keeping every other field. A Task that has already run keeps the execution workspace of
    its earlier runs, so the change does not move it (observed on Paperclip 2026.1117.0). Give AR its
-   ASM work on a new Task.
-5. For every agent that `GET /api/companies/<company-id>/agents` returns, hired roles and
-   imported roles included, not only CAO and AR, compare its `adapterConfig` with what
+   ASM work on a new Task. Before waking an older AR that still turns its own timer on, apply
+   [its preset update in place](https://github.com/kwonzweig/agent-stack-manager/blob/main/docs/paperclip.md#apply-a-preset-update)
+   as the Board. Check the setup record and history for user timer choices, including off and an
+   explicitly chosen hour. For the confirmed old hourly default only, run
+   `node scripts/import.mjs preset ar --root <root> --company <company-id> --heartbeat 86400`.
+   Check `GET /api/companies/<company-id>/agents` by `metadata.agentStackManagerPackageId`.
+   If `asa` is missing, have AR [hire the ASA preset](https://github.com/kwonzweig/agent-stack-manager/blob/main/docs/paperclip.md#import-a-preset)
+   under CAO with hiring disabled. Reuse a pending hire. Check the instructions and skills on
+   the one resulting agent. For a new hire, run
+   `node scripts/import.mjs preset asa --root <root> --company <company-id> --heartbeat 86400`
+   as the Board, substituting any user override for `86400`. It finds the agent by package ID
+   and checks the saved timer. Leave existing user settings and paused agents alone.
+5. For every agent the API returns, hired and imported roles included, compare its `adapterConfig` with what
    [setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)
    sets for its adapter and add what is missing, keeping the model and every other field:
    `PATCH /api/agents/<id>` with the whole `adapterConfig`, as step 8 does. This step also corrects
@@ -221,7 +232,12 @@ company by itself ([Skills](#skills), [the plugin's update Tasks](#plugin-tasks)
    plugin's page (without a browser, make the call
    [setup step 9](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#9-check-and-hand-over)
    names for it). Otherwise update the plugin as in [Update the plugin](#update-the-plugin).
-7. Run `host-status` once more with the same config. It must be clean: `"state": "running"`
+   Check all three rows and verify installed instructions and skills after any updates.
+7. Read back the three agents' `runtimeConfig.heartbeat` against
+   [setup step 5](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#5-bring-in-cao-ar-asa-and-the-routines)
+   and any user exceptions. Check the next timer runs in activity, including whether AR and ASA
+   perform their checks with empty inboxes. Record any run still unobserved separately.
+   Run `host-status` once more with the same config. It must be clean: `"state": "running"`
    with a healthy server and no problem reported.
 8. Put the new commit and plugin version in the description of the "Paper Kit setup record" Task, and the
    ASM project and checkout if step 4 made them. Then add a comment on that Task that says what this

@@ -42,7 +42,7 @@ const mainNavigation = [{ text: 'User guide', link: '/' }]
 
 export default defineConfig({
   title: 'Paper Kit',
-  description: 'Set up your own local Paperclip company with a suggested CAO and AI Resources.',
+  description: 'Set up a local Paperclip company with CAO, AI Resources and AI Slop Auditor.',
   lang: 'en',
   locales: {
     root: { label: 'English', lang: 'en' },
