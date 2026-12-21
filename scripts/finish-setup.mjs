@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { install } from './daily-upkeep.mjs'
 import { driveFolder, execute } from './drive.mjs'
-import { PRESETS, checkHeartbeat, findPresetAgent, presetHeartbeat } from './import.mjs'
+import { PRESETS, checkAsaHiring, checkHeartbeat, findPresetAgent, presetHeartbeat } from './import.mjs'
 import { boardApi, readInstance } from './instance.mjs'
 import { checkBackup } from './restore.mjs'
 import { normalizeConfig } from './setup-form.mjs'
@@ -45,7 +45,7 @@ async function turnOnCleanup({ api, company, folder }) {
   await api('POST', `/routines/${routine.id}/triggers`, { kind: 'schedule', cronExpression: '0 10 * * 0', timezone, enabled: true })
 }
 
-export async function finishSetup({ config, root, company, project, asm, result, heartbeat = [] }, { api, exec = execute, installUpkeep = install, check = checkBackup } = {}) {
+export async function finishSetup({ config, root, company, project, asm, result, heartbeat = [], expectAsaHiring }, { api, exec = execute, installUpkeep = install, check = checkBackup } = {}) {
   required(path.isAbsolute(asm), 'Use an absolute path for the company ASM checkout.')
   const output = path.resolve(result ?? path.join(path.dirname(config), 'setup-result.json'))
   required(output !== path.resolve(config), 'The result and setup config must be different files.')
@@ -63,6 +63,7 @@ export async function finishSetup({ config, root, company, project, asm, result,
   const [cao, ar, asa] = team
   required(cao?.role === 'ceo' && ar?.reportsTo === cao.id && asa?.reportsTo === cao.id && team.every((agent) => ['idle', 'active', 'running'].includes(agent.status)),
     'CAO, AI Resources and AI Slop Auditor must be enabled. AI Resources and AI Slop Auditor must report to CAO.')
+  checkAsaHiring(asa, expectAsaHiring)
   const overrides = new Map()
   for (const choice of heartbeat) {
     const [id, value, ...extra] = choice.split('=')
@@ -95,16 +96,16 @@ const usage = `Paper Kit finish setup
 
   node scripts/finish-setup.mjs --config <setup.json> --root <root> --company <company id>
                                 --project <ASM project id> --asm <checkout> [--result <setup-result.json>]
-                                [--heartbeat <preset>=<seconds|off> ...]
+                                [--heartbeat <preset>=<seconds|off> ...] [--expect-asa-hiring]
 `
 
 async function main(argv) {
   const needed = ['config', 'root', 'company', 'project', 'asm']
   const { values } = parseArgs({ args: argv, options: { ...Object.fromEntries([...needed, 'result'].map((name) => [name, { type: 'string' }])),
-    heartbeat: { type: 'string', multiple: true }, help: { type: 'boolean' } } })
+    heartbeat: { type: 'string', multiple: true }, 'expect-asa-hiring': { type: 'boolean' }, help: { type: 'boolean' } } })
   if (values.help) return process.stdout.write(usage)
   for (const name of needed) required(values[name], `Missing --${name}.\n\n${usage}`)
-  const { companyUrl, backup } = await finishSetup(values)
+  const { companyUrl, backup } = await finishSetup({ ...values, expectAsaHiring: values['expect-asa-hiring'] })
   process.stdout.write(`Company ready at ${companyUrl}. Its first backup was restored. Next one ${backup.nextRunAt}.\n`)
 }
 

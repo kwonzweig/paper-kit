@@ -205,7 +205,7 @@ Task에서 뺍니다.
    ASA가 한 명이고 지침과 skill이 맞는지 확인합니다. 새로 채용했다면 Board로
    `node scripts/import.mjs preset asa --root <root> --company <company-id> --heartbeat 86400`을
    실행합니다. 사용자가 주기를 지정했다면 `86400` 대신 그 값을 씁니다. Package ID로 기존 직원을
-   찾아 타이머를 설정하고 저장된 값을 확인합니다. 사용자 설정과 기존 직원의 정지 상태를 유지합니다.
+   찾아 타이머를 설정하고 저장된 주기와 채용 권한을 확인합니다. 사용자 설정과 기존 직원의 정지 상태를 유지합니다.
 5. API가 돌려준 모든 직원의 `adapterConfig`를 채용하거나 import한 role까지 포함해
    [설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)가
    그 adapter에 설정하는 내용과 비교해 빠진 것을 더합니다. Model과 다른 모든 field는 그대로 둡니다. 8단계처럼
