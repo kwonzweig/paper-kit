@@ -186,7 +186,9 @@ export async function importPreset(id, { root, companyId, exportBase = EXPORTS, 
   if (expected) checkHeartbeat(agent, expected);
   if (patch.reportsTo && agent.reportsTo !== cao.id) throw new Error(`${agent.name} must report to CAO.`);
   const assigned = await api.call('POST', `/agents/${agent.id}/skills/sync`, { mode: 'add', desiredSkills: preset.slugs });
-  const skills = preset.slugs.map((slug) => (assigned.desiredSkills ?? []).find((key) => key === slug || key.endsWith(`/${slug}`)));
+  // An invalid source can echo the requested slug even when it has no skill version.
+  const skills = preset.slugs.map((slug) => (assigned.desiredSkills ?? [])
+    .find((key) => key.startsWith('github/') && key.endsWith(`/${slug}`)));
   const unresolved = preset.slugs.filter((_slug, index) => !skills[index]);
   if (unresolved.length > 0) throw new Error(`${agent.name} did not get ${unresolved.join(', ')} from its Sources.`);
   return { preset: id, agent: { id: agent.id, name: agent.name, action, reportsTo: agent.reportsTo, heartbeat: agent.runtimeConfig?.heartbeat }, sources, skills };

@@ -195,7 +195,9 @@ function fakePaperclip(exportRoot = fixtures) {
       if (body.mode === 'add') agent.desiredSkills = [...new Set([...agent.desiredSkills, ...keys])];
       if (body.mode === 'remove') agent.desiredSkills = agent.desiredSkills.filter((key) => !keys.includes(key));
       if (body.mode === 'replace') agent.desiredSkills = [...BUNDLED, ...keys];
-      return send(res, 200, { adapterType: agent.adapterType, desiredSkills: agent.desiredSkills });
+      const desiredSkills = agent.desiredSkills.map((key) =>
+        key.endsWith(`/${state.unresolvedSlug}`) ? state.unresolvedSlug : key);
+      return send(res, 200, { adapterType: agent.adapterType, desiredSkills });
     }
     if (route === `GET ${company}/routines`) return send(res, 200, state.routines);
     const routineMatch = url.pathname.match(/^\/api\/routines\/([^/]+)$/);
@@ -345,6 +347,11 @@ test('preset ar gives AI Resources the right to create agents in .paperclip.yaml
   const arSync = fake.state.calls.filter((call) => call.path === `/api/agents/${ar.id}/skills/sync`);
   assert.deepEqual(arSync.map((call) => call.body.desiredSkills), [agentFile(exported('ar', 'agents/ar/AGENTS.md')).front.skills],
     'the skills are the export\'s');
+}));
+
+test('a desired slug echoed without a resolved source key is not an installed skill', () => withFake(async (fake, options) => {
+  fake.state.unresolvedSlug = 'humanizer';
+  await assert.rejects(importPreset('cao', options), /did not get humanizer/);
 }));
 
 test('preset cao assigns its skills by slug and they resolve to the Source skills', () => withFake(async (fake, options) => {
