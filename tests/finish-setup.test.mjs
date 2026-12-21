@@ -28,6 +28,7 @@ async function fixture(t) {
     ar: { id: 'hr', reportsTo: 'chief', status: 'idle', name: 'AI Resources', metadata: { agentStackManagerPackageId: 'ar' }, adapterConfig: { cwd: asm },
       runtimeConfig: { heartbeat: { enabled: true, intervalSec: 86400, skipTimerWhenNoActionableWork: false } } },
     asa: { id: 'audit', reportsTo: 'chief', status: 'idle', name: 'AI Slop Auditor', metadata: { agentStackManagerPackageId: 'asa' },
+      permissions: { canCreateAgents: false },
       runtimeConfig: { heartbeat: { enabled: true, intervalSec: 86400, skipTimerWhenNoActionableWork: false } } },
     project: { id: 'project', companyId: COMPANY }, workspace: { isPrimary: true, cwd: asm },
     cleanup: { id: 'cleanup', title: 'Disk cleanup', status: 'paused', description: 'Name `Cleanup folders:` below.\n\n## Company-specific setup', triggers: [] },
@@ -48,7 +49,7 @@ async function fixture(t) {
     installUpkeep: async ({ root, company, drive, asm: checkout }) => { steps.push(['install', root, company, drive, checkout]); return { nextRunAt: '2035-01-05T00:00:00.000Z' } },
     check: async ({ drive }) => { steps.push(['restore', drive]); return { day: '2035-01-04' } },
   }
-  const finish = (heartbeat) => finishSetup({ config, root: h.root, company: COMPANY, project: 'project', asm, heartbeat }, dependencies)
+  const finish = (heartbeat, expectAsaHiring) => finishSetup({ config, root: h.root, company: COMPANY, project: 'project', asm, heartbeat, expectAsaHiring }, dependencies)
   return { h, asm, git, state, steps, dependencies, finish, resultFile: path.join(h.base, 'setup-result.json') }
 }
 
@@ -73,6 +74,8 @@ test('does nothing while the company differs from what was confirmed', async (t)
     [({ state }) => { state.asa.reportsTo = 'hr' }, /report to CAO/],
     [({ state }) => { state.asa.status = 'paused' }, /enabled/],
     [({ state }) => { state.asa.metadata = {} }, /AI Slop Auditor/],
+    [({ state }) => { delete state.asa.permissions }, /canCreateAgents/],
+    [({ state }) => { state.asa.permissions.canCreateAgents = true }, /canCreateAgents/],
     [({ state }) => { state.cao.runtimeConfig.heartbeat.enabled = true }, /heartbeat/],
     [({ state }) => { state.ar.runtimeConfig.heartbeat.intervalSec = 3600 }, /heartbeat/],
     [({ state }) => { state.asa.runtimeConfig.heartbeat.enabled = false }, /heartbeat/],
@@ -90,6 +93,16 @@ test('does nothing while the company differs from what was confirmed', async (t)
     assert.equal(f.state.cleanup.status, 'paused')
     await assert.rejects(readFile(f.resultFile), { code: 'ENOENT' })
   }
+})
+
+test('a recorded ASA hiring grant is verified without granting it', async (t) => {
+  const f = await fixture(t)
+  await assert.rejects(f.finish([], true), /canCreateAgents/)
+  assert.equal(f.state.asa.permissions.canCreateAgents, false)
+  assert.deepEqual(f.steps, [])
+  f.state.asa.permissions.canCreateAgents = true
+  await f.finish([], true)
+  assert.equal(f.state.asa.permissions.canCreateAgents, true)
 })
 
 test('the setup check verifies explicit user timer choices without changing them', async (t) => {

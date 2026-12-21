@@ -268,7 +268,8 @@ at `http://127.0.0.1:<port>/<issue prefix>/...`.
 to import it as the new company.
 
 1. On the source, save the export fidelity report. Record each preset's `runtimeConfig.heartbeat`
-   from `GET /api/companies/<company-id>/agents` before export. Record agent and routine states, enabled
+   from `GET /api/companies/<company-id>/agents` before export. If the company has ASA, save
+   `permissions.canCreateAgents` and `access` from `GET /api/agents/<id>`. Record agent and routine states, enabled
    triggers, the repository, branch and chosen skills of each **Skills → Sources** entry, and the
    local workspace paths. Keep a database and filesystem backup alongside the company export.
 2. Let active runs finish, then pause the source company before the final export. Include its
@@ -279,6 +280,15 @@ to import it as the new company.
    downloaded bytes against the export's blob digests. Copy local workspace files to the new host
    and verify the copies and the new project paths. Resolve discrepancies before switching over.
    If you need to roll back, pause the new company before restoring the source's recorded states.
+
+Paperclip 2026.1117.0 can omit `canCreateAgents: false` on export and give the imported ASA hiring
+rights. Compare the two ASA records **while paused**. Check `access.grants` for any explicit
+`agents:create` grant first. The permissions PATCH below removes that grant.
+If the source denied hiring and the copy allows it, use `PATCH /api/agents/<new-asa-id>/permissions`
+as the Board. Send `canCreateAgents: false` and set `canAssignTasks` to true only when the source
+`access.taskAssignSource` was `explicit_grant`, otherwise false. Copying the effective assignment
+right can turn a default into an explicit grant. Read back hiring, assignment rights and reporting
+line and compare with the source. Preserve deliberate user grants.
 
 If Paperclip refuses the import because a bundled skill "must resolve
 to a pinned Git commit", send the same import into the empty company that the refused one left
@@ -391,8 +401,10 @@ For a user exception, append `--heartbeat off` or `--heartbeat <seconds>` to tha
 An existing agent keeps its timer unless you pass this option. **When moving a company**, pass the
 source setting from step 3 for each moved preset because the imported copy starts off. Follow the
 [AR migration in step 4](docs-site/manage-existing-company.md#update-paper-kit) before resuming a
-moved AR. Compare the printed agent ID, reporting line and heartbeat with the expected
-values before resuming. If interrupted between import and configuration, rerun with the intended
+moved AR. Only for an existing ASA with a documented user grant of hiring rights, add
+`--expect-asa-hiring` to `preset asa` and to `finish-setup.mjs` in step 9. This checks the grant
+without changing permissions. Compare the printed agent ID, hiring rights, reporting line and heartbeat
+with the expected values before resuming. If interrupted between import and configuration, rerun with the intended
 `--heartbeat` value. When Paperclip limits repository scans, the command waits and retries.
 
 For a moved company, keep existing reporting lines. Set each role other than CAO with no manager
@@ -583,7 +595,9 @@ the setup record of step 9.
    record and do not hold the result back for it. Such a company's Sources read GitHub within the
    anonymous allowance that the whole machine shares, so one can show `"syncState": "error"` until
    the allowance resets within the hour, and then recovers by itself, with nothing to repair.
-5. Resume CAO, AR and ASA with `POST /api/agents/<id>/resume`. Its own answer can still say `paused`
+5. Read `GET /api/agents/<asa-id>` again. Check `permissions.canCreateAgents` is false unless the
+   user granted hiring in step 3's source record. Resolve any mismatch before resuming anyone.
+   Resume CAO, AR and ASA with `POST /api/agents/<id>/resume`. Its own answer can still say `paused`
    (observed on Paperclip 2026.1106.0), so read `GET /api/agents/<id>` until `status` is no longer
    `paused`.
 6. Send the company purpose to CAO in a "Company kickoff" Task via

@@ -211,7 +211,7 @@ arrive separately.
    the one resulting agent. For a new hire, run
    `node scripts/import.mjs preset asa --root <root> --company <company-id> --heartbeat 86400`
    as the Board, substituting any user override for `86400`. It finds the agent by package ID
-   and checks the saved timer. Leave existing user settings and paused agents alone.
+   and checks the saved timer and hiring permission. Leave existing user settings and paused agents alone.
 5. For every agent the API returns, hired and imported roles included, compare its `adapterConfig` with what
    [setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)
    sets for its adapter and add what is missing, keeping the model and every other field:

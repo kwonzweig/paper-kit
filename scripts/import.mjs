@@ -143,6 +143,13 @@ export function checkHeartbeat(agent, expected) {
   }
 }
 
+// A full company export can omit false and restore ASA with hiring enabled.
+export function checkAsaHiring(agent, expected = false) {
+  if (agent.permissions?.canCreateAgents !== expected) {
+    throw new Error(`Expected ASA permissions.canCreateAgents=${expected}. Compare the source permissions before resuming ASA (INSTALL.md, step 3).`);
+  }
+}
+
 const importBody = (companyId, rootPath, files, include) => ({
   source: { type: 'inline', rootPath, files, expectedFileCount: Object.keys(files).length },
   include: { company: false, agents: false, skills: false, projects: false, issues: false, ...include },
@@ -151,13 +158,15 @@ const importBody = (companyId, rootPath, files, include) => ({
   pauseAutomations: true,
 });
 
-export async function importPreset(id, { root, companyId, exportBase = EXPORTS, heartbeat }) {
+export async function importPreset(id, { root, companyId, exportBase = EXPORTS, heartbeat, expectAsaHiring }) {
   if (!PRESETS.includes(id)) throw new Error(`preset takes ${PRESETS.join(', ')}.`);
   const api = await client(root, companyId);
   const agents = await api.call('GET', `${api.company}/agents`);
   let agent = findPresetAgent(agents, id);
   const cao = findPresetAgent(agents, 'cao');
   if (id !== 'cao' && !cao) throw new Error('Import CAO first.');
+  if (expectAsaHiring && (id !== 'asa' || !agent)) throw new Error('--expect-asa-hiring is only for an existing ASA with a recorded hiring grant.');
+  if (id === 'asa' && agent) checkAsaHiring(agent, expectAsaHiring);
   const expected = agent && heartbeat === undefined ? null : presetHeartbeat(id, heartbeat);
   const preset = await readPreset(id, exportBase);
   const sources = await ensureSources(api, preset.stubs);
@@ -184,6 +193,7 @@ export async function importPreset(id, { root, companyId, exportBase = EXPORTS, 
     agent = await api.call('GET', `/agents/${agent.id}`);
   }
   if (expected) checkHeartbeat(agent, expected);
+  if (id === 'asa') checkAsaHiring(agent, expectAsaHiring);
   if (patch.reportsTo && agent.reportsTo !== cao.id) throw new Error(`${agent.name} must report to CAO.`);
   const assigned = await api.call('POST', `/agents/${agent.id}/skills/sync`, { mode: 'add', desiredSkills: preset.slugs });
   // An invalid source can echo the requested slug even when it has no skill version.
@@ -191,7 +201,8 @@ export async function importPreset(id, { root, companyId, exportBase = EXPORTS, 
     .find((key) => key.startsWith('github/') && key.endsWith(`/${slug}`)));
   const unresolved = preset.slugs.filter((_slug, index) => !skills[index]);
   if (unresolved.length > 0) throw new Error(`${agent.name} did not get ${unresolved.join(', ')} from its Sources.`);
-  return { preset: id, agent: { id: agent.id, name: agent.name, action, reportsTo: agent.reportsTo, heartbeat: agent.runtimeConfig?.heartbeat }, sources, skills };
+  return { preset: id, agent: { id: agent.id, name: agent.name, action, reportsTo: agent.reportsTo,
+    canCreateAgents: agent.permissions?.canCreateAgents, heartbeat: agent.runtimeConfig?.heartbeat }, sources, skills };
 }
 
 async function readCompany(companyDir) {
@@ -265,27 +276,29 @@ export async function replaceRoutine(slug, { root, companyId, companyDir = COMPA
 }
 
 const usage = `Paper Kit import\n\n`
-  + `  node scripts/import.mjs preset <cao|ar|asa> [--heartbeat <seconds|off>] --root <root> --company <company-id>\n`
+  + `  node scripts/import.mjs preset <cao|ar|asa> [--heartbeat <seconds|off>] [--expect-asa-hiring] --root <root> --company <company-id>\n`
   + `  node scripts/import.mjs routines --root <root> --company <company-id>\n`
   + `  node scripts/import.mjs routines --replace <slug> --root <root> --company <company-id>\n\n`
   + `--root is the instance directory that host-prepare made. preset reads the export folder in ASM,\n`
   + `creates the skill Sources, imports the agent and assigns its skills; it makes CAO the company's ceo\n`
   + `and gives AI Resources the right to create agents. New AR and ASA timers run daily. An existing\n`
-  + `timer changes only with --heartbeat. routines imports the routines in company/ that the\n`
+  + `timer changes only with --heartbeat. --expect-asa-hiring only verifies an existing hiring grant.\n`
+  + `routines imports the routines in company/ that the\n`
   + `company does not have, matched by the TASK.md name. --replace writes a routine's title and instructions\n`
   + `again and keeps its company-specific setup, assignee, status and triggers. The calls are made\n`
   + `as the Board, so run this on the instance's host.\n`;
 
 async function main(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true,
-    options: { root: { type: 'string' }, company: { type: 'string' }, heartbeat: { type: 'string' }, replace: { type: 'string' }, help: { type: 'boolean' } } });
+    options: { root: { type: 'string' }, company: { type: 'string' }, heartbeat: { type: 'string' },
+      'expect-asa-hiring': { type: 'boolean' }, replace: { type: 'string' }, help: { type: 'boolean' } } });
   if (values.help) return process.stdout.write(usage);
   const options = { root: values.root, companyId: values.company };
   const [command, id] = positionals;
   let result;
   if (command === 'preset' && positionals.length === 2 && values.replace === undefined) {
-    result = await importPreset(id, { ...options, heartbeat: values.heartbeat });
-  } else if (command === 'routines' && positionals.length === 1 && values.heartbeat === undefined) {
+    result = await importPreset(id, { ...options, heartbeat: values.heartbeat, expectAsaHiring: values['expect-asa-hiring'] });
+  } else if (command === 'routines' && positionals.length === 1 && values.heartbeat === undefined && !values['expect-asa-hiring']) {
     result = values.replace === undefined ? await importRoutines(options) : await replaceRoutine(values.replace, options);
   } else throw new Error(usage);
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

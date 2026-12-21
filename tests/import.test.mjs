@@ -430,6 +430,25 @@ test('AR and ASA report to CAO and can run with empty inboxes, without starting 
   assert.ok(asa.desiredSkills.some((key) => key.endsWith('/fix-ai-sabotage')));
 }));
 
+test('a moved ASA with hiring enabled needs a recorded grant before setup proceeds', () => withFake(async (fake, options) => {
+  await importPreset('cao', options);
+  await importPreset('asa', options);
+  const asa = fake.state.agents[1];
+  // A company transfer on Paperclip 2026.1117.0 drops false from the export and defaults hiring to true.
+  asa.permissions.canCreateAgents = true;
+  asa.reportsTo = 'manager';
+  asa.runtimeConfig.heartbeat.enabled = false;
+  const previous = structuredClone(asa);
+  await assert.rejects(importPreset('asa', { ...options, heartbeat: '86400' }), /canCreateAgents/);
+  assert.deepEqual(asa, previous);
+  const kept = await importPreset('asa', { ...options, expectAsaHiring: true });
+  assert.equal(kept.agent.canCreateAgents, true);
+  assert.deepEqual(asa, previous);
+  asa.permissions.canCreateAgents = false;
+  await assert.rejects(importPreset('asa', { ...options, expectAsaHiring: true }), /canCreateAgents/);
+  assert.equal(asa.permissions.canCreateAgents, false);
+}));
+
 test('migration changes the old AR timer in place and keeps later overrides, unrelated runtime and reporting lines', () => withFake(async (fake, options) => {
   await importPreset('cao', options);
   const ar = { id: 'old', name: 'AI Resources', reportsTo: 'manager', status: 'idle', metadata: { agentStackManagerPackageId: 'ar' },
@@ -481,6 +500,10 @@ test('no orphaned auditor is imported and malformed overrides make no writes', (
   await assert.rejects(importPreset('asa', options), /CAO/);
   await assert.rejects(importPreset('cao', { ...options, heartbeat: '0' }), /heartbeat/);
   assert.deepEqual(fake.writes(), []);
+  await importPreset('cao', options);
+  const writes = fake.writes().length;
+  await assert.rejects(importPreset('asa', { ...options, expectAsaHiring: true }), /existing ASA/);
+  assert.equal(fake.writes().length, writes);
 }));
 
 test('a terminated auditor is replaced but multiple current auditors are not updated at random', () => withFake(async (fake, options) => {
