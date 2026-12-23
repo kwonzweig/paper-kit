@@ -514,15 +514,11 @@ Put a current flagship model at its highest reasoning effort on CAO and the next
 other role, using the accounts the user chose. Look the model up with the vendor, for that
 account: the model list in Paperclip
 and the agent CLI it starts can be older and leave out the newest one. For each agent, read it
-first (`GET /api/agents/<id>`), then send
-`PATCH /api/agents/<id>` with the selected runtime’s `adapterType` and merge the model and the
-documented settings for the selected account and runtime into the existing `adapterConfig`. Use
-the vendor guide where available and the adapter's official reference otherwise. Merge
-`"workspaceStrategy": {"type": "project_primary"}` into the same `adapterConfig`, whatever the
-adapter: on Paperclip 2026.1106.0 a Task without a project whose failed run the user retries is
-bound to a folder of its own, and without this setting Paperclip refuses that Task's later runs
-and the runs of its child Tasks. For AR, also merge `"cwd": "<absolute-asm-workspace>"`, the
-checkout of step 3: ASM work belongs in AR's own folder, and a Task without a project runs
+first (`GET /api/agents/<id>`), then send `PATCH /api/agents/<id>` with the selected runtime’s
+`adapterType` and merge the model and the documented settings for the selected account and
+runtime into the existing `adapterConfig`. Use the vendor guide where available and the
+adapter's official reference otherwise. For AR, also merge `"cwd": "<absolute-asm-workspace>"`,
+the checkout of step 3: ASM work belongs in AR's own folder, and a Task without a project runs
 there. Give every agent the same permissions, whatever the adapter: merge the setting its vendor
 guide names, or for an adapter without a guide the one its official reference names, so that the
 agent's CLI runs without its own sandbox and approval prompts, and leave sandbox, approval-mode

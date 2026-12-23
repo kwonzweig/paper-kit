@@ -209,9 +209,12 @@ Task에서 뺍니다.
 5. API가 돌려준 모든 직원의 `adapterConfig`를 채용하거나 import한 role까지 포함해
    [설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)가
    그 adapter에 설정하는 내용과 비교해 빠진 것을 더합니다. Model과 다른 모든 field는 그대로 둡니다. 8단계처럼
-   `adapterConfig` 전체를 담아 `PATCH /api/agents/<id>`를 보냅니다. 이 단계에서 값을 바로잡는 것은 두
+   `adapterConfig` 전체를 담아 `PATCH /api/agents/<id>`를 보냅니다. 이 단계에서 값을 바로잡는 것은 세
    가지입니다. 권한 설정이 [권한 기본값](./agents-on-the-host.md#permissions)과 다르면 기본값으로
-   설정하고, vendor 페이지가 넣지 말라고 한 것을 extra argument에서 뺍니다. 그다음 회사가 쓰는 계정의 페이지가
+   설정하고, vendor 페이지가 넣지 말라고 한 것을 extra argument에서 뺍니다. 예전 8단계가 넣던
+   `workspaceStrategy`의 `{"type": "project_primary"}`도 빼고 나머지를 `"replaceAdapterConfig": true`와
+   함께 보냅니다. 이 값이 있으면 Task의 첫 run을 맡은 agent가 그 Task를 돌려받을 때 하던 대화를 잇지
+   못하고 처음부터 시작합니다(Paperclip 2026.1117.0에서 시험). 그다음 회사가 쓰는 계정의 페이지가
    말하는 설정 가운데 instance home에 아직 없는 것을 씁니다([Codex subscription](./vendors/codex-subscription.md#sign-in),
    [Codex API](./vendors/codex-api.md#sign-in),
    [Claude Code subscription](./vendors/claude-code-subscription.md#sign-in),
