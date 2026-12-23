@@ -216,11 +216,14 @@ arrive separately.
    [setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)
    sets for its adapter and add what is missing, keeping the model and every other field:
    `PATCH /api/agents/<id>` with the whole `adapterConfig`, as step 8 does. This step also corrects
-   two things: where the permission setting differs from the
-   [permission default](./agents-on-the-host.md#permissions), set it, and take out of the extra
-   arguments what the vendor's page excludes. Then write into the
-   instance home any settings that the page of one of the company's accounts names and that are
-   not there yet ([Codex subscription](./vendors/codex-subscription.md#sign-in),
+   three things: where the permission setting differs from the
+   [permission default](./agents-on-the-host.md#permissions), set it; take out of the extra
+   arguments what the vendor's page excludes; and take out `workspaceStrategy` where it is
+   `{"type": "project_primary"}`, which step 8 used to add, by sending the rest with
+   `"replaceAdapterConfig": true`. With it, when a Task returns to the agent that had its first
+   run, that agent starts over instead of continuing its conversation (tested on Paperclip
+   2026.1117.0). Then write into the instance home any settings that the page of one of the
+   company's accounts names and that are not there yet ([Codex subscription](./vendors/codex-subscription.md#sign-in),
    [Codex API](./vendors/codex-api.md#sign-in),
    [Claude Code subscription](./vendors/claude-code-subscription.md#sign-in),
    [Claude Code API](./vendors/claude-code-api.md#sign-in)). Tell the user what you added or
