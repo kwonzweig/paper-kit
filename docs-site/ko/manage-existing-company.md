@@ -165,6 +165,10 @@ CAO는 실행될 때마다 멈춘 일을 먼저 찾지만, Paperclip이 Board에
 - 실패한 run은 다시 로그인하거나 원인을 고친 뒤 retry합니다.
 - 카드에 답합니다. Agent가 스스로 정할 수 있는 질문이면 카드를 거두게 합니다.
 
+Agent가 `gh` 실행 중 “requested GitHub command is not installed”를 받으면
+[설치 4단계의 4번](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#4-connect-github)대로
+서비스 경로에서 GitHub CLI가 실행되는지 확인합니다. Git push에 성공해도 `gh`가 없을 수 있습니다.
+
 Paperclip은 기다리던 일이 모두 done일 때만 Task를 다시 엽니다. 취소된 Task는 그것을 기다리는
 Task에서 뺍니다.
 

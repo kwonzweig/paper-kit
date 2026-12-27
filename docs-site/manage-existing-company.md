@@ -167,6 +167,10 @@ about each kind. The Board's steps are:
 - Retry a run that failed, after signing in again or fixing what stopped it.
 - Answer a card, or have the agent withdraw it when the agent can decide.
 
+If an agent running `gh` gets “requested GitHub command is not installed”, check
+[GitHub CLI on the service path](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#4-connect-github)
+as in step 4, item 4. A successful Git push only confirms that Git works.
+
 Paperclip reopens a waiting Task only when everything it waits for is done. Take a cancelled Task
 off the Tasks that wait for it.
 

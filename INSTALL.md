@@ -367,6 +367,12 @@ check the connection as item 3 below says and verify each login using its docume
    (the reason above) and go on to step 5 without this check. The setup record of step 9 lists the
    connection as pending, and the user can make it later on the same page.
 
+4. If local agents will use `gh` for pull requests, run `gh --version` on the service's
+   `PATH` (the Node directory from step 1, `/opt/homebrew/bin` on macOS, then
+   `/usr/local/bin:/usr/bin:/bin`). If it fails, install GitHub CLI on that path and repeat
+   the check. A working company connection can read Sources even when the CLI is missing.
+   Keep authentication on the company connection. Skip this check for Source sync alone.
+
 ## 5. Bring in CAO, AR, ASA and the routines
 
 From the clone, in this order, one command at a time. Go on to the next only when the one before
