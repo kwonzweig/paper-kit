@@ -46,12 +46,12 @@ Paperclip은 agent를 test할 때 CLI 버전이 선택한 model을 쓸 만큼 �
 
 각 agent의 adapter type은 `codex_local`이고, model은 `adapterConfig.model`에 두며 그 옆에
 `"engine": "cli"`를 두어 agent가 위에서 설치한 `codex`를 실행하게 합니다.
-[INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md)의 설치 8단계대로
-agent를 먼저 읽고, 그 단계가 더하는 workspace strategy와 함께 둘 다 그 `adapterConfig`에 합칩니다.
+[설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)처럼
+agent를 먼저 읽고 두 설정을 기존 `adapterConfig`에 합칩니다.
 구독 로그인과 API key 모두 이 adapter에서 사용할 수 있습니다. [Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/)는 별도 adapter인 `paperclip_runner`로 선택합니다.
-Model id는
-`GET /api/companies/<company-id>/adapters/codex_local/models`에서 가져옵니다. 목록에 무엇이 더 있든
-CAO에는 가장 새로운 `*-astra` id를, 나머지 모든 role에는 가장 새로운 `*-sol` id를 씁니다.
+
+OpenAI에서 선택한 계정으로 쓸 수 있는 최신 `*-astra`와 `*-sol` ID를 확인합니다.
+Paperclip 목록에는 최신 model이 빠져 있을 수 있습니다.
 
 | Role | Model |
 | --- | --- |

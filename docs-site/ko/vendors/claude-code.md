@@ -42,15 +42,14 @@ Node의 prefix로 갑니다. `nodePath`의 `node`는 설치를 소유한 OS 사�
 
 ## Adapter와 model
 
-각 agent의 adapter type은 `claude_local`이고, model은 `adapterConfig.model`에 두며 그 옆에
-`"engine": "cli"`를 두어 agent가 위에서 설치한 `claude`를 실행하게 합니다.
-[INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md)의 설치 8단계대로
-agent를 먼저 읽고, 그 단계가 더하는 workspace strategy와 함께 둘 다 그 `adapterConfig`에 합칩니다.
-구독 로그인과 API key 모두 이 adapter에서 사용할 수 있습니다. [Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/)는 별도 adapter인 `paperclip_runner`로 선택합니다.
-Model id는
-`GET /api/companies/<company-id>/adapters/claude_local/models`에서 가져옵니다. 목록에 무엇이 더 있든
-CAO에는 가장 새로운 `claude-fable-*` id를, 나머지 모든 role에는 가장 새로운 `claude-opus-*` id를
-씁니다.
+구독과 API 모두 `claude_local`을 씁니다.
+[설치 8단계](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model)처럼
+agent를 먼저 읽고 기존 `adapterConfig`에 `"engine": "cli"`와 model ID(`adapterConfig.model`)를 합칩니다.
+[Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/)는 별도 adapter인 `paperclip_runner`로 선택합니다.
+
+Anthropic에서 선택한 계정으로 쓸 수 있는 최신 `claude-fable-*`와 `claude-opus-*` ID를 확인합니다.
+Paperclip 목록에는 최신 model이 빠져 있을 수 있습니다. Model을 바꿀 때는 service가 실행하는
+[`claude` 버전](#install)이 새 model을 지원하는지 확인한 뒤 그 model로 아래 environment test를 실행합니다.
 
 | Role | Model |
 | --- | --- |
