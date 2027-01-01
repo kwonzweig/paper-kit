@@ -108,6 +108,8 @@ test('a paired desktop form authorizes one runner invocation and reconnects afte
   for (let i = 0; i < 100 && (await state()).result?.status !== 'needs-attention'; i++) await setTimeout(25)
   assert.deepEqual((await state()).result, { status: 'needs-attention', message: 'runner-no-result' })
   const prompt = await readFile(promptFile, 'utf8')
+  // The agent starts at step 2 and can miss the instructions above step 1.
+  assert.ok(prompt.includes('AGENTS.md#external-tools'))
   // On macOS the temporary directory is reached through /var -> /private/var.
   assert.ok(prompt.includes(JSON.stringify(await realpath(configFile))))
   assert.ok(prompt.includes(JSON.stringify(await realpath(resultFile))))

@@ -8,7 +8,7 @@ presets, a company-owned ASM checkout, a [daily upkeep](docs-site/routines/daily
 cleans up and copies the company to the user's Google Drive, and the Paper Kit plugin.
 The user opens a local HTML file and presses **Install** to start the installation agent.
 
-Before you start, check that the user has the
+Before you start, follow [External tools](AGENTS.md#external-tools) and check that the user has the
 [accounts a company needs](docs-site/setup.md#accounts). For a second operating company, run this
 file again with a new root.
 
