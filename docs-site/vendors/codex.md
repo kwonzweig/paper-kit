@@ -49,8 +49,9 @@ Each agent's adapter type is `codex_local`, with the model in `adapterConfig.mod
 first and merge both into its existing `adapterConfig` as in
 [setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model).
 Both subscription and API access work with this adapter. [Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/) is a separate adapter (`paperclip_runner`).
-Take the model ids from `GET /api/companies/<company-id>/adapters/codex_local/models`: the newest `*-astra`
-id for CAO and the newest `*-sol` id for every other role, whatever else the list offers.
+
+Look up the newest `*-astra` and `*-sol` IDs with OpenAI for the chosen account.
+Paperclip's list can lag behind.
 
 | Role | Model |
 | --- | --- |
