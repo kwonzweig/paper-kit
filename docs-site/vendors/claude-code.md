@@ -42,14 +42,15 @@ says: npm cannot install into the prefix of a Node that another user owns.
 
 ## Adapter and models
 
-Each agent's adapter type is `claude_local`, with the model in `adapterConfig.model` and
-`"engine": "cli"` beside it, so that the agent runs the `claude` installed above. Read the agent
-first and merge both into the `adapterConfig` it has, together with the workspace strategy setup
-step 8 of [INSTALL.md](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md) adds,
-as that step says. Both subscription and API access work with this adapter. [Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/) is a separate adapter (`paperclip_runner`).
-Take the model ids from `GET /api/companies/<company-id>/adapters/claude_local/models`: the newest
-`claude-fable-*` id for CAO and the newest `claude-opus-*` id for every other role, whatever else
-the list offers.
+Use `claude_local` for both subscription and API access. As in
+[setup step 8](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#8-set-each-agents-adapter-and-model),
+read the agent first and merge `"engine": "cli"` and the model ID (`adapterConfig.model`) into
+its existing `adapterConfig`. [Paperclip Runner](https://docs.paperclip.ing/reference/adapters/paperclip-runner/) is a separate adapter (`paperclip_runner`).
+
+Look up the newest `claude-fable-*` and `claude-opus-*` IDs with Anthropic for the chosen account.
+Paperclip's list can lag behind. When changing models, [check the version](#install) of the `claude`
+executable the service uses. Confirm that version supports the new model and run the environment
+test below with that model.
 
 | Role | Model |
 | --- | --- |
