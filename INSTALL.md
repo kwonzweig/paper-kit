@@ -230,6 +230,8 @@ Have Git and Python 3.11 or newer available for Agent Stack Manager in step 3.
    `PATH` (the Node directory from step 1, `/opt/homebrew/bin` on macOS, then
    `/usr/local/bin:/usr/bin:/bin`). Paperclip's scripts for updating Tasks and uploading files
    use all three. Without `jq`, both stop before sending a request.
+   If a command is missing, install it on that `PATH` with the host's package manager and
+   repeat the check.
 5. Inside WSL, give the [Board](https://docs.paperclip.ing/guides/welcome/glossary/#board-operator)
    its sign-in. Paperclip counts a browser on Windows as another computer, so `host-prepare` made the
    instance ask for one. On Linux and macOS the Board opens without a sign-in, and you skip this item.
