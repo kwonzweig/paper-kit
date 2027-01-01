@@ -48,6 +48,7 @@ It writes the command. If it then asks for the service to be stopped, run
 | Task | Command |
 | --- | --- |
 | Check the host | `node scripts/host.mjs host-status --config <private-host.json>`. It changes nothing. It passes with `"state": "running"` and a healthy server. Read the `state` field: the exit code is 0 for a stopped service too. |
+| Check commands for local agents | Follow [setup step 2, item 4](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#2-prepare-the-host) to check the service's `PATH`. A healthy server can still be missing `jq`. |
 | Check the service | `<root>/paperclip service status --instance <id>` and `<root>/paperclip service logs --instance <id>`. |
 | Repair what `host-status` reports | `node scripts/host.mjs host-prepare --config <private-host.json>`. It restores the files Paper Kit wrote, such as a service definition that lost the launcher. |
 | Run any other Paperclip CLI command | `<root>/paperclip <command>`. |
@@ -193,7 +194,7 @@ arrive separately.
    If the pull fails, check `git remote get-url origin` against
    `https://github.com/kwonzweig/paper-kit.git`. Public reads need no account.
 2. Run `host-status` with the same config. If it reports a problem, run `host-prepare` with that
-   config.
+   config. Also [check the commands for local agents](#host).
 3. Bring the routines up to date:
    - `node scripts/import.mjs routines --root <root> --company <company id>` adds a new one.
      `git diff --name-status <recorded commit> HEAD -- company/tasks` lists the changed ones (`M`), for

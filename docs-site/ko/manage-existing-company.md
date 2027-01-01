@@ -50,6 +50,7 @@ Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 �
 | 작업 | 명령 |
 | --- | --- |
 | Host 확인 | `node scripts/host.mjs host-status --config <private-host.json>`. 아무것도 바꾸지 않습니다. `"state": "running"`이고 server가 정상이면 통과입니다. `state` 값을 읽습니다. Service가 멈춰 있어도 exit code는 0입니다. |
+| 로컬 agent가 쓰는 명령 확인 | [설치 2단계 4번](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#2-prepare-the-host)대로 서비스의 `PATH`를 확인합니다. 서버가 정상이어도 `jq`가 없을 수 있습니다. |
 | Service 확인 | `<root>/paperclip service status --instance <id>`와 `<root>/paperclip service logs --instance <id>`. |
 | `host-status`가 알린 문제 복구 | `node scripts/host.mjs host-prepare --config <private-host.json>`. Launcher가 빠진 service 정의처럼 Paper Kit이 쓴 파일을 되돌립니다. |
 | 다른 Paperclip CLI 명령 실행 | `<root>/paperclip <command>`. |
@@ -190,6 +191,7 @@ Task에서 뺍니다.
    가져오지 못하면 `git remote get-url origin`이 `https://github.com/kwonzweig/paper-kit.git`을
    가리키는지 확인합니다. 이 repo는 로그인 없이 읽을 수 있습니다.
 2. 같은 config로 `host-status`를 실행합니다. 문제를 알리면 그 config로 `host-prepare`를 실행합니다.
+   [로컬 agent가 쓰는 명령](#host)도 확인합니다.
 3. Routine을 최신으로 맞춥니다.
    - `node scripts/import.mjs routines --root <root> --company <company id>`가 새 routine을 추가합니다.
      `git diff --name-status <기록된 commit> HEAD -- company/tasks`는 바뀐 것(`M`)과 없어진 것(`D`)을 보여

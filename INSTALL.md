@@ -225,6 +225,11 @@ Have Git and Python 3.11 or newer available for Agent Stack Manager in step 3.
    the same config; it repairs what `host-status` reports.
    `host-status` changes nothing. Go on only when it reports `"state": "running"` with a healthy
    server.
+
+   As the service user, run `bash --version`, `curl --version` and `jq --version` on the service's
+   `PATH` (the Node directory from step 1, `/opt/homebrew/bin` on macOS, then
+   `/usr/local/bin:/usr/bin:/bin`). Paperclip's scripts for updating Tasks and uploading files
+   use all three. Without `jq`, both stop before sending a request.
 5. Inside WSL, give the [Board](https://docs.paperclip.ing/guides/welcome/glossary/#board-operator)
    its sign-in. Paperclip counts a browser on Windows as another computer, so `host-prepare` made the
    instance ask for one. On Linux and macOS the Board opens without a sign-in, and you skip this item.
@@ -367,11 +372,11 @@ check the connection as item 3 below says and verify each login using its docume
    (the reason above) and go on to step 5 without this check. The setup record of step 9 lists the
    connection as pending, and the user can make it later on the same page.
 
-4. If local agents will use `gh` for pull requests, run `gh --version` on the service's
-   `PATH` (the Node directory from step 1, `/opt/homebrew/bin` on macOS, then
-   `/usr/local/bin:/usr/bin:/bin`). If it fails, install GitHub CLI on that path and repeat
-   the check. A working company connection can read Sources even when the CLI is missing.
-   Keep authentication on the company connection. Skip this check for Source sync alone.
+4. If local agents will use `gh` for pull requests, run `gh --version` on the
+   [service's `PATH`](#2-prepare-the-host) from step 2, item 4. If it fails, install GitHub CLI
+   on that path and repeat the check. A working company connection can read Sources even when
+   the CLI is missing. Keep authentication on the company connection. Skip this check for
+   Source sync alone.
 
 ## 5. Bring in CAO, AR, ASA and the routines
 
