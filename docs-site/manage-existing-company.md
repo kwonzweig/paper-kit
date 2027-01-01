@@ -12,6 +12,9 @@ not apply to it yet. Bring it in first, as
 
 ## Before a command
 
+Follow [External tools](https://github.com/kwonzweig/paper-kit/blob/main/AGENTS.md#external-tools)
+in the Paper Kit clone's `AGENTS.md` before troubleshooting or changing the installation.
+
 Work as the OS user that owns the installation. On Windows that is the Linux user inside WSL;
 see [On Windows](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#on-windows).
 Read these from the company's "Paper Kit setup record" Task:
@@ -31,9 +34,8 @@ Read these from the company's "Paper Kit setup record" Task:
 
 Scratch files of a command on this page go into the private setup directory, not into `/tmp`.
 
-What this page does not cover belongs to Paperclip. Look it up in
-[its docs](https://docs.paperclip.ing/) and [its repository](https://github.com/paperclipai/paperclip),
-and use `<root>/paperclip` where they say `paperclipai`.
+When the [Paperclip docs](https://docs.paperclip.ing/) or [source](https://github.com/paperclipai/paperclip)
+say `paperclipai`, use `<root>/paperclip`.
 
 If `<root>/paperclip` does not exist, run `host-prepare` from a current clone with the same config.
 It writes the command. If it then asks for the service to be stopped, run

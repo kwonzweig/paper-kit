@@ -15,6 +15,9 @@ Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 �
 
 ## 명령을 실행하기 전에
 
+문제를 진단하거나 설치를 변경하기 전에 Paper Kit clone의 `AGENTS.md`에서
+[외부 도구 사용 지침](https://github.com/kwonzweig/paper-kit/blob/main/AGENTS.md#external-tools)을 읽고 따릅니다.
+
 설치를 소유한 OS 사용자로 작업합니다. Windows에서는 WSL 안의 Linux 사용자입니다.
 [On Windows](https://github.com/kwonzweig/paper-kit/blob/main/INSTALL.md#on-windows)를 참고하세요.
 아래 값은 회사의 "Paper Kit setup record" Task에서 읽습니다.
@@ -33,9 +36,8 @@ Paper Kit으로 만들지 않은 회사에는 "Paper Kit setup record" Task가 �
 
 이 페이지의 명령이 쓰는 임시 파일은 `/tmp`가 아니라 private 설치 directory에 둡니다.
 
-이 페이지에 없는 것은 Paperclip의 일입니다. [Paperclip 문서](https://docs.paperclip.ing/)와
-[repository](https://github.com/paperclipai/paperclip)에서 찾고, 그곳의 `paperclipai` 명령은
-`<root>/paperclip`으로 실행합니다.
+[Paperclip 문서](https://docs.paperclip.ing/)와 [소스 코드](https://github.com/paperclipai/paperclip)에 나오는
+`paperclipai` 명령은 `<root>/paperclip`으로 실행합니다.
 
 `<root>/paperclip`이 없다면 최신 clone에서 같은 config로 `host-prepare`를 실행합니다.
 `host-prepare`가 `<root>/paperclip`을 만듭니다. 이때 `host-prepare`가 service를 멈추라고 하면
